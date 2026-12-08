@@ -1,0 +1,8 @@
+[20261206T191227Z-layers-uniform200k-l1-only-g0] dataset=200000 mode=open stages=3000@5s → 3000@30s write_fraction=0 dist=uniform hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 2258/s, writes 0/s), dropped 0, max in-flight 1036
+  read latency  p50 121.023 p90 229.247 p95 264.703 p99 338.943 p99.9 422.399 max 507.355 ms
+  status 302=67730, 503=22269  error_rate 24.744 %  generator_cpu 56%  late_dispatch_max 260.58 ms
+  origin layers redirect@store=80046, unavailable@store=24952
+  verdict: FAIL — read p95 264.703 ms > 100; read p99 338.943 ms > 250; error rate 24.744 % > 0.100 %
+  cpu cores avg by service: redirect=0.97, dynamodb=0.70, postgres=0.31, lb=0.28, redpanda=0.26, worker=0.14, api=0.03, edge=0.03, redis=0.02
+  host core busy avg: 0=96%, 1=94%, 2=96%, 3=65%

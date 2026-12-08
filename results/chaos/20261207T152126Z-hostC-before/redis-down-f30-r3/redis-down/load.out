@@ -1,0 +1,9 @@
+[20261207T153217Z-chaos-redis-down-g0] dataset=50000 mode=open stages=2000@5s → 2000@90s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 2000 rps → achieved 2000 rps (redirects 1976/s, writes 20/s), dropped 0, max in-flight 1128
+  read latency  p50 6.495 p90 111.423 p95 185.727 p99 406.015 p99.9 782.335 max 1255.329 ms
+  write latency p50 31.087 p95 416.255 p99 572.927 max 959.489 ms
+  status 201=1803, 302=177863, 503=334  error_rate 0.186 %  generator_cpu 49.8%  late_dispatch_max 147 ms
+  origin layers redirect@redis=71731, redirect@store=42599, unavailable@store=334, redirect@local=73435
+  verdict: PASS
+  cpu cores avg by service: redirect=1.01, redpanda=0.29, dynamodb=0.29, postgres=0.25, lb=0.21, worker=0.17, api=0.10, redis=0.07, edge=0.06
+  host core busy avg: 0=89%, 1=89%, 2=90%, 3=59%

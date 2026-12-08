@@ -1,0 +1,182 @@
+{
+  "generated_at": "2026-11-18T23:45:00.4641936Z",
+  "machine": {
+    "processor_count": 4,
+    "os": "Unix 6.18.44.595"
+  },
+  "options": {
+    "target": "http://localhost:8080",
+    "api": "http://localhost:8080",
+    "scenarios": [
+      "mixed",
+      "viral"
+    ],
+    "cache_modes": [
+      "cold",
+      "warm"
+    ],
+    "duration": 20,
+    "concurrency": 64,
+    "links": 2000,
+    "write_ratio": 0.01,
+    "viral_share": 0.9,
+    "zipf": 1,
+    "api_key": "dev-key-loadtest",
+    "redis": "localhost:6379",
+    "metrics": [
+      "http://localhost:8081/metrics",
+      "http://localhost:8082/metrics"
+    ],
+    "out": "results/load-edge.json"
+  },
+  "runs": [
+    {
+      "scenario": "mixed",
+      "cache": "cold",
+      "target": "http://localhost:8080",
+      "duration_seconds": 20,
+      "concurrency": 64,
+      "reads": {
+        "count": 229784,
+        "rps": 11473.5,
+        "p50": 2.53,
+        "p95": 12.6,
+        "p99": 44.41,
+        "max": 450.86
+      },
+      "writes": {
+        "count": 2257,
+        "rps": 112.7,
+        "p50": 64.26,
+        "p95": 258.18,
+        "p99": 384.03,
+        "max": 521.71
+      },
+      "status_codes": {
+        "302": 229784,
+        "201": 2257
+      },
+      "transport_errors": 0,
+      "edge_hits": 227621,
+      "edge_misses": 2163,
+      "origin_layers": {
+        "notfound@store": 0,
+        "redirect@redis": 114,
+        "notfound@local": 0,
+        "redirect@local": 0,
+        "redirect@store": 1886
+      }
+    },
+    {
+      "scenario": "mixed",
+      "cache": "warm",
+      "target": "http://localhost:8080",
+      "duration_seconds": 20,
+      "concurrency": 64,
+      "reads": {
+        "count": 291290,
+        "rps": 14552.8,
+        "p50": 2.66,
+        "p95": 9.67,
+        "p99": 17.76,
+        "max": 182.93
+      },
+      "writes": {
+        "count": 2846,
+        "rps": 142.2,
+        "p50": 53.49,
+        "p95": 204.02,
+        "p99": 310.73,
+        "max": 472.78
+      },
+      "status_codes": {
+        "302": 291290,
+        "201": 2846
+      },
+      "transport_errors": 0,
+      "edge_hits": 291290,
+      "edge_misses": 0,
+      "origin_layers": {
+        "notfound@store": 0,
+        "redirect@redis": 0,
+        "notfound@local": 0,
+        "redirect@local": 0,
+        "redirect@store": 0
+      }
+    },
+    {
+      "scenario": "viral",
+      "cache": "cold",
+      "target": "http://localhost:8080",
+      "duration_seconds": 20,
+      "concurrency": 64,
+      "reads": {
+        "count": 287806,
+        "rps": 14376.4,
+        "p50": 2.75,
+        "p95": 9.85,
+        "p99": 21.55,
+        "max": 208.63
+      },
+      "writes": {
+        "count": 2766,
+        "rps": 138.2,
+        "p50": 36.85,
+        "p95": 151.14,
+        "p99": 245.07,
+        "max": 352.99
+      },
+      "status_codes": {
+        "302": 287806,
+        "201": 2766
+      },
+      "transport_errors": 0,
+      "edge_hits": 285852,
+      "edge_misses": 1954,
+      "origin_layers": {
+        "notfound@store": 0,
+        "redirect@redis": 0,
+        "notfound@local": 0,
+        "redirect@local": 0,
+        "redirect@store": 1893
+      }
+    },
+    {
+      "scenario": "viral",
+      "cache": "warm",
+      "target": "http://localhost:8080",
+      "duration_seconds": 20,
+      "concurrency": 64,
+      "reads": {
+        "count": 311482,
+        "rps": 15564.2,
+        "p50": 2.79,
+        "p95": 9.1,
+        "p99": 16.74,
+        "max": 77.29
+      },
+      "writes": {
+        "count": 2986,
+        "rps": 149.2,
+        "p50": 34.4,
+        "p95": 124.54,
+        "p99": 171.63,
+        "max": 233.07
+      },
+      "status_codes": {
+        "302": 311482,
+        "201": 2986
+      },
+      "transport_errors": 0,
+      "edge_hits": 311482,
+      "edge_misses": 0,
+      "origin_layers": {
+        "notfound@store": 0,
+        "redirect@redis": 0,
+        "notfound@local": 0,
+        "redirect@local": 0,
+        "redirect@store": 0
+      }
+    }
+  ]
+}

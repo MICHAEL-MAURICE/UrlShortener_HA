@@ -1,0 +1,37 @@
+##### 2026-12-07T16:06:27Z final kafka-down fail=30s rep=1
+Build succeeded.
+=== chaos: kafka-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 461
+  status 201=1803, 302=178187, 503=10  error_rate 0.006 %  generator_cpu 51.4%  late_dispatch_max 96.99 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 132.479}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.99983, '404': 0, '5xx': 10, 'timeouts': 0, 'p99_max_ms': 390.143}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 329.727}
+first error-free second after recovery action: 0
+before: published=22261 raw_click_inserts=25166408
+after:  published=210351 raw_click_inserts=25354498
+##### 2026-12-07T16:08:29Z final kafka-down fail=120s rep=1
+Build succeeded.
+=== chaos: kafka-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 588
+  status 201=3633, 302=356367  error_rate 0.000 %  generator_cpu 51.4%  late_dispatch_max 144.51 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 327.935}
+during: {'seconds': 120, 'requests': 240000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 148.351}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 370.943}
+first error-free second after recovery action: 0
+before: published=210351 raw_click_inserts=25354498
+after:  published=576621 raw_click_inserts=25720768
+##### 2026-12-07T16:12:01Z final kafka-down fail=240s rep=1
+Build succeeded.
+=== chaos: kafka-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 419
+  status 201=5998, 302=594001  error_rate 0.000 %  generator_cpu 51.7%  late_dispatch_max 133.76 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 151.935}
+during: {'seconds': 240, 'requests': 480000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 265.727}
+after:  {'seconds': 40, 'requests': 79999, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 354.047}
+first error-free second after recovery action: 0
+before: published=576621 raw_click_inserts=25720768
+after:  published=1088131 dropped_producer_queue_full=92394 raw_click_inserts=26232278
+##### 2026-12-07T16:17:38Z DONE results/chaos/20261207T160627Z-hostC-final

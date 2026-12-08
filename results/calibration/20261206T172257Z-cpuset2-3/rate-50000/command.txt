@@ -1,0 +1,1 @@
+dotnet tools/UrlShortener.LoadTest/bin/Release/net10.0/UrlShortener.LoadTest.dll run --out results/calibration/20261206T172257Z-cpuset2-3/rate-50000 --scenario calibrate-50000 --target http://localhost:8404 --dataset results/calibration/20261206T172257Z-cpuset2-3/dataset.txt --mix read-only --rate 50000 --duration 20s --allow-404 --max-p95-ms 10 --max-error-rate 1

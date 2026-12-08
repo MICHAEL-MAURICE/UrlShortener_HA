@@ -1,0 +1,4 @@
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 327.679}
+during: {'seconds': 30, 'requests': 60000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 147.071}
+after:  {'seconds': 40, 'requests': 79999, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 347.903}
+first error-free second after recovery action: 0

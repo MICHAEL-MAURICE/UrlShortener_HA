@@ -1,0 +1,32 @@
+# Benchmark override: pins services to explicit CPU sets so the load generator and observers do not steal CPU from
+# the system under test (SUT). All values come from environment variables (defaults = 4-vCPU single-VM layout):
+#   SUT_CPUSET        infrastructure + edge + lb + api + worker     (default 0-2)
+#   REDIRECT_CPUSET   redirect replicas                             (default 0-2)
+#   REDIRECT_CPUS     per-replica CPU quota, e.g. 0.5 (0 = no quota) (default 0)
+#   OBS_CPUSET        prometheus, cadvisor, exporters, dashboards   (default 3; the load generator also runs there)
+# Usage: docker compose -f docker-compose.yml -f deploy/compose/bench.yml --profile monitoring up -d --wait
+x-sut: &sut
+  cpuset: "${SUT_CPUSET:-0-2}"
+x-obs: &obs
+  cpuset: "${OBS_CPUSET:-3}"
+
+services:
+  redis: *sut
+  postgres: *sut
+  dynamodb: *sut
+  redpanda: *sut
+  init: *sut
+  api: *sut
+  worker: *sut
+  edge: *sut
+  lb: *sut
+  redirect:
+    cpuset: "${REDIRECT_CPUSET:-0-2}"
+    cpus: "${REDIRECT_CPUS:-0}"
+  aspire-dashboard: *obs
+  prometheus: *obs
+  grafana: *obs
+  node-exporter: *obs
+  container-exporter: *obs
+  redis-exporter: *obs
+  postgres-exporter: *obs

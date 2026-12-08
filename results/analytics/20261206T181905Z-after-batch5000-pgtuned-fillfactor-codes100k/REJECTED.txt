@@ -1,0 +1,1 @@
+REJECTED experiment: fillfactor=70 on aggregate tables. HOT-update ratio was already ~95 % (pg_stat_user_tables: click_daily_dim 13.2M of 13.9M updates HOT) and the measured change (−9 % / +8 %) is within run-to-run noise. Reverted; not part of the code base.

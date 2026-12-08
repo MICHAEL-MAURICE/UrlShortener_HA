@@ -1,0 +1,8 @@
+[20261207T094348Z-scale-fixed-n8-1000-g0] dataset=50000 mode=open stages=1000@5s → 1000@20s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 26
+  read latency  p50 1.448 p90 5.551 p95 8.019 p99 13.735 p99.9 23.039 max 30.833 ms
+  status 302=19999  error_rate 0.000 %  generator_cpu 44.8%  late_dispatch_max 14.88 ms
+  origin layers redirect@store=35, redirect@redis=19666, redirect@local=5297
+  verdict: PASS
+  cpu cores avg by service: redirect=1.21, redpanda=0.20, lb=0.14, redis=0.07, api=0.03, edge=0.03, postgres=0.02, dynamodb=0.02, prometheus=0.01
+  host core busy avg: 0=63%, 1=70%, 2=70%, 3=54%

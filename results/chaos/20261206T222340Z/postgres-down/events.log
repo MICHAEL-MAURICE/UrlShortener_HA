@@ -1,0 +1,6 @@
+ Container urlshortener-postgres-1 Stopping 
+ Container urlshortener-postgres-1 Stopped 
+inject 1796596346.501138279
+ Container urlshortener-postgres-1 Starting 
+ Container urlshortener-postgres-1 Started 
+recover 1796596377.716806583

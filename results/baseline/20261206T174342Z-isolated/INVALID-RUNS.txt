@@ -1,0 +1,6 @@
+edge-mixed-cold-r1, edge-mixed-warm-r1 (and partially edge-viral-cold-r1): INVALID as capacity measurements.
+They started right after `docker compose up` recreated every container with new CPU sets. DynamoDB Local (JVM) was
+cold and API writes exceeded the 1 s DynamoDB timeout (HTTP 500/503, 5 s client timeouts). In closed-loop mode the
+64 virtual users then spend most of their time blocked on failing writes, so throughput collapses (2.8k–3.6k rps).
+Kept as evidence of two findings: (1) the TimeoutException→500 error-contract bug (fixed: now 503), and
+(2) the need for a stack warm-up after recreation (scripts/bench/lib.sh warm_stack, added afterwards).

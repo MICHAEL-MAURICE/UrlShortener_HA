@@ -1,0 +1,9 @@
+[20261206T185307Z-after-origin-mixed-10000-g0] dataset=50000 mode=open stages=10000@5s → 10000@30s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 10000 rps → achieved 6594 rps (redirects 6116/s, writes 65/s), dropped 102187, max in-flight 20000
+  read latency  p50 3020.799 p90 3733.503 p95 3909.631 p99 4235.263 p99.9 4923.391 max 5078.64 ms
+  write latency p50 211.455 p95 877.055 p99 1853.439 max 2012.085 ms
+  status 0=82, 201=1962, 302=183491, 503=12274  error_rate 6.246 %  generator_cpu 49.2%  late_dispatch_max 377.49 ms
+  origin layers redirect@redis=88513, redirect@local=112972, redirect@store=18688, unavailable@store=16588
+  verdict: FAIL — read p95 3909.631 ms > 100; read p99 4235.263 ms > 250; error rate 6.246 % > 0.100 %; achieved 65.9 % of offered < 95 % (dropped 102187)
+  cpu cores avg by service: redirect=0.94, lb=0.43, postgres=0.31, aspire-dashboard=0.31, dynamodb=0.26, api=0.14, worker=0.11, redpanda=0.11, edge=0.06
+  host core busy avg: 0=87%, 1=86%, 2=86%, 3=81%

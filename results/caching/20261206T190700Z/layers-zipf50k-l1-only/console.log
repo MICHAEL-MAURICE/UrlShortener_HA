@@ -1,0 +1,8 @@
+[20261206T191151Z-layers-zipf50k-l1-only-g0] dataset=50000 mode=open stages=3000@5s → 3000@30s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 2999/s, writes 0/s), dropped 0, max in-flight 448
+  read latency  p50 5.679 p90 60.575 p95 117.503 p99 195.967 p99.9 235.647 max 302.333 ms
+  status 302=89974, 503=26  error_rate 0.029 %  generator_cpu 52.2%  late_dispatch_max 121 ms
+  origin layers redirect@store=59850, unavailable@store=102, redirect@local=45047
+  verdict: FAIL — read p95 117.503 ms > 100
+  cpu cores avg by service: redirect=1.02, dynamodb=0.57, redpanda=0.30, lb=0.26, postgres=0.18, worker=0.17, api=0.05, edge=0.04, redis=0.02
+  host core busy avg: 0=92%, 1=89%, 2=96%, 3=61%

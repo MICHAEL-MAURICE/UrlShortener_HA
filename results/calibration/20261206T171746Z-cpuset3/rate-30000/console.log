@@ -1,0 +1,7 @@
+[20261206T171835Z-calibrate-30000-g0] dataset=1 mode=open stages=30000@15s write_fraction=0 dist=zipf hot=0 target=http://localhost:8404 gen=1/1
+  offered 29999 rps → achieved 25277 rps (redirects 0/s, writes 0/s), dropped 70835, max in-flight 20000
+  read latency  p50 694.783 p90 942.079 p95 1361.919 p99 1461.247 p99.9 1512.447 max 1549.166 ms
+  status 200=379154  error_rate 100.000 %  generator_cpu 89.7%  late_dispatch_max 252.72 ms
+  verdict: FAIL — read p95 1361.919 ms > 10; read p99 1461.247 ms > 250; achieved 84.3 % of offered < 95 % (dropped 70835)
+  cpu cores avg by service: lb=0.38, redirect=0.06, worker=0.04, redpanda=0.03, api=0.03, edge=0.03, dynamodb=0.02, postgres=0.02, redis=0.02
+  host core busy avg: 0=52%, 1=52%, 2=51%, 3=81%

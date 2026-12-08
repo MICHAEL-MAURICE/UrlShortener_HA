@@ -1,0 +1,5 @@
+replicas,cpus_total,max_sustainable_rps,p95_at_max,p99_at_max,redirect_cpu_at_max,lb_cpu_at_max
+1,0.25,0,,,,
+2,0.5,1000,43.999,78.015,0.443,0.092
+4,1.0,4000,43.359,71.167,0.948,0.21
+8,2.0,4000,10.319,30.367,1.518,0.219

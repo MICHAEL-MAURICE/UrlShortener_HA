@@ -1,0 +1,10 @@
+[20261206T174500Z-edge-mixed-warm-r1-g0] dataset=2000 mode=closed stages=64@20s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+prewarmed 2000 codes × 2 in 0.7s
+  offered 3573 rps → achieved 3573 rps (redirects 3540/s, writes 1/s), dropped 0, max in-flight 64
+  read latency  p50 0.645 p90 2.105 p95 2.713 p99 4.735 p99.9 9.823 max 20.83 ms
+  write latency p50 1084.415 p95 5001.215 p99 5005.311 max 5014.583 ms
+  status 0=61, 201=11, 302=70794, 500=586  error_rate 0.906 %  generator_cpu 22.9%  late_dispatch_max 0 ms
+  edge hit ratio 100.0 %
+  verdict: FAIL — error rate 0.906 % > 0.100 %
+  cpu cores avg by service: edge=0.26, postgres=0.25, worker=0.11, api=0.10, redirect=0.09, dynamodb=0.09, redpanda=0.08, redis=0.02, aspire-dashboard=0.02
+  host core busy avg: 0=86%, 1=84%, 2=81%, 3=83%

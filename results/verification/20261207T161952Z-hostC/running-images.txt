@@ -1,0 +1,10 @@
+urlshortener-api-1 urlshortener/api:local Up 14 minutes (healthy)
+urlshortener-worker-1 urlshortener/worker:local Up 7 minutes (healthy)
+urlshortener-redirect-1 urlshortener/redirect:local Up 14 minutes (healthy)
+urlshortener-redirect-2 urlshortener/redirect:local Up 14 minutes (healthy)
+urlshortener-edge-1 urlshortener/edge:local Up 14 minutes (healthy)
+urlshortener/edge:local dd337d6c67a4 2026-12-07 16:05:34 +0000 UTC
+urlshortener/init:local c3bbbcbaec47 2026-12-07 16:05:25 +0000 UTC
+urlshortener/api:local c3da1077cab9 2026-12-07 16:05:17 +0000 UTC
+urlshortener/redirect:local cd774822715e 2026-12-07 16:05:06 +0000 UTC
+urlshortener/worker:local 448be8ca0cb5 2026-12-07 16:04:56 +0000 UTC

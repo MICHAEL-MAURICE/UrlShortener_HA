@@ -1,0 +1,9 @@
+[20261206T224304Z-chaos-redirect-restart-g0] dataset=50000 mode=open stages=2000@5s → 2000@90s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 2000 rps → achieved 2000 rps (redirects 1941/s, writes 20/s), dropped 0, max in-flight 3399
+  read latency  p50 1.835 p90 11.663 p95 30.719 p99 1338.367 p99.9 2416.639 max 3004.125 ms
+  write latency p50 14.567 p95 49.439 p99 90.815 max 479.724 ms
+  status 0=1, 201=1803, 302=174643, 503=3552  error_rate 1.974 %  generator_cpu 43.1%  late_dispatch_max 123.98 ms
+  origin layers redirect@redis=13953
+  verdict: PASS
+  cpu cores avg by service: redirect=0.93, redpanda=0.28, lb=0.19, postgres=0.15, worker=0.12, dynamodb=0.10, api=0.07, redis=0.06, edge=0.04
+  host core busy avg: 0=85%, 1=85%, 2=84%, 3=62%

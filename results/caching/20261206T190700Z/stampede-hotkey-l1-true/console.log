@@ -1,0 +1,8 @@
+[20261206T191845Z-stampede-hotkey-l1-true-g0] dataset=50000 mode=open stages=3000@30s write_fraction=0 dist=zipf hot=1 target=http://172.30.0.11:8081 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 64
+  read latency  p50 1.038 p90 2.329 p95 3.667 p99 8.171 p99.9 18.815 max 35.248 ms
+  status 302=89999  error_rate 0.000 %  generator_cpu 58.2%  late_dispatch_max 10.55 ms
+  origin layers redirect@redis=42, redirect@store=38, redirect@local=89919
+  verdict: PASS
+  cpu cores avg by service: redirect=0.72, lb=0.20, redpanda=0.14, worker=0.12, postgres=0.07, api=0.04, edge=0.03, dynamodb=0.02, redis=0.02
+  host core busy avg: 0=53%, 1=52%, 2=51%, 3=55%

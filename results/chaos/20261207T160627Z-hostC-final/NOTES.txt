@@ -1,0 +1,18 @@
+Final-build Kafka outage runs on host C (build: Kafka producer MessageTimeoutMs 300 s, QueueBufferingMaxMessages
+200,000, QueueBufferingMaxKbytes 65,536; L1 reconnect change reverted, i.e. identical to the "before" build except
+for the Kafka producer settings). Driver run-f.sh (= run-e.sh, kafka-down only), counters from both replicas.
+Load: 2,000 rps origin path, mixed 100:1. Lost = redirects + 9,903 warm-up clicks - raw_click_inserts delta (exact).
+
+| outage | redirects | inserts | lost | dropped{delivery_failed} | dropped{producer_queue_full} | redirect memory, 2 replicas (max per 10 s) |
+|---|---|---|---|---|---|---|
+| 30 s  | 178,187 | 188,090 | 0      | 0 | 0      | 235 -> 363 MB |
+| 120 s | 356,367 | 366,270 | 0      | 0 | 0      | 321 -> 557 MB peak -> 512 MB after flush |
+| 240 s | 594,001 | 511,510 | 92,394 | 0 | 92,394 | 502 -> 779 MB plateau (cap reached) -> 551 MB after flush |
+
+- 240 s: each replica produces ~990 clicks/s, so its 200,000-message queue fills after ~200 s; from then on new clicks
+  are dropped and counted. The lost count equals the counter exactly: every lost click is accounted for.
+- Memory plateaued once the queues were full (770-779 MB for ~40 s): the bound holds. Growth at the cap was
+  ~265 MB for 2 x 200k messages, ~0.66 KB per buffered click (process total: librdkafka queue + managed delivery
+  handles). Per process at the cap: ~130-175 MB, well within the 4 GB ECS task size.
+- Redirect availability 1.0 throughout all three outages except 10 x 503 in the 30 s run (unavailable@store, a
+  DynamoDB Local stall unrelated to Kafka). 0 false 404s.

@@ -1,0 +1,11 @@
+experiment_dir
+results/chaos/20261206T222340Z/api-kill/
+results/chaos/20261206T222340Z/dynamodb-down/
+results/chaos/20261206T222340Z/dynamodb-latency/
+results/chaos/20261206T222340Z/kafka-down/
+results/chaos/20261206T222340Z/postgres-down/
+results/chaos/20261206T222340Z/redirect-kill/
+results/chaos/20261206T224120Z/redirect-restart/
+results/chaos/20261206T222340Z/redis-down/
+results/chaos/20261206T224120Z/redis-partition/
+results/chaos/20261206T222340Z/worker-down/

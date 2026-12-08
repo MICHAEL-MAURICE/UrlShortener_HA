@@ -1,0 +1,11 @@
+timestamp_utc=2026-12-06T18:47:22Z
+source_fingerprint=2bfc91f5920c4397
+git_commit=none
+kernel=6.18.44-fc-v1252
+cpu_model=Intel(R) Xeon(R) Processor @ 2.30GHz
+vcpus=4
+mem_total_kb=16473424
+docker=29.10.0
+compose=5.7.1
+dotnet_sdk=10.0.115
+machines_used=1 (single VM; all containers share it)

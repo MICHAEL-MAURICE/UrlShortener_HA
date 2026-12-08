@@ -1,0 +1,3 @@
+After-fix measurement for the RedisInvalidationPublisher deadline fix (CHANGELOG, ADR-0010, performance-report §11.3).
+Images rebuilt from the fixed source at ~2026-12-06T23:58Z; same experiment parameters as the "before" runs in
+20261206T222340Z (redis-down) and 20261206T224120Z (redis-partition rerun). Single run per experiment.

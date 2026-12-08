@@ -1,0 +1,9 @@
+[20261206T200432Z-admission-threshold-2-zipf50k-g0] dataset=50000 mode=open stages=6000@5s → 6000@30s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+prewarmed 50000 codes × 1 in 5.7s
+  offered 6000 rps → achieved 6000 rps (redirects 5983/s, writes 0/s), dropped 0, max in-flight 3945
+  read latency  p50 1.985 p90 17.071 p95 250.623 p99 587.263 p99.9 1125.375 max 1592.615 ms
+  status 302=179492, 503=506  error_rate 0.281 %  generator_cpu 58.6%  late_dispatch_max 223.87 ms
+  origin layers redirect@redis=94816, redirect@store=243, unavailable@store=506, redirect@local=114432
+  verdict: FAIL — read p95 250.623 ms > 100; read p99 587.263 ms > 250; error rate 0.281 % > 0.100 %
+  cpu cores avg by service: redirect=1.03, postgres=0.37, redpanda=0.34, lb=0.32, worker=0.23, redis=0.08, api=0.04, edge=0.03, dynamodb=0.02
+  host core busy avg: 0=86%, 1=88%, 2=88%, 3=63%

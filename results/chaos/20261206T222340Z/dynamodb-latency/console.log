@@ -1,0 +1,9 @@
+[20261206T223520Z-chaos-dynamodb-latency-g0] dataset=50000 mode=open stages=2000@5s → 2000@90s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 195
+  read latency  p50 1.12 p90 3.179 p95 4.791 p99 11.543 p99.9 47.871 max 378.864 ms
+  write latency p50 10.511 p95 31.951 p99 264.191 max 1200.912 ms
+  status 201=1803, 302=178197  error_rate 0.000 %  generator_cpu 44.5%  late_dispatch_max 90.03 ms
+  origin layers redirect@redis=109319, redirect@local=73952, redirect@store=4828
+  verdict: PASS
+  cpu cores avg by service: redirect=1.00, redpanda=0.33, lb=0.18, postgres=0.15, worker=0.14, dynamodb=0.12, api=0.08, redis=0.07, edge=0.04
+  host core busy avg: 0=77%, 1=77%, 2=76%, 3=52%

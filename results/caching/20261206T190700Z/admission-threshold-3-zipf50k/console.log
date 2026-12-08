@@ -1,0 +1,8 @@
+[20261206T192614Z-admission-threshold-3-zipf50k-g0] dataset=50000 mode=open stages=6000@5s → 6000@30s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 6000 rps → achieved 6000 rps (redirects 6000/s, writes 0/s), dropped 0, max in-flight 959
+  read latency  p50 2.044 p90 8.423 p95 14.959 p99 71.679 p99.9 155.775 max 228.343 ms
+  status 302=179996  error_rate 0.000 %  generator_cpu 62.7%  late_dispatch_max 133.26 ms
+  origin layers redirect@redis=107505, redirect@store=1, redirect@local=102489
+  verdict: PASS
+  cpu cores avg by service: redirect=1.08, redpanda=0.36, lb=0.32, postgres=0.31, worker=0.22, redis=0.08, api=0.04, edge=0.03, dynamodb=0.02
+  host core busy avg: 0=87%, 1=87%, 2=85%, 3=67%

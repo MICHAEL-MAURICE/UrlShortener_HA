@@ -1,0 +1,2 @@
+  cpu cores avg by service: postgres=0.55, worker=0.24, redpanda=0.14, redirect=0.05, dynamodb=0.02, api=0.02, edge=0.02, redis=0.02, lb=0.01
+  host core busy avg: 0=49%, 1=49%, 2=51%, 3=22%

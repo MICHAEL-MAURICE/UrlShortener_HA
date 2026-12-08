@@ -1,0 +1,10 @@
+[20261206T173537Z-origin-viral-warm-r3-g0] dataset=2000 mode=closed stages=64@20s write_fraction=0.0099 dist=zipf hot=0.9 target=http://localhost:8081 gen=1/1
+prewarmed 2000 codes × 2 in 0.6s
+  offered 9348 rps → achieved 9348 rps (redirects 9260/s, writes 88/s), dropped 0, max in-flight 64
+  read latency  p50 5.975 p90 11.343 p95 13.583 p99 19.295 p99.9 29.103 max 66.446 ms
+  write latency p50 20.719 p95 46.015 p99 65.727 max 112.678 ms
+  status 201=1756, 302=185206  error_rate 0.000 %  generator_cpu 49%  late_dispatch_max 0 ms
+  origin layers redirect@redis=7339, redirect@local=177867
+  verdict: PASS
+  cpu cores avg by service: postgres=0.56, aspire-dashboard=0.54, redirect=0.49, lb=0.29, api=0.17, worker=0.15, dynamodb=0.13, redpanda=0.11, edge=0.07
+  host core busy avg: 0=93%, 1=89%, 2=97%, 3=86%

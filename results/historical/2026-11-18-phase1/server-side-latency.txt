@@ -1,0 +1,6 @@
+server-side redirect samples (both replicas, since start): 921244
+  p50 <= 0.25 ms
+  p95 <= 5 ms
+  p99 <= 25 ms
+  p99.9 <= 100 ms
+{'notfound@store': 8, 'redirect@redis': 67555, 'notfound@local': 4, 'redirect@local': 845407, 'redirect@store': 8282}

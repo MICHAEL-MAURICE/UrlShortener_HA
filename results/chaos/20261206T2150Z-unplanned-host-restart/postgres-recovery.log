@@ -1,0 +1,10 @@
+# Excerpt of `docker compose logs postgres` captured in the session console at ~21:57 UTC (the container was later
+# recreated with new CPU sets, which discarded its log). Lines copied verbatim.
+postgres-1  | 2026-12-06 21:57:27.530 UTC [27] LOG:  redo in progress, elapsed time: 220.00 s, current LSN: 9/AD742638
+postgres-1  | 2026-12-06 21:57:28.939 UTC [570] FATAL:  the database system is not yet accepting connections
+postgres-1  | 2026-12-06 21:57:28.939 UTC [570] DETAIL:  Consistent recovery state has not been yet reached.
+postgres-1  | 2026-12-06 21:57:32.200 UTC [27] LOG:  invalid record length at 9/B5FE4788: expected at least 24, got 0
+postgres-1  | 2026-12-06 21:57:32.200 UTC [27] LOG:  redo done at 9/B5FE4760 system usage: CPU: user: 16.85 s, system: 8.50 s, elapsed: 224.67 s
+postgres-1  | 2026-12-06 21:57:32.203 UTC [25] LOG:  checkpoint starting: end-of-recovery immediate wait
+postgres-1  | 2026-12-06 21:57:34.019 UTC [25] LOG:  checkpoint complete: wrote 65252 buffers (99.6%); 0 WAL file(s) added, 0 removed, 193 recycled; write=0.399 s, sync=1.332 s, total=1.816 s; sync files=48, longest=0.422 s, average=0.028 s; distance=3177078 kB, estimate=3177078 kB; lsn=9/B5FE4788, redo lsn=9/B5FE4788
+postgres-1  | 2026-12-06 21:57:34.030 UTC [1] LOG:  database system is ready to accept connections

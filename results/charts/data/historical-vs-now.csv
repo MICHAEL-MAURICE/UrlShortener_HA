@@ -1,0 +1,9 @@
+scenario,phase1_reads_per_s,now_median_reads_per_s,now_min,now_max,repetitions
+edge-mixed-cold,11473.5,14895.4,12267.0,16627.9,3
+edge-mixed-warm,14552.8,17046.6,15930.9,17152.9,3
+edge-viral-cold,14376.4,14867.95,14751.4,14984.5,2
+edge-viral-warm,15564.2,17744.2,16402.0,17831.0,3
+origin-mixed-cold,9886.3,8282.2,4754.8,9449.0,3
+origin-mixed-warm,10660.8,8846.6,8707.0,8875.1,3
+origin-viral-cold,11965.2,8750.2,8212.6,8880.0,3
+origin-viral-warm,12839.4,9345.8,9260.3,9988.3,3

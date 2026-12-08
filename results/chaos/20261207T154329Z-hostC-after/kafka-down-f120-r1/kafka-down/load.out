@@ -1,0 +1,9 @@
+[20261207T155923Z-chaos-kafka-down-g0] dataset=50000 mode=open stages=2000@5s → 2000@180s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 404
+  read latency  p50 1.634 p90 10.447 p95 23.471 p99 81.535 p99.9 179.327 max 275.465 ms
+  write latency p50 14.375 p95 65.983 p99 131.711 max 316.898 ms
+  status 201=3633, 302=356365  error_rate 0.000 %  generator_cpu 51%  late_dispatch_max 124.39 ms
+  origin layers redirect@redis=205925, redirect@store=16437, redirect@local=143905
+  verdict: PASS
+  cpu cores avg by service: redirect=1.12, redpanda=0.30, lb=0.23, worker=0.15, dynamodb=0.13, postgres=0.13, api=0.10, redis=0.09, edge=0.05
+  host core busy avg: 0=79%, 1=79%, 2=78%, 3=60%

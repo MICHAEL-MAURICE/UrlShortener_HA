@@ -1,0 +1,8 @@
+PARTIAL RUN, different host. Kept as measured, not used in the main scaling table.
+- Planned as the 8-replica control plus 16 replicas after a host restart (2026-12-07 ~09:35Z).
+- The restarted VM is a different host: CPU "Intel Xeon Processor @ 2.10GHz" and kernel 6.18.44-fc-v1300, against
+  "@ 2.30GHz" and fc-v1252 for every run before. The 8-replica control sustained 2,000 rps here, against 6,000 on the
+  earlier host. Every component used ~35–45 % more CPU at the same rate (redirect 1.21 vs 0.90 cores at 1k rps,
+  HAProxy 0.14 vs 0.10, generator 45 % vs 33 %).
+- Stopped during n16 warm-up. n16 has no data. The complete 1/2/4/8/16 series was re-measured on the new host in a
+  later directory, so that the replica counts within one series are comparable.

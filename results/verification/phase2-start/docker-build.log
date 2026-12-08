@@ -1,0 +1,6 @@
+#115 DONE 0.0s
+ Image urlshortener/edge:local Built 
+ Image urlshortener/redirect:local Built 
+ Image urlshortener/worker:local Built 
+ Image urlshortener/api:local Built 
+ Image urlshortener/init:local Built 

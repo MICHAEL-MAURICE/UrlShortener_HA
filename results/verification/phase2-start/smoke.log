@@ -1,0 +1,69 @@
+== 1. Health
+  PASS GET http://localhost:8080/_edge/health (200)
+  PASS GET http://localhost:8081/healthz/ready (200)
+  PASS GET http://localhost:8090/healthz/ready (200)
+  PASS container redirect healthy (healthy )
+  PASS container api healthy (healthy )
+  PASS container worker healthy (healthy )
+  PASS container edge healthy (healthy )
+== 2. Create (anonymous, registered alias, premium) — 201 with UTC timestamps
+  PASS anonymous code is 7 chars (7)
+  PASS created_at is UTC (Z)
+  PASS alias created (Smoke-1796576672)
+  PASS duplicate destination → distinct codes (1uqdpRH, 1zkumWC)
+  PASS case-sensitive: lower-cased alias is a different (missing) code (404)
+== 3. Redirect through the edge: 302, edge caches, browser never reuses
+  PASS status (HTTP/1.1 302 Found)
+  PASS Location (https://example.org/launch)
+  PASS first request is an edge miss (Miss)
+  PASS browser Cache-Control (private, no-store)
+  PASS second request is an edge hit (Hit)
+  PASS direct origin Cache-Control (private, no-store)
+  PASS origin→edge Cache-Control (s-maxage ≤ 60) (public, max-age=0, s-maxage=60)
+  PASS unknown code → 404 (404)
+== 4. Edge expiry: s-maxage capped by link lifetime
+  PASS fresh link redirects (302)
+  PASS edge-cached copy (hit) (Hit)
+  PASS origin s-maxage capped at remaining lifetime (3 s)
+  PASS after expiry the edge no longer serves it (404)
+== 5. Disable → edge invalidation, Redis tombstone, L1 eviction
+  PASS warm at the edge (Hit)
+  PASS owner disables (200)
+  PASS edge stops redirecting after disable (404)
+     disable → edge 404 observed after 334 ms (bound: Cache:EdgeMaxTtl = 60 s)
+  PASS origin replicas stop redirecting (404)
+  PASS Redis holds a version-fenced tombstone (2|I)
+  PASS re-using a retired code as an alias → 409 (409)
+== 6. Analytics: edge hits + misses + direct origin counted once; geo/device/referrer enriched
+  PASS total clicks = 20 edge + 5 origin (no double count) (25)
+  PASS country DE (edge-provided viewer country) (10)
+  PASS country JP (10)
+  PASS device mobile (5)
+  PASS device bot (curl UA on direct origin hits) (5)
+  PASS referrer news.example (path stripped) (20)
+  PASS unique clicks ≈ 16 (HLL estimate 16)
+     freshness: {'generated_at': '2026-12-06T17:04:41.1635986Z', 'data_through': '2026-12-06T17:04:40.21761Z', 'lag_seconds': 0.9, 'target': 'p95 freshness < 60 s under nominal load'}
+  PASS bob cannot read alice's stats (403)
+  PASS anonymous stats request → 401 (401)
+  PASS hourly range > 7 days → 400 (400)
+== 7. Stream replay: reset the consumer group to the beginning, totals must not change
+  PASS consumer group rewound to offset 0
+  PASS worker re-consumed the whole topic (lag) (0)
+  PASS total clicks unchanged after full replay (25)
+== 8. Error contract
+  PASS malformed JSON → 400 (400)
+  PASS non-http scheme → 400 (400)
+  PASS blocked domain → 403 (403)
+  PASS reserved alias → 400 (400)
+  PASS alias conflict → 409 (409)
+  PASS invalid API key → 401 (401)
+  PASS 11th anonymous create from one IP within the hour → 429 (HTTP/1.1 429 Too Many Requests)
+  PASS Retry-After present (3674 s)
+  PASS OpenAPI document (200)
+== 9. Redis outage: redirects continue from DynamoDB; readiness degraded
+  PASS redirect during Redis outage (origin) (302)
+  PASS unknown code during Redis outage is still an authoritative 404 (404)
+  PASS readiness stays 200 (Degraded) (200)
+  PASS redirect after Redis recovery (302)
+
+Smoke test: 56 passed, 0 failed

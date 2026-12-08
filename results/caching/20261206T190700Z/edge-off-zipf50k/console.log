@@ -1,0 +1,9 @@
+[20261206T191712Z-edge-off-zipf50k-g0] dataset=50000 mode=open stages=3000@5s → 3000@30s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 523
+  read latency  p50 2.895 p90 10.463 p95 16.559 p99 71.743 p99.9 176.511 max 227.893 ms
+  status 302=90000  error_rate 0.000 %  generator_cpu 50.6%  late_dispatch_max 124.76 ms
+  edge hit ratio 0.0 %
+  origin layers redirect@redis=55823, redirect@store=3899, redirect@local=39897
+  verdict: PASS
+  cpu cores avg by service: redirect=0.85, edge=0.50, redpanda=0.27, postgres=0.22, lb=0.21, worker=0.18, dynamodb=0.10, redis=0.07, api=0.04
+  host core busy avg: 0=88%, 1=84%, 2=90%, 3=58%

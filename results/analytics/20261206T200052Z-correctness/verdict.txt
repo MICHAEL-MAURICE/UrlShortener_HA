@@ -1,0 +1,1 @@
+PASS: exact counts after 2 SIGKILL rounds and a full duplicate replay; sketches unchanged

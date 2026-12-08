@@ -1,0 +1,8 @@
+[20261206T205214Z-api-n1-300-g0] dataset=50000 mode=open stages=300@5s → 300@30s write_fraction=1 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 300 rps → achieved 300 rps (redirects 0/s, writes 300/s), dropped 0, max in-flight 124
+  read latency  p50 0 p90 0 p95 0 p99 0 p99.9 0 max 0 ms
+  write latency p50 5.131 p95 17.615 p99 30.463 max 70.369 ms
+  status 201=9000  error_rate 0.000 %  generator_cpu 16.5%  late_dispatch_max 4.79 ms
+  verdict: PASS
+  cpu cores avg by service: api=0.43, dynamodb=0.37, redirect=0.22, edge=0.18, postgres=0.13, redis=0.10, worker=0.08, lb=0.05, redpanda=0.03
+  host core busy avg: 0=65%, 1=64%, 2=66%, 3=32%

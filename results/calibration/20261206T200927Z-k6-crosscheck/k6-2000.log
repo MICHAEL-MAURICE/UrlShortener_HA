@@ -1,0 +1,1 @@
+time="2026-12-06T20:09:28Z" level=error msg="GoError: stat /w/tools/k6/results/datasets/z-50000.txt: no such file or directory\n\tat go.k6.io/k6/internal/js.(*Bundle).setInitGlobals.func3 (native)\n\tat file:///w/tools/k6/redirect.js:11:50(4)\n\tat file:///w/tools/k6/redirect.js:11:15(17)\n" hint="script exception"

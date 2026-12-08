@@ -1,0 +1,4 @@
+edge-viral-cold-r3: PERTURBED — a dotnet build of the unit tests ran concurrently on the same VM during this run (17:29 UTC). Excluded from medians; re-run as edge-viral-cold-r4.
+Update: r4 was NOT run. By the time it could be, the code under test had changed (phase-2 fixes; different source
+fingerprint), so a new repetition would not belong to this baseline. The report uses r1–r2 for this cell (n = 2)
+and marks it as such.

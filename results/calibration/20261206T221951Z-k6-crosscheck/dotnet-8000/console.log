@@ -1,0 +1,7 @@
+[20261206T222305Z-crosscheck-8000-g0] dataset=50000 mode=open stages=8000@5s → 8000@30s write_fraction=0 dist=uniform hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 8000 rps → achieved 8000 rps (redirects 8000/s, writes 0/s), dropped 0, max in-flight 1879
+  read latency  p50 2.01 p90 20.943 p95 48.991 p99 118.911 p99.9 188.159 max 299.505 ms
+  status 302=239997  error_rate 0.000 %  generator_cpu 60%  late_dispatch_max 157.04 ms
+  verdict: PASS
+  cpu cores avg by service: xenodochial_tharp=0.92, postgres=0.64, edge=0.60, redirect=0.42, redpanda=0.25, worker=0.19, dynamodb=0.14, lb=0.08, redis=0.05
+  host core busy avg: 0=88%, 1=87%, 2=84%, 3=71%

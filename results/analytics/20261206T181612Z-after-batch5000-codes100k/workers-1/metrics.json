@@ -1,0 +1,737 @@
+{
+ "window": {
+  "start": 1796580976.3141963,
+  "end": 1796581005.9209278,
+  "seconds": 29.606731414794922
+ },
+ "summary": {
+  "cpu_cores_by_service": {
+   "service=api": {
+    "avg": 0.0303,
+    "max": 0.0335,
+    "first": 0.0326,
+    "last": 0.027
+   },
+   "service=aspire-dashboard": {
+    "avg": 0.0014,
+    "max": 0.0031,
+    "first": 0.0031,
+    "last": 0.0018
+   },
+   "service=container-exporter": {
+    "avg": 0.0008,
+    "max": 0.0009,
+    "first": 0.0009,
+    "last": 0.0008
+   },
+   "service=dynamodb": {
+    "avg": 0.0217,
+    "max": 0.0665,
+    "first": 0.0132,
+    "last": 0.0133
+   },
+   "service=edge": {
+    "avg": 0.0284,
+    "max": 0.0318,
+    "first": 0.0281,
+    "last": 0.026
+   },
+   "service=grafana": {
+    "avg": 0.0029,
+    "max": 0.0046,
+    "first": 0.0014,
+    "last": 0.0046
+   },
+   "service=lb": {
+    "avg": 0.0109,
+    "max": 0.0139,
+    "first": 0.0133,
+    "last": 0.0132
+   },
+   "service=node-exporter": {
+    "avg": 0.0023,
+    "max": 0.0029,
+    "first": 0.0024,
+    "last": 0.0029
+   },
+   "service=postgres": {
+    "avg": 0.7013,
+    "max": 0.8674,
+    "first": 0.3835,
+    "last": 0.8665
+   },
+   "service=postgres-exporter": {
+    "avg": 0.0021,
+    "max": 0.0029,
+    "first": 0.0029,
+    "last": 0.0021
+   },
+   "service=prometheus": {
+    "avg": 0.0057,
+    "max": 0.0101,
+    "first": 0.0077,
+    "last": 0.0044
+   },
+   "service=redirect": {
+    "avg": 0.0602,
+    "max": 0.0666,
+    "first": 0.0666,
+    "last": 0.0542
+   },
+   "service=redis": {
+    "avg": 0.0168,
+    "max": 0.0205,
+    "first": 0.0205,
+    "last": 0.0178
+   },
+   "service=redis-exporter": {
+    "avg": 0.0024,
+    "max": 0.0033,
+    "first": 0.0027,
+    "last": 0.0023
+   },
+   "service=redpanda": {
+    "avg": 0.129,
+    "max": 0.1498,
+    "first": 0.0804,
+    "last": 0.1347
+   },
+   "service=worker": {
+    "avg": 0.2901,
+    "max": 0.3498,
+    "first": 0.3498,
+    "last": 0.2736
+   }
+  },
+  "memory_bytes_by_service": {
+   "service=api": {
+    "avg": 120915831.4667,
+    "max": 121249792.0,
+    "first": 120745984.0,
+    "last": 121122816.0
+   },
+   "service=aspire-dashboard": {
+    "avg": 317083648.0,
+    "max": 317083648.0,
+    "first": 317083648.0,
+    "last": 317083648.0
+   },
+   "service=container-exporter": {
+    "avg": 13395831.4667,
+    "max": 13459456.0,
+    "first": 13369344.0,
+    "last": 13434880.0
+   },
+   "service=dynamodb": {
+    "avg": 1161867537.0667,
+    "max": 1162145792.0,
+    "first": 1161744384.0,
+    "last": 1161752576.0
+   },
+   "service=edge": {
+    "avg": 55628595.2,
+    "max": 55676928.0,
+    "first": 55578624.0,
+    "last": 55676928.0
+   },
+   "service=grafana": {
+    "avg": 99995921.0667,
+    "max": 100093952.0,
+    "first": 99938304.0,
+    "last": 100093952.0
+   },
+   "service=lb": {
+    "avg": 53972172.8,
+    "max": 54022144.0,
+    "first": 54022144.0,
+    "last": 53985280.0
+   },
+   "service=node-exporter": {
+    "avg": 9216819.2,
+    "max": 9609216.0,
+    "first": 8986624.0,
+    "last": 9011200.0
+   },
+   "service=postgres": {
+    "avg": 352092979.2,
+    "max": 368439296.0,
+    "first": 333897728.0,
+    "last": 368439296.0
+   },
+   "service=postgres-exporter": {
+    "avg": 6788164.2667,
+    "max": 6852608.0,
+    "first": 6803456.0,
+    "last": 6615040.0
+   },
+   "service=prometheus": {
+    "avg": 60520857.6,
+    "max": 60538880.0,
+    "first": 60420096.0,
+    "last": 60534784.0
+   },
+   "service=redirect": {
+    "avg": 190158984.5333,
+    "max": 191262720.0,
+    "first": 188706816.0,
+    "last": 189992960.0
+   },
+   "service=redis": {
+    "avg": 19976738.1333,
+    "max": 21012480.0,
+    "first": 21012480.0,
+    "last": 19431424.0
+   },
+   "service=redis-exporter": {
+    "avg": 7826909.8667,
+    "max": 7958528.0,
+    "first": 7757824.0,
+    "last": 7958528.0
+   },
+   "service=redpanda": {
+    "avg": 442921233.0667,
+    "max": 444149760.0,
+    "first": 442556416.0,
+    "last": 442703872.0
+   },
+   "service=worker": {
+    "avg": 300940051.6923,
+    "max": 325750784.0,
+    "first": 266706944.0,
+    "last": 317300736.0
+   }
+  },
+  "host_cpu_busy_by_core": {
+   "cpu=0": {
+    "avg": 0.5959,
+    "max": 0.714,
+    "first": 0.442,
+    "last": 0.554
+   },
+   "cpu=1": {
+    "avg": 0.5345,
+    "max": 0.59,
+    "first": 0.456,
+    "last": 0.576
+   },
+   "cpu=2": {
+    "avg": 0.5297,
+    "max": 0.672,
+    "first": 0.454,
+    "last": 0.58
+   },
+   "cpu=3": {
+    "avg": 0.2441,
+    "max": 0.444,
+    "first": 0.444,
+    "last": 0.196
+   }
+  },
+  "host_cpu_busy": {
+   "value": {
+    "avg": 0.4761,
+    "max": 0.5035,
+    "first": 0.449,
+    "last": 0.4765
+   }
+  },
+  "host_net_rx_bytes_s": {
+   "value": {
+    "avg": 142.92,
+    "max": 184.6,
+    "first": 155.4,
+    "last": 125.8
+   }
+  },
+  "container_net_rx_bytes_s": {},
+  "host_disk_write_bytes_s": {
+   "value": {
+    "avg": 27667060.0533,
+    "max": 44703744.0,
+    "first": 34237644.8,
+    "last": 19678003.2
+   }
+  },
+  "redis_commands_s": {
+   "value": {
+    "avg": 6.3067,
+    "max": 11.4,
+    "first": 11.4,
+    "last": 10.4
+   }
+  },
+  "redis_memory_bytes": {
+   "value": {
+    "avg": 6119107.2,
+    "max": 6512200.0,
+    "first": 6512200.0,
+    "last": 5656800.0
+   }
+  },
+  "redis_keyspace_hit_ratio": {
+   "value": {
+    "avg": 0.5067,
+    "max": 1.0,
+    "first": 1.0,
+    "last": 1.0
+   }
+  },
+  "pg_commits_s": {
+   "value": {
+    "avg": 10.1867,
+    "max": 11.2,
+    "first": 11.2,
+    "last": 10.8
+   }
+  },
+  "pg_rows_inserted_s": {
+   "value": {
+    "avg": 18947.3333,
+    "max": 29229.0,
+    "first": 2000.0,
+    "last": 17439.0
+   }
+  },
+  "pg_connections": {
+   "value": {
+    "avg": 4.4667,
+    "max": 5.0,
+    "first": 3.0,
+    "last": 5.0
+   }
+  },
+  "kafka_consumer_lag": {
+   "value": {
+    "avg": 122692.3077,
+    "max": 195000.0,
+    "first": 195000.0,
+    "last": 45000.0
+   }
+  },
+  "analytics_events_s_by_result": {
+   "result=duplicate": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "result=inserted": {
+    "avg": 7284.96,
+    "max": 8000.0,
+    "first": 6124.8,
+    "last": 8000.0
+   },
+   "result=late_dropped": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   }
+  },
+  "clicks_published_s": {
+   "value": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   }
+  },
+  "clicks_dropped_s": {},
+  "redirects_s_by_layer": {
+   "layer=local,outcome=notfound": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "layer=local,outcome=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "layer=redis,outcome=notfound": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "layer=redis,outcome=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "layer=store,outcome=notfound": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "layer=store,outcome=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   }
+  },
+  "redirect_server_p99_ms": {},
+  "dynamodb_p95_ms": {},
+  "gc_collections_s_by_job": {
+   "job=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "job=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "job=worker": {
+    "avg": 1.2973,
+    "max": 1.6,
+    "first": 1.0406,
+    "last": 1.2
+   }
+  },
+  "alloc_bytes_s_by_job": {
+   "job=api": {
+    "avg": 22536.2133,
+    "max": 31060.8,
+    "first": 26049.6,
+    "last": 19574.4
+   },
+   "job=redirect": {
+    "avg": 45400.96,
+    "max": 54353.6,
+    "first": 44275.2,
+    "last": 40686.4
+   },
+   "job=worker": {
+    "avg": 55767251.0645,
+    "max": 59545208.0,
+    "first": 50386057.8448,
+    "last": 56644315.2
+   }
+  },
+  "gc_pause_share_by_job": {
+   "job=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "job=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "job=worker": {
+    "avg": 0.0242,
+    "max": 0.0262,
+    "first": 0.0235,
+    "last": 0.0229
+   }
+  },
+  "threadpool_queue_by_job": {
+   "job=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "job=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "job=worker": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   }
+  },
+  "threadpool_threads_by_job": {
+   "job=api": {
+    "avg": 4.0667,
+    "max": 5.0,
+    "first": 4.0,
+    "last": 5.0
+   },
+   "job=redirect": {
+    "avg": 8.5333,
+    "max": 9.0,
+    "first": 9.0,
+    "last": 8.0
+   },
+   "job=worker": {
+    "avg": 4.2308,
+    "max": 5.0,
+    "first": 4.0,
+    "last": 5.0
+   }
+  },
+  "lock_contentions_s_by_job": {
+   "job=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "job=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "job=worker": {
+    "avg": 0.06,
+    "max": 0.2,
+    "first": 0.0,
+    "last": 0.2
+   }
+  },
+  "lb_responses_s_by_backend_code": {
+   "code=1xx,proxy=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=1xx,proxy=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=2xx,proxy=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=2xx,proxy=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=3xx,proxy=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=3xx,proxy=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=4xx,proxy=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=4xx,proxy=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=5xx,proxy=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=5xx,proxy=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=other,proxy=api": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "code=other,proxy=redirect": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   }
+  },
+  "lb_requests_s_by_server": {
+   "proxy=api,server=a1": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=api,server=a2": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=api,server=a3": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=api,server=a4": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=api,server=a5": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=api,server=a6": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=api,server=a7": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=api,server=a8": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r1": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r10": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r11": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r12": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r13": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r14": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r15": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r16": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r2": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r3": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r4": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r5": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r6": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r7": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r8": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   },
+   "proxy=redirect,server=r9": {
+    "avg": 0.0,
+    "max": 0.0,
+    "first": 0.0,
+    "last": 0.0
+   }
+  },
+  "active_redirect_instances": {
+   "value": {
+    "avg": 2.0,
+    "max": 2.0,
+    "first": 2.0,
+    "last": 2.0
+   }
+  },
+  "active_workers": {
+   "value": {
+    "avg": 1.0,
+    "max": 1.0,
+    "first": 1.0,
+    "last": 1.0
+   }
+  }
+ }
+}

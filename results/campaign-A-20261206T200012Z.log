@@ -1,0 +1,372 @@
+
+##### 2026-12-06T20:00:14Z analytics correctness (kills + replay)
+warming stack (30 s, discarded)…
+Build succeeded.
+20:01:18 persisted=113394 → SIGKILL all workers
+20:01:25 persisted=188394 → SIGKILL all workers
+after-kills,200000,200000,200000,200000,200000,0,60d50832fd8c4da3363ba4decd9031fd
+after-replay,200000,200000,200000,200000,200000,0,60d50832fd8c4da3363ba4decd9031fd
+PASS: exact counts after 2 SIGKILL rounds and a full duplicate replay; sketches unchanged
+
+##### 2026-12-06T20:02:14Z caching: admission threshold (prewarmed)
+Build succeeded.
+warming stack (30 s, discarded)…
+=== admission-threshold-1-zipf50k
+  offered 6000 rps → achieved 6000 rps (redirects 6000/s, writes 0/s), dropped 0, max in-flight 865
+  read latency  p50 1.574 p90 5.299 p95 9.287 p99 53.791 p99.9 135.679 max 187.874 ms
+  status 302=179998  error_rate 0.000 %  generator_cpu 57.8%  late_dispatch_max 103.11 ms
+  origin layers redirect@redis=67995, redirect@store=3, redirect@local=141999
+  cpu cores avg by service: redirect=1.07, postgres=0.36, redpanda=0.34, lb=0.31, worker=0.21, redis=0.07, api=0.04, edge=0.03, dynamodb=0.03
+warming stack (30 s, discarded)…
+=== admission-threshold-2-zipf50k
+  offered 6000 rps → achieved 6000 rps (redirects 5983/s, writes 0/s), dropped 0, max in-flight 3945
+  read latency  p50 1.985 p90 17.071 p95 250.623 p99 587.263 p99.9 1125.375 max 1592.615 ms
+  status 302=179492, 503=506  error_rate 0.281 %  generator_cpu 58.6%  late_dispatch_max 223.87 ms
+  origin layers redirect@redis=94816, redirect@store=243, unavailable@store=506, redirect@local=114432
+  cpu cores avg by service: redirect=1.03, postgres=0.37, redpanda=0.34, lb=0.32, worker=0.23, redis=0.08, api=0.04, edge=0.03, dynamodb=0.02
+warming stack (30 s, discarded)…
+=== admission-threshold-3-zipf50k
+  offered 6000 rps → achieved 6000 rps (redirects 6000/s, writes 0/s), dropped 0, max in-flight 813
+  read latency  p50 2.193 p90 9.263 p95 16.223 p99 84.287 p99.9 162.431 max 256.976 ms
+  status 302=179997  error_rate 0.000 %  generator_cpu 59.3%  late_dispatch_max 111.08 ms
+  origin layers redirect@redis=106108, redirect@store=1699, redirect@local=102189
+  cpu cores avg by service: redirect=1.02, postgres=0.36, redpanda=0.33, lb=0.32, worker=0.21, redis=0.09, dynamodb=0.08, api=0.04, edge=0.03
+
+##### 2026-12-06T20:06:45Z lifecycle probe under 3k rps background load
+  "never_404": 0,
+  "p50_s": -0.03787660598754883,
+  "max_s": 0.04988670349121094
+ },
+ "expiry_to_404_origin": {
+  "n": 20,
+  "observed": 20,
+  "never_404": 0,
+  "p50_s": -0.07991552352905273,
+  "max_s": 0.06942152976989746
+ },
+ "late_302_after_bound": 0,
+ "probe_requests": 33562,
+ "bound_s": 60
+}
+
+##### 2026-12-06T20:09:24Z k6 cross-check
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'results/calibration/20261206T200927Z-k6-crosscheck/k6-2000.json'
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'results/calibration/20261206T200927Z-k6-crosscheck/k6-5000.json'
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'results/calibration/20261206T200927Z-k6-crosscheck/k6-8000.json'
+tool    rate  achieved_rps  p50_ms  p90_ms  p95_ms  p99_ms  max_ms   errors  dropped
+dotnet  2000  2000          1.091   4.283   6.399   13.391  61.817   0       0      
+dotnet  5000  5000          1.46    6.727   12.063  39.615  152.606  0       0      
+dotnet  8000  8000          1.345   6.727   13.847  51.551  144.381  0       0      
+
+##### 2026-12-06T20:11:29Z redirect scaling, fixed resources
+Build succeeded.
+warming stack (30 s, discarded)…
+=== scale-fixed-n1 @ 500 rps
+  offered 500 rps → achieved 500 rps (redirects 500/s, writes 0/s), dropped 0, max in-flight 7
+  verdict: PASS
+  cpu cores avg by service: redirect=0.35, redpanda=0.11, lb=0.08, api=0.05, redis=0.03, edge=0.03, dynamodb=0.02, postgres=0.02, aspire-dashboard=0.00
+=== scale-fixed-n1 @ 1000 rps
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 12
+  verdict: PASS
+  cpu cores avg by service: redirect=0.43, redpanda=0.13, lb=0.09, api=0.04, redis=0.04, edge=0.03, dynamodb=0.02, postgres=0.02, prometheus=0.01
+=== scale-fixed-n1 @ 2000 rps
+  offered 2000 rps → achieved 2000 rps (redirects 2000/s, writes 0/s), dropped 0, max in-flight 34
+  verdict: PASS
+  cpu cores avg by service: redirect=0.54, redpanda=0.14, lb=0.13, redis=0.05, api=0.04, edge=0.03, dynamodb=0.03, postgres=0.02, aspire-dashboard=0.00
+=== scale-fixed-n1 @ 3000 rps
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 80
+  verdict: PASS
+  cpu cores avg by service: redirect=0.61, lb=0.16, redpanda=0.15, redis=0.05, api=0.03, dynamodb=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n1 @ 4000 rps
+  offered 3999 rps → achieved 3999 rps (redirects 3999/s, writes 0/s), dropped 0, max in-flight 120
+  verdict: PASS
+  cpu cores avg by service: redirect=0.65, lb=0.19, redpanda=0.16, redis=0.06, api=0.04, dynamodb=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n1 @ 5000 rps
+  offered 5000 rps → achieved 5000 rps (redirects 5000/s, writes 0/s), dropped 0, max in-flight 575
+  verdict: PASS
+  cpu cores avg by service: redirect=0.69, lb=0.22, redpanda=0.17, redis=0.07, api=0.06, dynamodb=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n1 @ 6000 rps
+  offered 6000 rps → achieved 6000 rps (redirects 6000/s, writes 0/s), dropped 0, max in-flight 772
+  verdict: PASS
+  cpu cores avg by service: redirect=0.74, lb=0.24, redpanda=0.16, redis=0.07, dynamodb=0.03, api=0.02, edge=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n1 @ 8000 rps
+  offered 8000 rps → achieved 8000 rps (redirects 8000/s, writes 0/s), dropped 0, max in-flight 1299
+  verdict: FAIL — read p95 88.447 ms > 50
+  cpu cores avg by service: redirect=0.83, lb=0.32, redpanda=0.17, redis=0.09, api=0.03, edge=0.03, dynamodb=0.03, aspire-dashboard=0.02, postgres=0.02
+=== scale-fixed-n1 @ 10000 rps
+  offered 10000 rps → achieved 10000 rps (redirects 10000/s, writes 0/s), dropped 0, max in-flight 5175
+  verdict: FAIL — read p95 343.039 ms > 50; read p99 456.703 ms > 250
+  cpu cores avg by service: redirect=0.91, lb=0.38, redpanda=0.16, redis=0.10, dynamodb=0.03, api=0.03, edge=0.03, aspire-dashboard=0.02, postgres=0.02
+run                                                            scenario              mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_codes  
+1,2,5999.8,5.711,16.639,0.741,0.244
+warming stack (30 s, discarded)…
+=== scale-fixed-n2 @ 500 rps
+  offered 500 rps → achieved 500 rps (redirects 500/s, writes 0/s), dropped 0, max in-flight 6
+  verdict: PASS
+  cpu cores avg by service: redirect=0.50, redpanda=0.13, lb=0.09, redis=0.04, postgres=0.03, edge=0.03, api=0.03, dynamodb=0.02, aspire-dashboard=0.00
+=== scale-fixed-n2 @ 1000 rps
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 29
+  verdict: PASS
+  cpu cores avg by service: redirect=0.58, redpanda=0.14, lb=0.10, redis=0.04, api=0.03, edge=0.03, postgres=0.02, dynamodb=0.01, prometheus=0.00
+=== scale-fixed-n2 @ 2000 rps
+  offered 2000 rps → achieved 2000 rps (redirects 2000/s, writes 0/s), dropped 0, max in-flight 29
+  verdict: PASS
+  cpu cores avg by service: redirect=0.81, redpanda=0.18, lb=0.14, redis=0.05, api=0.03, edge=0.03, postgres=0.02, dynamodb=0.02, aspire-dashboard=0.01
+=== scale-fixed-n2 @ 3000 rps
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 61
+  verdict: PASS
+  cpu cores avg by service: redirect=0.99, redpanda=0.20, lb=0.18, redis=0.07, api=0.03, edge=0.02, dynamodb=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n2 @ 4000 rps
+  offered 4000 rps → achieved 4000 rps (redirects 4000/s, writes 0/s), dropped 0, max in-flight 100
+  verdict: PASS
+  cpu cores avg by service: redirect=1.06, lb=0.21, redpanda=0.21, redis=0.07, api=0.03, edge=0.03, dynamodb=0.03, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n2 @ 5000 rps
+  offered 5000 rps → achieved 5000 rps (redirects 5000/s, writes 0/s), dropped 0, max in-flight 664
+  verdict: PASS
+  cpu cores avg by service: redirect=1.11, lb=0.24, redpanda=0.21, redis=0.08, dynamodb=0.03, api=0.02, edge=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n2 @ 6000 rps
+  offered 6000 rps → achieved 6000 rps (redirects 6000/s, writes 0/s), dropped 0, max in-flight 1201
+  verdict: FAIL — read p95 76.031 ms > 50
+  cpu cores avg by service: redirect=1.16, lb=0.28, redpanda=0.21, redis=0.09, dynamodb=0.04, api=0.03, edge=0.02, postgres=0.02, aspire-dashboard=0.02
+=== scale-fixed-n2 @ 8000 rps
+  offered 8000 rps → achieved 8000 rps (redirects 8000/s, writes 0/s), dropped 0, max in-flight 3410
+  verdict: FAIL — read p95 215.935 ms > 50; read p99 388.607 ms > 250
+  cpu cores avg by service: redirect=1.25, lb=0.35, redpanda=0.22, redis=0.10, dynamodb=0.04, api=0.02, edge=0.02, aspire-dashboard=0.02, postgres=0.02
+run                                                           scenario             mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_codes  ma
+2,2,5000,6.511,62.655,1.108,0.236
+warming stack (30 s, discarded)…
+=== scale-fixed-n4 @ 500 rps
+  offered 500 rps → achieved 500 rps (redirects 500/s, writes 0/s), dropped 0, max in-flight 10
+  verdict: PASS
+  cpu cores avg by service: redirect=0.62, redpanda=0.13, lb=0.08, redis=0.04, api=0.03, dynamodb=0.02, edge=0.02, postgres=0.02, aspire-dashboard=0.00
+=== scale-fixed-n4 @ 1000 rps
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 11
+  verdict: PASS
+  cpu cores avg by service: redirect=0.67, redpanda=0.15, lb=0.10, redis=0.05, dynamodb=0.03, api=0.03, edge=0.03, postgres=0.02, prometheus=0.00
+=== scale-fixed-n4 @ 2000 rps
+  offered 2000 rps → achieved 2000 rps (redirects 2000/s, writes 0/s), dropped 0, max in-flight 75
+  verdict: PASS
+  cpu cores avg by service: redirect=1.05, redpanda=0.20, lb=0.14, redis=0.06, dynamodb=0.05, edge=0.03, api=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n4 @ 3000 rps
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 113
+  verdict: PASS
+  cpu cores avg by service: redirect=1.30, redpanda=0.22, lb=0.18, redis=0.07, dynamodb=0.06, api=0.03, edge=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n4 @ 4000 rps
+  offered 4000 rps → achieved 4000 rps (redirects 4000/s, writes 0/s), dropped 0, max in-flight 287
+  verdict: PASS
+  cpu cores avg by service: redirect=1.49, redpanda=0.24, lb=0.22, redis=0.09, dynamodb=0.07, api=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n4 @ 5000 rps
+  offered 5000 rps → achieved 5000 rps (redirects 5000/s, writes 0/s), dropped 0, max in-flight 716
+  verdict: PASS
+  cpu cores avg by service: redirect=1.54, redpanda=0.25, lb=0.24, redis=0.10, dynamodb=0.08, api=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.02
+=== scale-fixed-n4 @ 6000 rps
+  offered 6000 rps → achieved 6000 rps (redirects 6000/s, writes 0/s), dropped 0, max in-flight 819
+  verdict: PASS
+  cpu cores avg by service: redirect=1.58, lb=0.28, redpanda=0.25, redis=0.11, dynamodb=0.07, api=0.03, edge=0.02, postgres=0.02, aspire-dashboard=0.02
+=== scale-fixed-n4 @ 8000 rps
+  offered 8000 rps → achieved 8000 rps (redirects 8000/s, writes 0/s), dropped 0, max in-flight 2734
+  verdict: FAIL — read p95 311.039 ms > 50; read p99 331.263 ms > 250
+  cpu cores avg by service: redirect=1.55, lb=0.33, redpanda=0.25, redis=0.12, dynamodb=0.08, edge=0.03, api=0.03, aspire-dashboard=0.02, postgres=0.02
+=== scale-fixed-n4 @ 10000 rps
+  offered 10000 rps → achieved 10000 rps (redirects 10000/s, writes 0/s), dropped 0, max in-flight 13067
+  verdict: FAIL — read p95 1488.895 ms > 50; read p99 1642.495 ms > 250
+  cpu cores avg by service: redirect=1.44, lb=0.43, redpanda=0.22, redis=0.12, dynamodb=0.08, api=0.03, aspire-dashboard=0.03, edge=0.02, postgres=0.02
+run                                                            scenario              mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_codes  
+4,2,6000,11.647,44.351,1.577,0.28
+warming stack (30 s, discarded)…
+=== scale-fixed-n8 @ 500 rps
+  offered 500 rps → achieved 500 rps (redirects 500/s, writes 0/s), dropped 0, max in-flight 11
+  verdict: PASS
+  cpu cores avg by service: redirect=0.83, redpanda=0.14, lb=0.08, redis=0.04, api=0.03, edge=0.03, postgres=0.02, dynamodb=0.02, prometheus=0.01
+=== scale-fixed-n8 @ 1000 rps
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 23
+  verdict: PASS
+  cpu cores avg by service: redirect=0.89, redpanda=0.15, lb=0.10, redis=0.05, api=0.03, edge=0.02, dynamodb=0.02, postgres=0.02, prometheus=0.01
+=== scale-fixed-n8 @ 2000 rps
+  offered 2000 rps → achieved 2000 rps (redirects 2000/s, writes 0/s), dropped 0, max in-flight 134
+  verdict: PASS
+  cpu cores avg by service: redirect=1.27, redpanda=0.21, lb=0.14, redis=0.07, dynamodb=0.03, edge=0.03, api=0.03, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n8 @ 3000 rps
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 84
+  verdict: PASS
+  cpu cores avg by service: redirect=1.53, redpanda=0.25, lb=0.19, redis=0.08, dynamodb=0.04, edge=0.03, api=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n8 @ 4000 rps
+  offered 4000 rps → achieved 4000 rps (redirects 4000/s, writes 0/s), dropped 0, max in-flight 269
+  verdict: PASS
+  cpu cores avg by service: redirect=1.72, redpanda=0.26, lb=0.22, redis=0.09, dynamodb=0.04, api=0.03, edge=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n8 @ 5000 rps
+  offered 5000 rps → achieved 5000 rps (redirects 5000/s, writes 0/s), dropped 0, max in-flight 767
+  verdict: PASS
+  cpu cores avg by service: redirect=1.77, redpanda=0.26, lb=0.24, redis=0.10, dynamodb=0.03, edge=0.03, api=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-fixed-n8 @ 6000 rps
+  offered 6000 rps → achieved 6000 rps (redirects 6000/s, writes 0/s), dropped 0, max in-flight 812
+  verdict: PASS
+  cpu cores avg by service: redirect=1.78, lb=0.27, redpanda=0.25, redis=0.10, api=0.03, dynamodb=0.03, edge=0.02, postgres=0.02, aspire-dashboard=0.02
+=== scale-fixed-n8 @ 8000 rps
+  offered 8000 rps → achieved 8000 rps (redirects 8000/s, writes 0/s), dropped 0, max in-flight 2696
+  verdict: FAIL — read p95 247.551 ms > 50; read p99 308.991 ms > 250
+  cpu cores avg by service: redirect=1.72, lb=0.33, redpanda=0.27, redis=0.12, dynamodb=0.03, aspire-dashboard=0.03, edge=0.03, api=0.03, postgres=0.02
+=== scale-fixed-n8 @ 10000 rps
+  offered 10000 rps → achieved 10000 rps (redirects 10000/s, writes 0/s), dropped 0, max in-flight 7603
+  verdict: FAIL — read p95 647.167 ms > 50; read p99 724.991 ms > 250
+  cpu cores avg by service: redirect=1.70, lb=0.41, redpanda=0.25, redis=0.13, dynamodb=0.04, aspire-dashboard=0.03, api=0.03, edge=0.02, postgres=0.02
+run                                                            scenario              mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_codes  
+8,2,5999.8,30.799,85.695,1.781,0.267
+replicas  cpus_total  max_sustainable_rps  p95_at_max  p99_at_max  redirect_cpu_at_max  lb_cpu_at_max
+1         2           5999.8               5.711       16.639      0.741                0.244        
+2         2           5000                 6.511       62.655      1.108                0.236        
+4         2           6000                 11.647      44.351      1.577                0.28         
+8         2           5999.8               30.799      85.695      1.781                0.267        
+
+##### 2026-12-06T20:31:45Z redirect scaling, resource expansion
+Build succeeded.
+warming stack (30 s, discarded)…
+seeded 50000 mappings in 73.4s (681/s) → results/datasets/z-50000.txt
+=== scale-expansion-n1 @ 500 rps
+  offered 500 rps → achieved 500 rps (redirects 500/s, writes 0/s), dropped 0, max in-flight 72
+  verdict: FAIL — read p95 56.319 ms > 50
+  cpu cores avg by service: redirect=0.23, redpanda=0.08, lb=0.07, redis=0.03, api=0.03, edge=0.03, postgres=0.02, dynamodb=0.02, aspire-dashboard=0.00
+=== scale-expansion-n1 @ 1000 rps
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 713
+  verdict: FAIL — read p95 180.479 ms > 50; read p99 581.119 ms > 250
+  cpu cores avg by service: redirect=0.24, redpanda=0.09, lb=0.08, redis=0.03, api=0.03, edge=0.02, dynamodb=0.02, postgres=0.02, prometheus=0.00
+run                                                               scenario                 mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_c
+1,0.25,0,,,,
+warming stack (30 s, discarded)…
+=== scale-expansion-n2 @ 500 rps
+  offered 500 rps → achieved 500 rps (redirects 500/s, writes 0/s), dropped 0, max in-flight 58
+  verdict: PASS
+  cpu cores avg by service: redirect=0.42, redpanda=0.11, lb=0.08, redis=0.03, api=0.03, dynamodb=0.02, edge=0.02, postgres=0.02, aspire-dashboard=0.00
+=== scale-expansion-n2 @ 1000 rps
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 118
+  verdict: PASS
+  cpu cores avg by service: redirect=0.44, redpanda=0.12, lb=0.09, redis=0.04, api=0.03, dynamodb=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.00
+=== scale-expansion-n2 @ 2000 rps
+  offered 2000 rps → achieved 2000 rps (redirects 2000/s, writes 0/s), dropped 0, max in-flight 181
+  verdict: FAIL — read p95 58.943 ms > 50
+  cpu cores avg by service: redirect=0.47, lb=0.13, redpanda=0.12, redis=0.05, dynamodb=0.04, edge=0.03, api=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-expansion-n2 @ 3000 rps
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 559
+  verdict: FAIL — read p95 61.663 ms > 50
+  cpu cores avg by service: redirect=0.48, lb=0.17, redpanda=0.12, redis=0.06, dynamodb=0.04, edge=0.03, api=0.03, postgres=0.02, aspire-dashboard=0.01
+run                                                               scenario                 mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_c
+2,0.5,1000,43.999,78.015,0.443,0.092
+warming stack (30 s, discarded)…
+=== scale-expansion-n4 @ 500 rps
+  offered 500 rps → achieved 500 rps (redirects 500/s, writes 0/s), dropped 0, max in-flight 10
+  verdict: PASS
+  cpu cores avg by service: redirect=0.60, redpanda=0.12, lb=0.08, redis=0.04, api=0.03, edge=0.02, dynamodb=0.02, postgres=0.02, aspire-dashboard=0.00
+=== scale-expansion-n4 @ 1000 rps
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 52
+  verdict: PASS
+  cpu cores avg by service: redirect=0.70, redpanda=0.14, lb=0.09, redis=0.04, dynamodb=0.03, edge=0.03, api=0.02, postgres=0.02, prometheus=0.01
+=== scale-expansion-n4 @ 2000 rps
+  offered 2000 rps → achieved 2000 rps (redirects 2000/s, writes 0/s), dropped 0, max in-flight 266
+  verdict: PASS
+  cpu cores avg by service: redirect=0.89, redpanda=0.18, lb=0.14, redis=0.06, dynamodb=0.05, api=0.03, edge=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-expansion-n4 @ 3000 rps
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 150
+  verdict: PASS
+  cpu cores avg by service: redirect=0.94, redpanda=0.21, lb=0.18, redis=0.08, dynamodb=0.06, api=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.01
+=== scale-expansion-n4 @ 4000 rps
+  offered 4000 rps → achieved 4000 rps (redirects 4000/s, writes 0/s), dropped 0, max in-flight 238
+  verdict: PASS
+  cpu cores avg by service: redirect=0.95, lb=0.21, redpanda=0.19, redis=0.08, dynamodb=0.06, edge=0.03, api=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-expansion-n4 @ 5000 rps
+  offered 5000 rps → achieved 5000 rps (redirects 5000/s, writes 0/s), dropped 0, max in-flight 705
+  verdict: FAIL — read p95 61.663 ms > 50
+  cpu cores avg by service: redirect=0.94, lb=0.24, redpanda=0.19, redis=0.09, dynamodb=0.06, api=0.03, edge=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-expansion-n4 @ 6000 rps
+  offered 6000 rps → achieved 6000 rps (redirects 6000/s, writes 0/s), dropped 0, max in-flight 1234
+  verdict: FAIL — read p95 95.935 ms > 50
+  cpu cores avg by service: redirect=0.95, lb=0.28, redpanda=0.19, redis=0.09, dynamodb=0.07, api=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.02
+run                                                               scenario                 mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_c
+4,1.0,4000,43.359,71.167,0.948,0.21
+warming stack (30 s, discarded)…
+=== scale-expansion-n8 @ 500 rps
+  offered 500 rps → achieved 500 rps (redirects 500/s, writes 0/s), dropped 0, max in-flight 17
+  verdict: PASS
+  cpu cores avg by service: redirect=1.02, redpanda=0.14, lb=0.09, redis=0.04, api=0.03, edge=0.03, dynamodb=0.02, postgres=0.02, prometheus=0.01
+=== scale-expansion-n8 @ 1000 rps
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 26
+  verdict: PASS
+  cpu cores avg by service: redirect=1.05, redpanda=0.15, lb=0.09, redis=0.04, api=0.02, dynamodb=0.02, edge=0.02, postgres=0.02, prometheus=0.01
+=== scale-expansion-n8 @ 2000 rps
+  offered 2000 rps → achieved 2000 rps (redirects 2000/s, writes 0/s), dropped 0, max in-flight 216
+  verdict: PASS
+  cpu cores avg by service: redirect=1.22, redpanda=0.20, lb=0.14, redis=0.06, dynamodb=0.03, api=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.01
+=== scale-expansion-n8 @ 3000 rps
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 251
+  verdict: PASS
+  cpu cores avg by service: redirect=1.44, redpanda=0.24, lb=0.19, redis=0.08, dynamodb=0.03, api=0.02, edge=0.02, postgres=0.02, aspire-dashboard=0.01
+=== scale-expansion-n8 @ 4000 rps
+  offered 4000 rps → achieved 4000 rps (redirects 4000/s, writes 0/s), dropped 0, max in-flight 288
+  verdict: PASS
+  cpu cores avg by service: redirect=1.52, redpanda=0.25, lb=0.22, redis=0.09, dynamodb=0.04, api=0.03, edge=0.03, postgres=0.02, aspire-dashboard=0.01
+=== scale-expansion-n8 @ 5000 rps
+  offered 5000 rps → achieved 5000 rps (redirects 5000/s, writes 0/s), dropped 0, max in-flight 1309
+  verdict: FAIL — read p95 53.535 ms > 50
+  cpu cores avg by service: redirect=1.65, redpanda=0.27, lb=0.26, redis=0.10, dynamodb=0.04, api=0.02, edge=0.02, aspire-dashboard=0.02, postgres=0.02
+=== scale-expansion-n8 @ 6000 rps
+  offered 6000 rps → achieved 6000 rps (redirects 6000/s, writes 0/s), dropped 0, max in-flight 1095
+  verdict: FAIL — read p95 63.263 ms > 50
+  cpu cores avg by service: redirect=1.70, lb=0.28, redpanda=0.27, redis=0.11, dynamodb=0.03, api=0.03, edge=0.03, aspire-dashboard=0.02, postgres=0.02
+run                                                               scenario                 mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_c
+8,2.0,4000,10.319,30.367,1.518,0.219
+replicas  cpus_total  max_sustainable_rps  p95_at_max  p99_at_max  redirect_cpu_at_max  lb_cpu_at_max
+1         0.25        0                                                                              
+2         0.5         1000                 43.999      78.015      0.443                0.092        
+4         1.0         4000                 43.359      71.167      0.948                0.21         
+8         2.0         4000                 10.319      30.367      1.518                0.219        
+
+##### 2026-12-06T20:46:42Z API scaling (write-only)
+warming stack (30 s, discarded)…
+stopping: 2 consecutive failing steps
+run                                               scenario    mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_codes  max_inflight  p50  p90 
+results/scaling/20261206T204642Z-api/n1/rate-100  api-n1-100  open  100          100           0                     100                0        0           0             0                         20            0    0   
+results/scaling/20261206T204642Z-api/n1/rate-200  api-n1-200  open  200          200           0                     200                0        0           0             0                         175           0    0   
+results/scaling/20261206T204642Z-api/n1/rate-300  api-n1-300  open  300          300           0                     300                0        0           0             0                         124           0    0   
+results/scaling/20261206T204642Z-api/n1/rate-400  api-n1-400  open  400          400           0                     380.8              0        0.048       0             0                         394           0    0   
+results/scaling/20261206T204642Z-api/n1/rate-600  api-n1-600  open  600          600           0                     16.3               0        0.972889    0.744444      0                         3077          0    0   
+warming stack (30 s, discarded)…
+stopping: 2 consecutive failing steps
+run                                               scenario    mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_codes  max_inflight  p50  p90 
+results/scaling/20261206T204642Z-api/n2/rate-100  api-n2-100  open  100          100           0                     100                0        0           0             0                         52            0    0   
+results/scaling/20261206T204642Z-api/n2/rate-200  api-n2-200  open  200          200           0                     200                0        0           0             0                         37            0    0   
+results/scaling/20261206T204642Z-api/n2/rate-300  api-n2-300  open  300          300           0                     300                0        0           0             0                         80            0    0   
+results/scaling/20261206T204642Z-api/n2/rate-400  api-n2-400  open  400          400           0                     298.8              0        0.252917    0             0                         839           0    0   
+results/scaling/20261206T204642Z-api/n2/rate-600  api-n2-600  open  600          600           0                     26.6               0        0.955667    0.808556      0                         3107          0    0   
+warming stack (30 s, discarded)…
+stopping: 2 consecutive failing steps
+run                                               scenario    mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_codes  max_inflight  p50  p90 
+results/scaling/20261206T204642Z-api/n4/rate-100  api-n4-100  open  100          100           0                     100                0        0           0             0                         30            0    0   
+results/scaling/20261206T204642Z-api/n4/rate-200  api-n4-200  open  200          200           0                     200                0        0           0             0                         21            0    0   
+results/scaling/20261206T204642Z-api/n4/rate-300  api-n4-300  open  300          300           0                     300                0        0           0             0                         171           0    0   
+results/scaling/20261206T204642Z-api/n4/rate-400  api-n4-400  open  400          400           0                     74.4               0        0.814083    8.3e-05       0                         887           0    0   
+results/scaling/20261206T204642Z-api/n4/rate-600  api-n4-600  open  600          600           0                     14.5               0        0.975778    0.865889      0                         3112          0    0   
+
+##### 2026-12-06T21:01:55Z spike
+warming stack (30 s, discarded)…
+=== spike 1000 → 10000
+  offered 3250 rps → achieved 3250 rps (redirects 3211/s, writes 22/s), dropped 0, max in-flight 3157
+  read latency  p50 6.879 p90 106.367 p95 166.015 p99 295.935 p99.9 454.399 max 590.849 ms
+  status 201=2647, 302=385313, 503=2040  error_rate 0.523 %  generator_cpu 37%  late_dispatch_max 140.74 ms
+  cpu cores avg by service: edge=0.43, redirect=0.27, postgres=0.26, redpanda=0.22, dynamodb=0.16, worker=0.12, api=0.09, lb=0.05, redis=0.05
+pre-spike: p95 median 2.72 ms, in-flight median 7, throughput 1000/s
+spike (1000→10000 rps for 30s): throughput 10000/s, p95 max 327.9 ms, p99 max 487.9 ms, max in-flight 3157, errors 2040, dropped 0
+recovery after spike end: 0 s; errors after spike 0
+=== spike 5000 → 20000
+  offered 8750 rps → achieved 8721 rps (redirects 8596/s, writes 62/s), dropped 3496, max in-flight 20000
+  read latency  p50 136.447 p90 841.215 p95 929.791 p99 1058.815 p99.9 1341.439 max 1604.448 ms
+  status 0=7, 201=7478, 302=1031518, 503=7499  error_rate 0.717 %  generator_cpu 54.6%  late_dispatch_max 202.17 ms
+  cpu cores avg by service: edge=0.61, postgres=0.57, redirect=0.35, redpanda=0.20, dynamodb=0.18, worker=0.15, api=0.14, lb=0.08, redis=0.06
+pre-spike: p95 median 6.22 ms, in-flight median 77, throughput 5000/s
+spike (5000→20000 rps for 30s): throughput 19883/s, p95 max 1095.7 ms, p99 max 1359.9 ms, max in-flight 20000, errors 7136, dropped 3496
+recovery after spike end: 5 s; errors after spike 370
+##### 2026-12-06T21:06:53Z CAMPAIGN DONE

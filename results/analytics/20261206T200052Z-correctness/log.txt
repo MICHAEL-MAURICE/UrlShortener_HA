@@ -1,0 +1,2 @@
+20:01:18 persisted=113394 → SIGKILL all workers
+20:01:25 persisted=188394 → SIGKILL all workers

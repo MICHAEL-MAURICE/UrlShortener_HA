@@ -1,0 +1,51 @@
+No profile or providers specified, defaulting to trace profiles 'dotnet-common' + 'dotnet-sampled-thread-time'.
+
+Provider Name                           Keywords            Level               Enabled By
+Microsoft-Windows-DotNETRuntime         0x000000100003801D  Informational(4)    --profile
+Microsoft-DotNETCore-SampleProfiler     0x0000F00000000000  Informational(4)    --profile
+
+[ERROR] Microsoft.Diagnostics.NETCore.Client.ServerNotAvailableException: Unable to connect to the server. Cannot assign requested address
+ ---> System.Net.Sockets.SocketException (99): Cannot assign requested address
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.CreateException(SocketError error, Boolean forAsyncThrow)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ConnectAsync(Socket socket, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.ConnectAsync(EndPoint remoteEP, CancellationToken cancellationToken)
+   at Microsoft.Diagnostics.NETCore.Client.IpcEndpointHelper.ConnectAsync(IpcEndpointConfig config, CancellationToken token) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsIpc/IpcTransport.cs:line 124
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Microsoft.Diagnostics.NETCore.Client.IpcEndpointHelper.ConnectAsync(IpcEndpointConfig config, CancellationToken token)
+   at Microsoft.Diagnostics.NETCore.Client.DiagnosticPortIpcEndpoint.ConnectAsync(CancellationToken token) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsIpc/IpcTransport.cs:line 212
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Microsoft.Diagnostics.NETCore.Client.DiagnosticPortIpcEndpoint.ConnectAsync(CancellationToken token)
+   at Microsoft.Diagnostics.NETCore.Client.IpcClient.SendMessageGetContinuationAsync(IpcEndpoint endpoint, IpcMessage message, CancellationToken cancellationToken) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsIpc/IpcClient.cs:line 79
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Microsoft.Diagnostics.NETCore.Client.IpcClient.SendMessageGetContinuationAsync(IpcEndpoint endpoint, IpcMessage message, CancellationToken cancellationToken)
+   at Microsoft.Diagnostics.NETCore.Client.EventPipeSession.StartAsync(IpcEndpoint endpoint, EventPipeSessionConfiguration config, CancellationToken cancellationToken) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsClient/EventPipeSession.cs:line 52
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Microsoft.Diagnostics.NETCore.Client.EventPipeSession.StartAsync(IpcEndpoint endpoint, EventPipeSessionConfiguration config, CancellationToken cancellationToken)
+   at Microsoft.Diagnostics.NETCore.Client.DiagnosticsClient.StartEventPipeSessionAsync(EventPipeSessionConfiguration configuration, CancellationToken token) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsClient/DiagnosticsClient.cs:line 149
+   at Microsoft.Diagnostics.Tools.Trace.CollectCommandHandler.<>c.<<-ctor>b__4_0>d.MoveNext() in /_/src/Tools/dotnet-trace/CommandLine/Commands/CollectCommand.cs:line 29
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Microsoft.Diagnostics.Tools.Trace.CollectCommandHandler.<>c.<.ctor>b__4_0(DiagnosticsClient client, EventPipeSessionConfiguration config, CancellationToken ct)
+   at Microsoft.Diagnostics.Tools.Trace.CollectCommandHandler.Collect(CancellationToken ct, CommandLineConfiguration cliConfig, Int32 processId, FileInfo output, UInt32 buffersize, String[] providers, String[] profile, TraceFileFormat format, TimeSpan duration, String clrevents, String clreventlevel, String name, String diagnosticPort, Boolean showchildio, Boolean resumeRuntime, String stoppingEventProviderName, String stoppingEventEventName, String stoppingEventPayloadFilter, Nullable`1 rundown, String dsrouter, EventPipeBufferingMode bufferingMode) in /_/src/Tools/dotnet-trace/CommandLine/Commands/CollectCommand.cs:line 263
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Microsoft.Diagnostics.Tools.Trace.CollectCommandHandler.Collect(CancellationToken ct, CommandLineConfiguration cliConfig, Int32 processId, FileInfo output, UInt32 buffersize, String[] providers, String[] profile, TraceFileFormat format, TimeSpan duration, String clrevents, String clreventlevel, String name, String diagnosticPort, Boolean showchildio, Boolean resumeRuntime, String stoppingEventProviderName, String stoppingEventEventName, String stoppingEventPayloadFilter, Nullable`1 rundown, String dsrouter, EventPipeBufferingMode bufferingMode)
+   at Microsoft.Diagnostics.Tools.Trace.CollectCommandHandler.<>c.<CollectCommand>b__8_0(ParseResult parseResult, CancellationToken ct) in /_/src/Tools/dotnet-trace/CommandLine/Commands/CollectCommand.cs:line 574
+   at System.CommandLine.Invocation.AnonymousAsynchronousCommandLineAction.InvokeAsync(ParseResult parseResult, CancellationToken cancellationToken)
+   at System.CommandLine.Invocation.InvocationPipeline.InvokeAsync(ParseResult parseResult, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at System.CommandLine.Invocation.InvocationPipeline.InvokeAsync(ParseResult parseResult, CancellationToken cancellationToken)
+   at System.CommandLine.ParseResult.InvokeAsync(CancellationToken cancellationToken)
+   at Microsoft.Internal.Common.Utils.ProcessTerminationHandler.InvokeAsync(ParseResult parseResult, String blockedSignals) in /_/src/Tools/Common/ProcessTerminationHandler.cs:line 28
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Microsoft.Internal.Common.Utils.ProcessTerminationHandler.InvokeAsync(ParseResult parseResult, String blockedSignals)
+   at Microsoft.Diagnostics.Tools.Trace.Program.Main(String[] args) in /_/src/Tools/dotnet-trace/Program.cs:line 40
+   at Microsoft.Diagnostics.Tools.Trace.Program.<Main>(String[] args)
+--- End of stack trace from previous location ---
+   at Microsoft.Diagnostics.NETCore.Client.IpcEndpointHelper.ConnectAsync(IpcEndpointConfig config, CancellationToken token) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsIpc/IpcTransport.cs:line 124
+   --- End of inner exception stack trace ---
+   at Microsoft.Diagnostics.NETCore.Client.IpcEndpointHelper.ConnectAsync(IpcEndpointConfig config, CancellationToken token) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsIpc/IpcTransport.cs:line 134
+   at Microsoft.Diagnostics.NETCore.Client.DiagnosticPortIpcEndpoint.ConnectAsync(CancellationToken token) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsIpc/IpcTransport.cs:line 212
+   at Microsoft.Diagnostics.NETCore.Client.IpcClient.SendMessageGetContinuationAsync(IpcEndpoint endpoint, IpcMessage message, CancellationToken cancellationToken) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsIpc/IpcClient.cs:line 79
+   at Microsoft.Diagnostics.NETCore.Client.EventPipeSession.StartAsync(IpcEndpoint endpoint, EventPipeSessionConfiguration config, CancellationToken cancellationToken) in /_/src/Microsoft.Diagnostics.NETCore.Client/DiagnosticsClient/EventPipeSession.cs:line 52
+   at Microsoft.Diagnostics.Tools.Trace.CollectCommandHandler.<>c.<<-ctor>b__4_0>d.MoveNext() in /_/src/Tools/dotnet-trace/CommandLine/Commands/CollectCommand.cs:line 29
+--- End of stack trace from previous location ---
+   at Microsoft.Diagnostics.Tools.Trace.CollectCommandHandler.Collect(CancellationToken ct, CommandLineConfiguration cliConfig, Int32 processId, FileInfo output, UInt32 buffersize, String[] providers, String[] profile, TraceFileFormat format, TimeSpan duration, String clrevents, String clreventlevel, String name, String diagnosticPort, Boolean showchildio, Boolean resumeRuntime, String stoppingEventProviderName, String stoppingEventEventName, String stoppingEventPayloadFilter, Nullable`1 rundown, String dsrouter, EventPipeBufferingMode bufferingMode) in /_/src/Tools/dotnet-trace/CommandLine/Commands/CollectCommand.cs:line 263

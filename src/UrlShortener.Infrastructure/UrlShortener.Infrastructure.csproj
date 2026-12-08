@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\UrlShortener.Application\UrlShortener.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.DynamoDBv2" />
+    <PackageReference Include="AWSSDK.CloudFront" />
+    <PackageReference Include="AWSSDK.DynamoDBStreams" />
+    <PackageReference Include="AWSSDK.Route53RecoveryCluster" />
+    <PackageReference Include="StackExchange.Redis" />
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Dapper" />
+    <PackageReference Include="Confluent.Kafka" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Polly.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Postgres\Migrations\*.sql" />
+    <InternalsVisibleTo Include="UrlShortener.UnitTests" />
+    <InternalsVisibleTo Include="UrlShortener.IntegrationTests" />
+    <InternalsVisibleTo Include="UrlShortener.LoadTest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+[20261206T172603Z-edge-mixed-cold-r1-g0] dataset=2000 mode=closed stages=64@20s write_fraction=0.0099 dist=zipf hot=0 target=http://localhost:8080 gen=1/1
+  offered 12388 rps → achieved 12388 rps (redirects 12267/s, writes 121/s), dropped 0, max in-flight 64
+  read latency  p50 3.301 p90 8.191 p95 11.071 p99 27.375 p99.9 105.343 max 221.68 ms
+  write latency p50 30.031 p95 140.159 p99 207.103 max 376.006 ms
+  status 201=2424, 302=245340  error_rate 0.000 %  generator_cpu 41.7%  late_dispatch_max 0 ms
+  edge hit ratio 99.1 %
+  origin layers redirect@store=2000
+  verdict: PASS
+  cpu cores avg by service: redirect=0.50, edge=0.39, dynamodb=0.35, postgres=0.31, api=0.26, worker=0.23, redpanda=0.12, redis=0.05, lb=0.04
+  host core busy avg: 0=83%, 1=84%, 2=79%, 3=76%

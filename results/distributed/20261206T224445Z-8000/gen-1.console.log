@@ -1,0 +1,6 @@
+[dist-20261206T224445Z-8000-g1] dataset=50000 mode=open stages=8000@5s → 8000@30s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=2/2
+  offered 4000 rps → achieved 4000 rps (redirects 3962/s, writes 38/s), dropped 0, max in-flight 1440
+  read latency  p50 5.759 p90 50.335 p95 79.359 p99 136.831 p99.9 203.007 max 405.925 ms
+  write latency p50 31.551 p95 214.143 p99 434.431 max 590.698 ms
+  status 201=1142, 302=118857  error_rate 0.000 %  generator_cpu 45.4%  late_dispatch_max 96.49 ms
+  verdict: PASS

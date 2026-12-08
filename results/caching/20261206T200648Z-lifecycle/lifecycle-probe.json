@@ -1,0 +1,275 @@
+{
+ "disable_to_404_edge": {
+  "n": 20,
+  "observed": 20,
+  "never_404": 0,
+  "p50_s": 0.22751975059509277,
+  "max_s": 0.4567725658416748
+ },
+ "disable_to_404_origin": {
+  "n": 20,
+  "observed": 20,
+  "never_404": 0,
+  "p50_s": 0.028226137161254883,
+  "max_s": 0.051900625228881836
+ },
+ "expiry_to_404_edge": {
+  "n": 20,
+  "observed": 20,
+  "never_404": 0,
+  "p50_s": -0.03787660598754883,
+  "max_s": 0.04988670349121094
+ },
+ "expiry_to_404_origin": {
+  "n": 20,
+  "observed": 20,
+  "never_404": 0,
+  "p50_s": -0.07991552352905273,
+  "max_s": 0.06942152976989746
+ },
+ "late_302_after_bound": 0,
+ "probe_requests": 33562,
+ "bound_s": 60,
+ "per_link": {
+  "5EjdV3Q": {
+   "first404_edge": 0.4567725658416748,
+   "first404_origin": 0.003718137741088867,
+   "late302": 0,
+   "requests": 832
+  },
+  "vUEvOAL": {
+   "first404_edge": 0.3872261047363281,
+   "first404_origin": 0.029433250427246094,
+   "late302": 0,
+   "requests": 810
+  },
+  "AWCs6Ul": {
+   "first404_edge": 0.29153990745544434,
+   "first404_origin": 0.04983186721801758,
+   "late302": 0,
+   "requests": 824
+  },
+  "eOWaihk": {
+   "first404_edge": 0.3166544437408447,
+   "first404_origin": 0.012614965438842773,
+   "late302": 0,
+   "requests": 818
+  },
+  "aUPdUTR": {
+   "first404_edge": 0.26733827590942383,
+   "first404_origin": 0.051900625228881836,
+   "late302": 0,
+   "requests": 817
+  },
+  "iYNGn5u": {
+   "first404_edge": 0.22751975059509277,
+   "first404_origin": 0.05175352096557617,
+   "late302": 0,
+   "requests": 808
+  },
+  "lzLooYl": {
+   "first404_edge": 0.1650710105895996,
+   "first404_origin": 0.03564953804016113,
+   "late302": 0,
+   "requests": 818
+  },
+  "roEyyZc": {
+   "first404_edge": 0.1041250228881836,
+   "first404_origin": 0.009135723114013672,
+   "late302": 0,
+   "requests": 808
+  },
+  "wATlpEz": {
+   "first404_edge": 0.013255119323730469,
+   "first404_origin": 0.017652511596679688,
+   "late302": 0,
+   "requests": 812
+  },
+  "m5i2XdY": {
+   "first404_edge": 0.3014185428619385,
+   "first404_origin": 0.014257669448852539,
+   "late302": 0,
+   "requests": 816
+  },
+  "d7eON3T": {
+   "first404_edge": 0.2439258098602295,
+   "first404_origin": 0.041014671325683594,
+   "late302": 0,
+   "requests": 825
+  },
+  "x7weQ6K": {
+   "first404_edge": 0.18510985374450684,
+   "first404_origin": 0.028226137161254883,
+   "late302": 0,
+   "requests": 820
+  },
+  "AcowTxf": {
+   "first404_edge": 0.07676267623901367,
+   "first404_origin": 0.03987622261047363,
+   "late302": 0,
+   "requests": 835
+  },
+  "Txqh2Ui": {
+   "first404_edge": 0.30766987800598145,
+   "first404_origin": 0.030549049377441406,
+   "late302": 0,
+   "requests": 825
+  },
+  "QDc9ibA": {
+   "first404_edge": 0.2804701328277588,
+   "first404_origin": 0.026056766510009766,
+   "late302": 0,
+   "requests": 822
+  },
+  "XXRoN1x": {
+   "first404_edge": 0.20908784866333008,
+   "first404_origin": 0.039429426193237305,
+   "late302": 0,
+   "requests": 827
+  },
+  "1k7bY1D": {
+   "first404_edge": 0.22345852851867676,
+   "first404_origin": 0.01525425910949707,
+   "late302": 0,
+   "requests": 830
+  },
+  "hH04LQt": {
+   "first404_edge": 0.20529675483703613,
+   "first404_origin": 0.020894289016723633,
+   "late302": 0,
+   "requests": 818
+  },
+  "YkYvjyS": {
+   "first404_edge": 0.1089789867401123,
+   "first404_origin": 0.01383829116821289,
+   "late302": 0,
+   "requests": 818
+  },
+  "rrSysHx": {
+   "first404_edge": 0.0444643497467041,
+   "first404_origin": 0.007098197937011719,
+   "late302": 0,
+   "requests": 822
+  },
+  "ELlupGU": {
+   "first404_edge": -0.146653413772583,
+   "first404_origin": -0.12706542015075684,
+   "late302": 0,
+   "requests": 866
+  },
+  "TKmTWA1": {
+   "first404_edge": -0.10685515403747559,
+   "first404_origin": -0.1654524803161621,
+   "late302": 0,
+   "requests": 874
+  },
+  "hLT07ff": {
+   "first404_edge": -0.11144495010375977,
+   "first404_origin": -0.15662884712219238,
+   "late302": 0,
+   "requests": 863
+  },
+  "M17iPKF": {
+   "first404_edge": -0.11041760444641113,
+   "first404_origin": -0.16498327255249023,
+   "late302": 0,
+   "requests": 864
+  },
+  "C4nsEi2": {
+   "first404_edge": -0.13262414932250977,
+   "first404_origin": -0.12065482139587402,
+   "late302": 0,
+   "requests": 854
+  },
+  "QSOFoF0": {
+   "first404_edge": -0.11498236656188965,
+   "first404_origin": -0.09891366958618164,
+   "late302": 0,
+   "requests": 847
+  },
+  "pTmy4m6": {
+   "first404_edge": -0.12449073791503906,
+   "first404_origin": -0.11069726943969727,
+   "late302": 0,
+   "requests": 872
+  },
+  "ChWutHz": {
+   "first404_edge": -0.09638547897338867,
+   "first404_origin": -0.07991552352905273,
+   "late302": 0,
+   "requests": 852
+  },
+  "zkUZrwF": {
+   "first404_edge": -0.08570361137390137,
+   "first404_origin": -0.07381272315979004,
+   "late302": 0,
+   "requests": 870
+  },
+  "ujZFeEm": {
+   "first404_edge": -0.042543649673461914,
+   "first404_origin": -0.0932459831237793,
+   "late302": 0,
+   "requests": 860
+  },
+  "Ursih9L": {
+   "first404_edge": -0.021665096282958984,
+   "first404_origin": -0.08378052711486816,
+   "late302": 0,
+   "requests": 856
+  },
+  "ZSETp5l": {
+   "first404_edge": -0.021360397338867188,
+   "first404_origin": -0.08129000663757324,
+   "late302": 0,
+   "requests": 856
+  },
+  "ndIlZOR": {
+   "first404_edge": -0.03787660598754883,
+   "first404_origin": -0.02324533462524414,
+   "late302": 0,
+   "requests": 841
+  },
+  "sKwok3d": {
+   "first404_edge": -0.03554725646972656,
+   "first404_origin": -0.019263267517089844,
+   "late302": 0,
+   "requests": 846
+  },
+  "k0kD4Kr": {
+   "first404_edge": -0.008121252059936523,
+   "first404_origin": -0.052751779556274414,
+   "late302": 0,
+   "requests": 856
+  },
+  "yRUduCL": {
+   "first404_edge": 0.04988670349121094,
+   "first404_origin": -0.012392520904541016,
+   "late302": 0,
+   "requests": 858
+  },
+  "dMqDROi": {
+   "first404_edge": -0.01229238510131836,
+   "first404_origin": 0.028155803680419922,
+   "late302": 0,
+   "requests": 860
+  },
+  "3zhdM11": {
+   "first404_edge": -0.009544610977172852,
+   "first404_origin": 0.016582012176513672,
+   "late302": 0,
+   "requests": 862
+  },
+  "oTwBLgm": {
+   "first404_edge": 0.04758119583129883,
+   "first404_origin": 0.06942152976989746,
+   "late302": 0,
+   "requests": 848
+  },
+  "iBBDF9Q": {
+   "first404_edge": 0.016292333602905273,
+   "first404_origin": 0.03421592712402344,
+   "late302": 0,
+   "requests": 852
+  }
+ }
+}

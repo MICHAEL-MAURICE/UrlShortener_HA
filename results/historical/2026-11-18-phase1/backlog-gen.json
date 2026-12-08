@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-11-18T23:54:33.6559316Z",
+  "machine": {
+    "processor_count": 4,
+    "os": "Unix 6.18.44.595"
+  },
+  "options": {
+    "target": "http://localhost:8080",
+    "api": "http://localhost:8080",
+    "scenarios": [
+      "mixed"
+    ],
+    "cache_modes": [
+      "warm"
+    ],
+    "duration": 10,
+    "concurrency": 64,
+    "links": 300,
+    "write_ratio": 0,
+    "viral_share": 0.9,
+    "zipf": 1,
+    "api_key": "dev-key-loadtest",
+    "redis": "localhost:6379",
+    "metrics": [
+      "http://localhost:8081/metrics",
+      "http://localhost:8082/metrics"
+    ],
+    "out": "results/backlog-gen.json"
+  },
+  "runs": [
+    {
+      "scenario": "mixed",
+      "cache": "warm",
+      "target": "http://localhost:8080",
+      "duration_seconds": 10,
+      "concurrency": 64,
+      "reads": {
+        "count": 284020,
+        "rps": 28394.4,
+        "p50": 1.97,
+        "p95": 4.44,
+        "p99": 6.77,
+        "max": 30.29
+      },
+      "writes": {
+        "count": 0,
+        "rps": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "status_codes": {
+        "302": 284020
+      },
+      "transport_errors": 0,
+      "edge_hits": 284020,
+      "edge_misses": 0,
+      "origin_layers": {
+        "notfound@store": 0,
+        "redirect@redis": 0,
+        "notfound@local": 0,
+        "redirect@local": 0,
+        "redirect@store": 0
+      }
+    }
+  ]
+}

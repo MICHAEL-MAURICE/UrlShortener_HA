@@ -1,0 +1,1 @@
+dotnet tools/UrlShortener.LoadTest/bin/Release/net10.0/UrlShortener.LoadTest.dll run --out results/calibration/20261206T221951Z-k6-crosscheck/dotnet-2000 --scenario crosscheck-2000 --target http://172.30.0.10:8080 --dataset results/datasets/z-50000.txt --mix read-only --distribution uniform --rate 2000 --duration 30s --warmup 5s

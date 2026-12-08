@@ -1,0 +1,7 @@
+[20261207T151948Z-calibrate-5000-g0] dataset=1 mode=open stages=5000@5s → 5000@15s write_fraction=0 dist=zipf hot=0 target=http://localhost:8404 gen=1/1
+  offered 5000 rps → achieved 5000 rps (redirects 0/s, writes 0/s), dropped 0, max in-flight 1025
+  read latency  p50 0.943 p90 2.185 p95 3.765 p99 15.567 p99.9 60.383 max 84.198 ms
+  status 200=74997  error_rate 100.000 %  generator_cpu 67.7%  late_dispatch_max 16.4 ms
+  verdict: PASS
+  cpu cores avg by service: lb=0.14, worker=0.10, dynamodb=0.10, redirect=0.08, api=0.05, redpanda=0.04, edge=0.03, postgres=0.03, redis=0.02
+  host core busy avg: 0=69%, 1=72%, 2=69%, 3=74%

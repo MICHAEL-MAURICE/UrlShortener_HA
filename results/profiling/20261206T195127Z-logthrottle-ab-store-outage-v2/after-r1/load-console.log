@@ -1,0 +1,5 @@
+[20261206T195414Z-profile-after-r1-g0] dataset=50000 mode=open stages=3000@5s → 3000@40s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 2908/s, writes 0/s), dropped 0, max in-flight 502
+  read latency  p50 1.486 p90 6.143 p95 13.415 p99 405.503 p99.9 421.119 max 547.278 ms
+  status 302=116324, 503=3675  error_rate 3.062 %  generator_cpu 52.9%  late_dispatch_max 143.84 ms
+  verdict: FAIL — read p99 405.503 ms > 250; error rate 3.063 % > 0.100 %

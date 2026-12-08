@@ -1,0 +1,2 @@
+before: published=647927 dropped_delivery_failed=11520 raw_click_inserts=23225385
+after:  published=734233 dropped_delivery_failed=109541 raw_click_inserts=23396882

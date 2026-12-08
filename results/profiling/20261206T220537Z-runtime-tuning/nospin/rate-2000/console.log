@@ -1,0 +1,8 @@
+[20261206T221139Z-runtime-nospin-2000-g0] dataset=50000 mode=open stages=2000@5s → 2000@30s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 2000 rps → achieved 2000 rps (redirects 2000/s, writes 0/s), dropped 0, max in-flight 33
+  read latency  p50 0.948 p90 2.022 p95 3.107 p99 6.427 p99.9 12.855 max 28.601 ms
+  status 302=60000  error_rate 0.000 %  generator_cpu 47.3%  late_dispatch_max 5.94 ms
+  origin layers redirect@redis=38219, redirect@local=31780
+  verdict: PASS
+  cpu cores avg by service: redirect=0.46, redpanda=0.14, lb=0.13, redis=0.05, api=0.03, edge=0.03, postgres=0.02, dynamodb=0.02, aspire-dashboard=0.01
+  host core busy avg: 0=44%, 1=28%, 2=28%, 3=47%

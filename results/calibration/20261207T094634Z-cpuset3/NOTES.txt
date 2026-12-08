@@ -1,0 +1,13 @@
+Host-B reference calibration. Same command as results/calibration/20261206T172013Z-cpuset3 (host A): generator pinned
+to core 3, target HAProxy /healthz (no application code). "error_rate 100 %" only means the target returns 200
+instead of 302; it is expected for this target.
+
+| rate | host A (20261206T172013Z): gen CPU / p95 / p99 | host B (this run): gen CPU / p95 / p99 |
+|---|---|---|
+| 5k  | 57.8 % / 1.8 / 4.2 ms  | 70.8 % / 6.0 / 16.5 ms |
+| 10k | 64.4 % / 2.2 / 8.6 ms  | 76.0 % / 7.6 / 74.1 ms |
+| 20k | 80.9 % / 3.1 / 41.6 ms | 88.2 % / 253 / 312 ms (generator saturated) |
+
+Host A: "Intel Xeon Processor @ 2.30GHz", kernel 6.18.44-fc-v1252. Host B: "@ 2.10GHz", fc-v1300. Both have 4 vCPUs.
+Per request, the generator needs ~20 % more CPU on host B, and its clean range ends between 10k and 20k rps
+(host A: 30k). Results from the two hosts are not comparable and are reported separately.

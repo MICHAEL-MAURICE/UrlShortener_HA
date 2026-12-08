@@ -1,0 +1,11 @@
+Host B series (VM restarted 2026-12-07; "Intel Xeon Processor @ 2.10GHz", kernel fc-v1300). Not comparable with the
+host-A series in 20261206T201129Z-redirect-fixed; see results/calibration/20261207T094634Z-cpuset3/NOTES.txt.
+Same script and parameters as host A: N replicas on cores 1-2, infrastructure on core 0, generator on core 3,
+read-only Zipf over 50k links, prewarmed, analytics worker stopped, p95 <= 50 ms / p99 <= 250 ms.
+
+Observations recorded from the step data (summarize.py):
+- 16 replicas at 500 rps: redirect CPU 1.93 cores of 2, memory 1.8 GB. That is ~0.12 cores per idle replica,
+  consistent with the 0.134 cores measured for one idle replica on host A (runtime_tuning).
+- L1 share falls with the replica count. At 500 rps it was 10 % with 16 replicas and 34 % with 1, because each replica
+  warms its own L1.
+- The datasets were re-seeded (new links). The earlier inputs are in results/datasets/archive-20261206/.

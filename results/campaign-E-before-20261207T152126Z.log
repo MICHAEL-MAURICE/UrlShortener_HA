@@ -1,0 +1,98 @@
+##### 2026-12-07T15:21:26Z before redis-partition fail=30s rep=1
+Build succeeded.
+warming stack (30 s, discarded)…
+=== chaos: redis-partition
+  offered 2000 rps → achieved 2000 rps (redirects 1949/s, writes 19/s), dropped 0, max in-flight 2005
+  status 0=1, 201=1666, 302=175363, 503=2969  error_rate 1.650 %  generator_cpu 47.1%  late_dispatch_max 164.54 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 0.9917, '404': 0, '5xx': 331, 'timeouts': 1, 'p99_max_ms': 2052.095}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.96037, '404': 0, '5xx': 2378, 'timeouts': 0, 'p99_max_ms': 2162.687}
+after:  {'seconds': 40, 'requests': 79999, 'availability': 0.99675, '404': 0, '5xx': 260, 'timeouts': 0, 'p99_max_ms': 628.223}
+first error-free second after recovery action: 2
+before: published=183 raw_click_inserts=21901591
+after:  published=100734 raw_click_inserts=22118849
+##### 2026-12-07T15:24:08Z before redis-down fail=30s rep=1
+Build succeeded.
+=== chaos: redis-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 794
+  status 201=1803, 302=178193, 503=4  error_rate 0.002 %  generator_cpu 49%  late_dispatch_max 131.32 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 525.311}
+during: {'seconds': 30, 'requests': 60000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 391.679}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 0.99995, '404': 0, '5xx': 4, 'timeouts': 0, 'p99_max_ms': 427.519}
+first error-free second after recovery action: 1
+before: published=100734 raw_click_inserts=22118849
+after:  published=191159 raw_click_inserts=22306945
+##### 2026-12-07T15:26:17Z before redis-partition fail=30s rep=2
+Build succeeded.
+=== chaos: redis-partition
+  offered 2000 rps → achieved 2000 rps (redirects 1979/s, writes 20/s), dropped 0, max in-flight 578
+  status 201=1803, 302=178065, 503=132  error_rate 0.073 %  generator_cpu 49%  late_dispatch_max 120.86 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 570.367}
+during: {'seconds': 30, 'requests': 60000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 415.743}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 0.99835, '404': 0, '5xx': 132, 'timeouts': 0, 'p99_max_ms': 403.455}
+first error-free second after recovery action: 0
+before: published=191159 raw_click_inserts=22306945
+after:  published=285128 raw_click_inserts=22494913
+##### 2026-12-07T15:28:13Z before redis-down fail=30s rep=2
+Build succeeded.
+=== chaos: redis-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 974
+  status 201=1803, 302=178196  error_rate 0.000 %  generator_cpu 51.1%  late_dispatch_max 156.14 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 366.591}
+during: {'seconds': 30, 'requests': 60000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 617.983}
+after:  {'seconds': 40, 'requests': 79999, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 664.575}
+first error-free second after recovery action: 0
+before: published=285128 raw_click_inserts=22494913
+after:  published=377572 raw_click_inserts=22683012
+##### 2026-12-07T15:30:09Z before redis-partition fail=30s rep=3
+Build succeeded.
+=== chaos: redis-partition
+  offered 2000 rps → achieved 2000 rps (redirects 1978/s, writes 20/s), dropped 0, max in-flight 607
+  status 201=1803, 302=178011, 503=184  error_rate 0.102 %  generator_cpu 50.2%  late_dispatch_max 139.93 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 232.831}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.99833, '404': 0, '5xx': 100, 'timeouts': 0, 'p99_max_ms': 482.303}
+after:  {'seconds': 40, 'requests': 79998, 'availability': 0.99895, '404': 0, '5xx': 84, 'timeouts': 0, 'p99_max_ms': 406.271}
+first error-free second after recovery action: 1
+before: published=377572 raw_click_inserts=22683012
+after:  published=469912 raw_click_inserts=22870926
+##### 2026-12-07T15:32:04Z before redis-down fail=30s rep=3
+Build succeeded.
+=== chaos: redis-down
+  offered 2000 rps → achieved 2000 rps (redirects 1976/s, writes 20/s), dropped 0, max in-flight 1128
+  status 201=1803, 302=177863, 503=334  error_rate 0.186 %  generator_cpu 49.8%  late_dispatch_max 147 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 359.935}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.99507, '404': 0, '5xx': 296, 'timeouts': 0, 'p99_max_ms': 623.615}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 0.99952, '404': 0, '5xx': 38, 'timeouts': 0, 'p99_max_ms': 1153.023}
+first error-free second after recovery action: 0
+before: published=469912 raw_click_inserts=22870926
+after:  published=564070 raw_click_inserts=23058692
+##### 2026-12-07T15:34:01Z before kafka-down fail=30s rep=1
+Build succeeded.
+=== chaos: kafka-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 1025
+  status 201=1803, 302=178195, 503=2  error_rate 0.001 %  generator_cpu 51.3%  late_dispatch_max 133.99 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 301.055}
+during: {'seconds': 30, 'requests': 60000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 251.135}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 0.99997, '404': 0, '5xx': 2, 'timeouts': 0, 'p99_max_ms': 1285.119}
+first error-free second after recovery action: 0
+before: published=564070 raw_click_inserts=23058692
+after:  published=647927 dropped_delivery_failed=11520 raw_click_inserts=23225385
+##### 2026-12-07T15:35:57Z before kafka-down fail=120s rep=1
+Build succeeded.
+=== chaos: kafka-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 639
+  status 201=3633, 302=356360, 503=5  error_rate 0.001 %  generator_cpu 51.9%  late_dispatch_max 150.96 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 344.831}
+during: {'seconds': 120, 'requests': 240000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 205.823}
+after:  {'seconds': 40, 'requests': 79998, 'availability': 0.99994, '404': 0, '5xx': 5, 'timeouts': 0, 'p99_max_ms': 414.975}
+first error-free second after recovery action: 0
+before: published=647927 dropped_delivery_failed=11520 raw_click_inserts=23225385
+after:  published=734233 dropped_delivery_failed=109541 raw_click_inserts=23396882
+##### 2026-12-07T15:39:23Z DONE results/chaos/20261207T152126Z-hostC-before

@@ -1,0 +1,11 @@
+[20261206T173030Z-edge-viral-warm-r3-g0] dataset=2000 mode=closed stages=64@20s write_fraction=0.0099 dist=zipf hot=0.9 target=http://localhost:8080 gen=1/1
+prewarmed 2000 codes × 2 in 0.4s
+  offered 18004 rps → achieved 18004 rps (redirects 17831/s, writes 173/s), dropped 0, max in-flight 64
+  read latency  p50 2.795 p90 5.919 p95 7.455 p99 11.559 p99.9 20.255 max 40.11 ms
+  write latency p50 20.687 p95 47.423 p99 89.599 max 167.402 ms
+  status 201=3453, 302=356619  error_rate 0.000 %  generator_cpu 52.6%  late_dispatch_max 0 ms
+  edge hit ratio 99.8 %
+  origin layers redirect@redis=714
+  verdict: PASS
+  cpu cores avg by service: postgres=0.65, edge=0.56, api=0.24, dynamodb=0.22, redirect=0.18, worker=0.16, redpanda=0.12, redis=0.06, lb=0.04
+  host core busy avg: 0=88%, 1=86%, 2=91%, 3=85%

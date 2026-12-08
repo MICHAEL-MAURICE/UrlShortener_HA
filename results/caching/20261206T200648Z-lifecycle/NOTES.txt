@@ -1,0 +1,8 @@
+Lifecycle probe under a 3,000 rps background load (edge, mixed Zipf 50k; background run: 0.023 % errors, p95 10.1 ms).
+20 links disabled and 20 links expiring after 20 s, each hammered at 50 req/s through the edge and the origin.
+- disable → first 404: origin p50 28 ms / max 52 ms; edge p50 228 ms / max 457 ms (purge path). All 20 observed.
+- No 302 after the 60 s bound (late_302_after_bound = 0).
+- expiry → 404: the NEGATIVE p50 values are a probe artifact. This version measured against a single reference time
+  taken after the last link was created, so links created earlier legitimately expired "before" it (the 20 creates
+  take longer than the observed −80 ms). The probe now uses each link's own `expires_at` from the API response;
+  see the rerun in a later *-lifecycle directory.

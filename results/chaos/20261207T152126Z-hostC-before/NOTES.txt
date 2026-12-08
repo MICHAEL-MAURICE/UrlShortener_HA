@@ -1,0 +1,18 @@
+Chaos "before" campaign on host C (see host-calibration-ref.txt), build before the two changes of 2026-12-07 afternoon
+(L1 clear deferred until the Redis breaker closes; Kafka producer MessageTimeoutMs 30 s -> 300 s with bounded queue).
+Driver: campaign script run-e.sh (chaos.sh once per run, OUT=<exp>-f<fail>-r<rep>); comparison: scripts/bench/chaos_compare.py
+-> compare.csv. 2,000 rps origin path, mixed 100:1, Zipf over 50k links; fault 30 s (and 120 s for kafka-down).
+
+Known measurement defects in this directory (kept as measured):
+1. click-accounting.txt "published"/"dropped_*" counters cover ONE redirect replica only. The driver scraped fixed IPs
+   (172.30.1.13/.14); the redirect containers had been recreated at the first run's warm-up and moved to .14/.15, so
+   .13 returned nothing. The replica at .14 was counted in every run. Fixed for the "after" campaign (dynamic list).
+2. The first run (redis-partition-f30-r1) includes the 30 s stack warm-up traffic in its raw_click_inserts delta
+   (217,258 inserts vs 175,363 redirects). Ignore that run's click columns.
+
+Primary click-loss measure (exact, independent of 1.): raw_click_inserts delta (pg_stat_user_tables, after the
+backlog settled) versus redirects counted by the client. In every run without a Kafka fault (r2, r3 and all
+redis-down), inserts - redirects = 9,903 exactly: the 5 s warm-up (~1,980 redirects/s), which the client excludes.
+So lost clicks = redirects + 9,903 - inserts:
+  kafka-down 30 s : 178,195 + 9,903 - 166,693 = 21,405 lost (single-replica counter: 11,520 delivery_failed, ~half)
+  kafka-down 120 s: 356,360 + 9,903 - 171,497 = 194,766 lost (single-replica counter: 98,021, ~half)

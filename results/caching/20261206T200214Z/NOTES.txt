@@ -1,0 +1,5 @@
+Admission-threshold rerun with --prewarm 1 (every key requested once before the measured window), 6,000 rps
+read-only Zipf(1.0) over 50k links, origin, one run per threshold.
+- threshold-2-zipf50k is PERTURBED: 506 requests returned 503 "unavailable@store" (a DynamoDB Local stall during
+  that window), which drives its p95 (250 ms). Its L1 share (54.7 %) is still meaningful.
+- Comparison of threshold 1 vs 3 is single-run; see docs/performance-report.md §9.

@@ -1,0 +1,6 @@
+ Container urlshortener-dynamodb-1 Stopping 
+ Container urlshortener-dynamodb-1 Stopped 
+inject 1796596445.358229789
+ Container urlshortener-dynamodb-1 Starting 
+ Container urlshortener-dynamodb-1 Started 
+recover 1796596476.156504599

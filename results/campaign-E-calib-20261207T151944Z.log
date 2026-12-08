@@ -1,0 +1,10 @@
+Build succeeded.
+  offered 5000 rps → achieved 5000 rps (redirects 0/s, writes 0/s), dropped 0, max in-flight 1025
+  read latency  p50 0.943 p90 2.185 p95 3.765 p99 15.567 p99.9 60.383 max 84.198 ms
+  status 200=74997  error_rate 100.000 %  generator_cpu 67.7%  late_dispatch_max 16.4 ms
+  offered 10000 rps → achieved 10000 rps (redirects 0/s, writes 0/s), dropped 0, max in-flight 2439
+  read latency  p50 1.079 p90 2.012 p95 3.083 p99 11.775 p99.9 95.871 max 114.855 ms
+  status 200=149998  error_rate 100.000 %  generator_cpu 78.3%  late_dispatch_max 96.57 ms
+  offered 20000 rps → achieved 20000 rps (redirects 0/s, writes 0/s), dropped 0, max in-flight 6950
+  read latency  p50 1.458 p90 9.815 p95 33.631 p99 131.007 p99.9 166.783 max 259.188 ms
+  status 200=299994  error_rate 100.000 %  generator_cpu 92.2%  late_dispatch_max 183.95 ms

@@ -1,0 +1,180 @@
+
+##### 2026-12-06T22:41:20Z chaos
+Build succeeded.
+=== chaos: redis-partition
+  offered 2000 rps → achieved 2000 rps (redirects 1968/s, writes 14/s), dropped 0, max in-flight 495
+  status 0=524, 201=1279, 302=177141, 503=1055  error_rate 0.877 %  generator_cpu 44.1%  late_dispatch_max 87.99 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 0.99992, '404': 0, '5xx': 0, 'timeouts': 3, 'p99_max_ms': 111.679}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.99132, '404': 0, '5xx': 0, 'timeouts': 521, 'p99_max_ms': 173.183}
+after:  {'seconds': 40, 'requests': 79999, 'availability': 0.98681, '404': 0, '5xx': 1055, 'timeouts': 0, 'p99_max_ms': 445.183}
+first error-free second after recovery action: 2
+=== chaos: redirect-restart
+  offered 2000 rps → achieved 2000 rps (redirects 1941/s, writes 20/s), dropped 0, max in-flight 3399
+  status 0=1, 201=1803, 302=174643, 503=3552  error_rate 1.974 %  generator_cpu 43.1%  late_dispatch_max 123.98 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 0.9891, '404': 0, '5xx': 435, 'timeouts': 1, 'p99_max_ms': 2803.711}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.94838, '404': 0, '5xx': 3097, 'timeouts': 0, 'p99_max_ms': 2036.735}
+after:  {'seconds': 40, 'requests': 79999, 'availability': 0.99975, '404': 0, '5xx': 20, 'timeouts': 0, 'p99_max_ms': 401.151}
+first error-free second after recovery action: 0
+
+##### 2026-12-06T22:44:42Z distributed (local, 2 generator processes)
+{
+  "generators": 2,
+  "inputs": [
+    "results/distributed/20261206T224445Z-8000/gen-0",
+    "results/distributed/20261206T224445Z-8000/gen-1"
+  ],
+  "offered_rps": 7999.9,
+  "achieved_rps": 7999.9,
+  "redirects_per_second": 7921.700000000001,
+  "writes_per_second": 78.2,
+  "dropped": 0,
+  "completed": 239996,
+  "error_rate_max": 0,
+  "read_latency_ms": {
+    "p50": 5.691,
+    "p90": 50.111,
+    "p95": 79.167,
+    "p99": 133.375,
+    "p999": 197.759,
+    "max": 406.015,
+    "mean": 17.153,
+    "count": 237650
+  },
+  "write_latency_ms": {
+    "p50": 32.063,
+    "p90": 142.847,
+    "p95": 213.887,
+    "p99": 417.279,
+    "p999": 571.391,
+    "max": 594.431,
+    "mean": 59.798,
+    "count": 2346
+  },
+  "all_pass": true
+}
+  cpu cores avg by service: postgres=0.43, edge=0.40, redirect=0.37, dynamodb=0.23, api=0.13, redpanda=0.13, worker=0.10, lb=0.08, redis=0.06
+  host core busy avg: 0=83%, 1=83%, 2=88%, 3=51%
+
+##### 2026-12-06T22:45:22Z soak
+memory_bytes_by_service,service=aspire-dashboard,189816832,196272128,15676047
+memory_bytes_by_service,service=container-exporter,12591104,14258176,9881878
+memory_bytes_by_service,service=dynamodb,1004032000,1014079488,137108129
+memory_bytes_by_service,service=edge,197206016,147931136,-1009564434
+memory_bytes_by_service,service=grafana,155090944,179339264,44538431
+memory_bytes_by_service,service=lb,85340160,87384064,15041661
+memory_bytes_by_service,service=node-exporter,9920512,12894208,24349817
+memory_bytes_by_service,service=postgres,2181328896,3025801216,-430534068
+memory_bytes_by_service,service=postgres-exporter,8138752,10575872,16764552
+memory_bytes_by_service,service=prometheus,93401088,94621696,3399789
+memory_bytes_by_service,service=redirect,318377984,278704128,-364555519
+memory_bytes_by_service,service=redis,16719872,21348352,57003883
+memory_bytes_by_service,service=redis-exporter,9490432,10530816,12440888
+memory_bytes_by_service,service=redpanda,442937344,456511488,140603285
+memory_bytes_by_service,service=worker,311640064,285773824,-42933908
+pg_connections,value,12,12,33
+redis_memory_bytes,value,9593456,14146296,62004799
+threadpool_queue_by_job,job=api,0,0,1
+threadpool_queue_by_job,job=redirect,0,0,5
+threadpool_queue_by_job,job=worker,0,0,0
+threadpool_threads_by_job,job=api,4,5,-14
+threadpool_threads_by_job,job=redirect,10,8,-54
+threadpool_threads_by_job,job=worker,8,9,-22
+
+latency drift: first-minute p95 4.90 ms → last-minute p95 9.42 ms
+memory_bytes_by_service,service=aspire-dashboard,194686976,188821504,3764349
+memory_bytes_by_service,service=container-exporter,15507456,15245312,-352409
+memory_bytes_by_service,service=dynamodb,1023361024,1340039168,1350790502
+memory_bytes_by_service,service=edge,148869120,164679680,13690060
+memory_bytes_by_service,service=grafana,178987008,150122496,-73191702
+memory_bytes_by_service,service=lb,88768512,89153536,-297081
+memory_bytes_by_service,service=node-exporter,16003072,15667200,-2021714
+memory_bytes_by_service,service=postgres,5821796352,5043744768,-4534003033
+memory_bytes_by_service,service=postgres-exporter,12824576,12775424,-2165155
+memory_bytes_by_service,service=prometheus,95264768,82825216,110470635
+memory_bytes_by_service,service=redirect,289017856,286539776,41138726
+memory_bytes_by_service,service=redis,22581248,25849856,14771963
+memory_bytes_by_service,service=redis-exporter,12345344,13275136,1309128
+memory_bytes_by_service,service=redpanda,459501568,467927040,25714853
+memory_bytes_by_service,service=worker,298450944,376360960,188249340
+pg_connections,value,12,11,-9
+redis_memory_bytes,value,14093888,17648272,14491957
+threadpool_queue_by_job,job=api,0,0,-0
+threadpool_queue_by_job,job=redirect,1,0,-1
+threadpool_queue_by_job,job=worker,0,0,-0
+threadpool_threads_by_job,job=api,5,8,1
+threadpool_threads_by_job,job=redirect,8,10,6
+threadpool_threads_by_job,job=worker,9,14,5
+
+latency drift: first-minute p95 5.55 ms → last-minute p95 11.46 ms
+memory_bytes_by_service,service=container-exporter,15314944,15073280,-444406
+memory_bytes_by_service,service=dynamodb,1600315392,1708580864,199742714
+memory_bytes_by_service,service=edge,160739328,161185792,-1436595
+memory_bytes_by_service,service=grafana,149372928,131510272,-32213500
+memory_bytes_by_service,service=init,0,0,0
+memory_bytes_by_service,service=lb,88506368,88403968,-141797
+memory_bytes_by_service,service=node-exporter,15847424,15011840,-1471254
+memory_bytes_by_service,service=postgres,6636339200,4731281408,-4887865926
+memory_bytes_by_service,service=postgres-exporter,12935168,11366400,-2935554
+memory_bytes_by_service,service=prometheus,84672512,77922304,-11989153
+memory_bytes_by_service,service=redirect,285802496,273395712,-35489170
+memory_bytes_by_service,service=redis,25792512,26595328,1170283
+memory_bytes_by_service,service=redis-exporter,13299712,12681216,-1364149
+memory_bytes_by_service,service=redpanda,468279296,489459712,32126328
+memory_bytes_by_service,service=worker,382681088,403709952,35352787
+pg_connections,value,12,14,30
+redis_memory_bytes,value,17509184,17581528,80661
+threadpool_queue_by_job,job=api,0,0,-0
+threadpool_queue_by_job,job=redirect,0,0,1
+threadpool_queue_by_job,job=worker,0,0,0
+threadpool_threads_by_job,job=api,7,6,-1
+threadpool_threads_by_job,job=redirect,8,9,-0
+threadpool_threads_by_job,job=worker,14,10,1
+
+latency drift: first-minute p95 6.58 ms → last-minute p95 5.49 ms
+
+##### 2026-12-06T23:36:42Z knee repetitions (3x)
+  host core busy avg: 0=83%, 1=82%, 2=83%, 3=68%
+run                                                             scenario                   mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_c
+results/stress/20261206T233649Z-final-edge-mixed-r1/rate-10000  final-edge-mixed-r1-10000  open  9999.7       9999.7        9898.7                100                0        9.7e-05     0             0                   
+results/stress/20261206T233649Z-final-edge-mixed-r1/rate-12500  final-edge-mixed-r1-12500  open  12499.9      12499.9       12375                 124.9              0        0           0             0                   
+results/stress/20261206T233649Z-final-edge-mixed-r1/rate-5000   final-edge-mixed-r1-5000   open  5000         5000          4950.7                49.3               0        0           0             0                   
+results/stress/20261206T233649Z-final-edge-mixed-r1/rate-7500   final-edge-mixed-r1-7500   open  7500         7500          7423.9                75.1               0        0.000124    0             0                   
+  host core busy avg: 0=84%, 1=85%, 2=84%, 3=62%
+run                                                              scenario                    mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid
+results/stress/20261206T233947Z-final-origin-mixed-r1/rate-2500  final-origin-mixed-r1-2500  open  2500         2500          2474.6                25.4               0        0           0             0                 
+results/stress/20261206T233947Z-final-origin-mixed-r1/rate-5000  final-origin-mixed-r1-5000  open  5000         5000          4950.2                49.3               0        0.0001      0             0                 
+results/stress/20261206T233947Z-final-origin-mixed-r1/rate-7500  final-origin-mixed-r1-7500  open  7499.9       7499.9        7424.8                75.1               0        0           0             0                 
+  host core busy avg: 0=80%, 1=80%, 2=79%, 3=63%
+run                                                             scenario                   mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_c
+results/stress/20261206T234209Z-final-edge-mixed-r2/rate-10000  final-edge-mixed-r2-10000  open  9999.6       9999.6        9898.9                94.5               0        0.00062     0             0                   
+results/stress/20261206T234209Z-final-edge-mixed-r2/rate-12500  final-edge-mixed-r2-12500  open  12499.6      12499.6       12374.7               118.5              0        0.000515    0             0                   
+results/stress/20261206T234209Z-final-edge-mixed-r2/rate-5000   final-edge-mixed-r2-5000   open  5000         5000          4950.7                49.3               0        0           0             0                   
+results/stress/20261206T234209Z-final-edge-mixed-r2/rate-7500   final-edge-mixed-r2-7500   open  7500         7500          7424.6                75.1               0        4e-05       0             0                   
+  host core busy avg: 0=88%, 1=87%, 2=88%, 3=59%
+run                                                              scenario                    mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid
+results/stress/20261206T234512Z-final-origin-mixed-r2/rate-2500  final-origin-mixed-r2-2500  open  2500         2500          2474.6                25.4               0        0           0             0                 
+results/stress/20261206T234512Z-final-origin-mixed-r2/rate-5000  final-origin-mixed-r2-5000  open  5000         5000          4950.7                49.3               0        0           0             0                 
+results/stress/20261206T234512Z-final-origin-mixed-r2/rate-7500  final-origin-mixed-r2-7500  open  7499.8       6251.6        5292.8                7.6                37444    0.152163    0.005764      0                 
+  host core busy avg: 0=86%, 1=86%, 2=87%, 3=68%
+run                                                             scenario                   mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid_c
+results/stress/20261206T234726Z-final-edge-mixed-r3/rate-10000  final-edge-mixed-r3-10000  open  9999.8       9999.8        9862                  53.9               0        0.008397    0             0                   
+results/stress/20261206T234726Z-final-edge-mixed-r3/rate-12500  final-edge-mixed-r3-12500  open  12499.5      12499.5       12372.2               117.1              0        0.000811    0             0                   
+results/stress/20261206T234726Z-final-edge-mixed-r3/rate-5000   final-edge-mixed-r3-5000   open  5000         5000          4950.7                49.3               0        0           0             0                   
+results/stress/20261206T234726Z-final-edge-mixed-r3/rate-7500   final-edge-mixed-r3-7500   open  7499.8       7499.8        7422.6                69.9               0        0.000964    0             0                   
+  host core busy avg: 0=87%, 1=86%, 2=88%, 3=61%
+run                                                              scenario                    mode  offered_rps  achieved_rps  redirects_per_second  writes_per_second  dropped  error_rate  timeout_rate  not_found_on_valid
+results/stress/20261206T235029Z-final-origin-mixed-r3/rate-2500  final-origin-mixed-r3-2500  open  2500         2500          2474.6                25.4               0        0           0             0                 
+results/stress/20261206T235029Z-final-origin-mixed-r3/rate-5000  final-origin-mixed-r3-5000  open  5000         5000          4949.3                49.3               0        0.000293    0             0                 
+results/stress/20261206T235029Z-final-origin-mixed-r3/rate-7500  final-origin-mixed-r3-7500  open  7500         7500          7371.4                21.3               0        0.014311    0             0                 
+
+##### 2026-12-06T23:53:07Z k6 cross-check
+tool    rate  achieved_rps  p50_ms  p90_ms   p95_ms   p99_ms   max_ms   errors  dropped
+k6      2000  1997          1.706   9.284    14.741   37.944   172.810  0       79     
+dotnet  2000  2000          0.817   2.809    4.231    8.535    33.515   0       0      
+k6      5000  4758          7.806   85.618   116.783  160.177  265.949  0       7274   
+dotnet  5000  5000          1.269   4.747    7.515    25.039   152.856  0       0      
+k6      8000  6029          97.529  245.598  311.751  420.160  725.396  0       59129  
+dotnet  8000  8000          1.914   10.759   21.391   95.807   239.714  0       0      
+##### 2026-12-06T23:57:03Z CAMPAIGN DONE

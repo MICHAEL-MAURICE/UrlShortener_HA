@@ -1,0 +1,8 @@
+[20261206T201927Z-scale-fixed-n2-3000-g0] dataset=50000 mode=open stages=3000@5s → 3000@20s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 61
+  read latency  p50 1.143 p90 2.873 p95 4.271 p99 7.983 p99.9 15.311 max 26.792 ms
+  status 302=59997  error_rate 0.000 %  generator_cpu 53.3%  late_dispatch_max 10.51 ms
+  origin layers redirect@redis=42570, redirect@store=165, redirect@local=32261
+  verdict: PASS
+  cpu cores avg by service: redirect=0.99, redpanda=0.20, lb=0.18, redis=0.07, api=0.03, edge=0.02, dynamodb=0.02, postgres=0.02, aspire-dashboard=0.01
+  host core busy avg: 0=58%, 1=55%, 2=55%, 3=59%

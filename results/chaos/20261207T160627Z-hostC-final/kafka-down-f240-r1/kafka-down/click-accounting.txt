@@ -1,0 +1,2 @@
+before: published=576621 raw_click_inserts=25720768
+after:  published=1088131 dropped_producer_queue_full=92394 raw_click_inserts=26232278

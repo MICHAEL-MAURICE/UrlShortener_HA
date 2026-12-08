@@ -1,0 +1,1 @@
+log lines last 70s: 4402+4549

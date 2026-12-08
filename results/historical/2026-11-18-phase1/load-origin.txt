@@ -1,0 +1,32 @@
+Setup: creating 2000 links via http://localhost:8080 ...
+Setup: 2000 links ready.
+Cold cache: purging edge cache and deleting Redis link keys ...
+
+▶ mixed / cold cache: 64 users for 20s against http://localhost:8081
+  reads :   198580 req      9886 rps  p50   4.09 ms  p95  17.07 ms  p99  34.29 ms  max   127.5 ms
+  writes:     1949 req        97 rps  p50  26.65 ms  p95 122.40 ms  p99 186.56 ms  max   258.3 ms
+  status: 201=1949, 302=198580  transport errors=0
+  origin: redirect@local=173354, redirect@redis=23242, redirect@store=1984
+Warming caches (one GET per link, twice) ...
+
+▶ mixed / warm cache: 64 users for 20s against http://localhost:8081
+  reads :   213555 req     10661 rps  p50   4.06 ms  p95  14.75 ms  p99  27.26 ms  max   102.3 ms
+  writes:     2102 req       105 rps  p50  31.01 ms  p95 130.93 ms  p99 207.30 ms  max   368.8 ms
+  status: 201=2102, 302=213555  transport errors=0
+  origin: redirect@local=191518, redirect@redis=22028, redirect@store=9
+Cold cache: purging edge cache and deleting Redis link keys ...
+
+▶ viral / cold cache: 64 users for 20s against http://localhost:8081
+  reads :   239757 req     11965 rps  p50   3.28 ms  p95  12.46 ms  p99  27.70 ms  max   179.7 ms
+  writes:     2294 req       115 rps  p50  43.78 ms  p95 161.18 ms  p99 298.70 ms  max   449.2 ms
+  status: 201=2294, 302=239757  transport errors=0
+  origin: redirect@local=230450, redirect@redis=7246, redirect@store=2062
+Warming caches (one GET per link, twice) ...
+
+▶ viral / warm cache: 64 users for 20s against http://localhost:8081
+  reads :   257015 req     12839 rps  p50   3.00 ms  p95  11.90 ms  p99  24.20 ms  max   171.6 ms
+  writes:     2464 req       123 rps  p50  47.23 ms  p95 185.28 ms  p99 265.13 ms  max   371.6 ms
+  status: 201=2464, 302=257015  transport errors=0
+  origin: redirect@local=247852, redirect@redis=8982, redirect@store=181
+
+Results written to results/load-origin.json

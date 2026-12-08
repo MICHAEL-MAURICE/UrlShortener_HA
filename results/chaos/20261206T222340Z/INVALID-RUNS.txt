@@ -1,0 +1,15 @@
+Harness bug found in this run (fixed in scripts/bench/chaos.sh):
+`redis-partition` recovered with `docker network connect` WITHOUT `--alias redis`. The Redis container came back
+reachable only by its container name, so the service name "redis" stopped resolving.
+
+- redis-partition, "during" phase: VALID. A real partition: every redirect succeeded (178,197 of 178,197 reads,
+  0 × 5xx, 0 false 404s); creates timed out at the client (3 s), see below.
+- redis-partition, "after" phase: INVALID. Redis was never really reachable again, so the write timeouts that
+  continue after "recover" are the harness bug, not a recovery failure of the application.
+- redirect-restart: INVALID. It ran with Redis still unresolvable: every L1 miss went to DynamoDB Local, which
+  saturated (115,254 store-unavailable 503s, 84.5 % errors). Its analysis.txt is missing because the campaign was
+  stopped when the problem was found.
+- The experiments that ran BEFORE redis-partition (api-kill, dynamodb-down, dynamodb-latency, kafka-down,
+  postgres-down, redirect-kill, redis-down, worker-down) are unaffected.
+
+Both invalid experiments were rerun with the fix in a later results/chaos/<ts>/ directory.

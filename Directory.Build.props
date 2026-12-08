@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- NU1903/NU1902: surfaced as warnings, not build breakers, so a newly published advisory does not break CI without review -->
+    <WarningsNotAsErrors>NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <!-- Container builds pass -p:EntryProject=<name>; only that project's assembly becomes app.dll so the
+       Dockerfile can use one fixed ENTRYPOINT/HEALTHCHECK for every host. -->
+  <PropertyGroup Condition="'$(EntryProject)' != '' And '$(EntryProject)' == '$(MSBuildProjectName)'">
+    <AssemblyName>app</AssemblyName>
+  </PropertyGroup>
+</Project>

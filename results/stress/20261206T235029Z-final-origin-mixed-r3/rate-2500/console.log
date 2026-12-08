@@ -1,0 +1,9 @@
+[20261206T235107Z-final-origin-mixed-r3-2500-g0] dataset=50000 mode=open stages=2500@5s → 2500@30s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 2500 rps → achieved 2500 rps (redirects 2475/s, writes 25/s), dropped 0, max in-flight 79
+  read latency  p50 1.156 p90 2.781 p95 3.929 p99 7.379 p99.9 22.383 max 120.65 ms
+  write latency p50 9.663 p95 26.927 p99 144.767 max 197.784 ms
+  status 201=761, 302=74238  error_rate 0.000 %  generator_cpu 51%  late_dispatch_max 6.69 ms
+  origin layers redirect@redis=49132, redirect@local=36110, redirect@store=1375
+  verdict: PASS
+  cpu cores avg by service: redirect=0.86, redpanda=0.30, postgres=0.25, lb=0.18, worker=0.14, api=0.07, dynamodb=0.06, redis=0.06, edge=0.04
+  host core busy avg: 0=72%, 1=74%, 2=73%, 3=52%

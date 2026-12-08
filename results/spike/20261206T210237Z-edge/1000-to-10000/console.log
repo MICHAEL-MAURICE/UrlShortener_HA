@@ -1,0 +1,10 @@
+[20261206T210238Z-spike-edge-1000-10000-g0] dataset=50000 mode=open stages=1000@5s → 1000@30s → 10000@0s → 10000@30s → 1000@0s → 1000@60s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 3250 rps → achieved 3250 rps (redirects 3211/s, writes 22/s), dropped 0, max in-flight 3157
+  read latency  p50 6.879 p90 106.367 p95 166.015 p99 295.935 p99.9 454.399 max 590.849 ms
+  write latency p50 116.223 p95 1240.063 p99 2088.959 max 3188.111 ms
+  status 201=2647, 302=385313, 503=2040  error_rate 0.523 %  generator_cpu 37%  late_dispatch_max 140.74 ms
+  edge hit ratio 88.7 %
+  origin layers redirect@redis=12177, redirect@store=30592, unavailable@store=739
+  verdict: FAIL — error rate 0.523 % > 0.100 %
+  cpu cores avg by service: edge=0.43, redirect=0.27, postgres=0.26, redpanda=0.22, dynamodb=0.16, worker=0.12, api=0.09, lb=0.05, redis=0.05
+  host core busy avg: 0=62%, 1=60%, 2=60%, 3=45%

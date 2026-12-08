@@ -1,0 +1,18 @@
+ Container urlshortener-worker-1 Stopping 
+ Container urlshortener-worker-1 Stopped 
+inject 1796596049.075772939
+ Container urlshortener-dynamodb-1 Waiting 
+ Container urlshortener-redpanda-1 Waiting 
+ Container urlshortener-redis-1 Waiting 
+ Container urlshortener-postgres-1 Waiting 
+ Container urlshortener-dynamodb-1 Healthy 
+ Container urlshortener-redpanda-1 Healthy 
+ Container urlshortener-postgres-1 Healthy 
+ Container urlshortener-redis-1 Healthy 
+ Container urlshortener-init-1 Starting 
+ Container urlshortener-init-1 Started 
+ Container urlshortener-init-1 Waiting 
+ Container urlshortener-init-1 Exited 
+ Container urlshortener-worker-1 Starting 
+ Container urlshortener-worker-1 Started 
+recover 1796596079.571405818

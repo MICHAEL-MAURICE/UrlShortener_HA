@@ -1,0 +1,8 @@
+[20261206T201622Z-scale-fixed-n1-8000-g0] dataset=50000 mode=open stages=8000@5s → 8000@20s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 8000 rps → achieved 8000 rps (redirects 8000/s, writes 0/s), dropped 0, max in-flight 1299
+  read latency  p50 1.499 p90 23.071 p95 88.447 p99 133.503 p99.9 206.335 max 281.492 ms
+  status 302=159996  error_rate 0.000 %  generator_cpu 63.8%  late_dispatch_max 97.68 ms
+  origin layers redirect@redis=85115, redirect@store=194, redirect@local=114686
+  verdict: FAIL — read p95 88.447 ms > 50
+  cpu cores avg by service: redirect=0.83, lb=0.32, redpanda=0.17, redis=0.09, api=0.03, edge=0.03, dynamodb=0.03, aspire-dashboard=0.02, postgres=0.02
+  host core busy avg: 0=70%, 1=46%, 2=48%, 3=69%

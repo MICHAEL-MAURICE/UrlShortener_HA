@@ -1,0 +1,3 @@
+label,raw_rows,hourly_sum,country_sum,device_sum,referrer_sum,codes_with_mismatch,sketch_md5
+after-kills,200000,200000,200000,200000,200000,0,60d50832fd8c4da3363ba4decd9031fd
+after-replay,200000,200000,200000,200000,200000,0,60d50832fd8c4da3363ba4decd9031fd

@@ -1,0 +1,3 @@
+pre-spike: p95 median 2.72 ms, in-flight median 7, throughput 1000/s
+spike (1000→10000 rps for 30s): throughput 10000/s, p95 max 327.9 ms, p99 max 487.9 ms, max in-flight 3157, errors 2040, dropped 0
+recovery after spike end: 0 s; errors after spike 0

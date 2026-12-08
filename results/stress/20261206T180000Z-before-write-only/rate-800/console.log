@@ -1,0 +1,8 @@
+[20261206T180233Z-before-write-only-800-g0] dataset=50000 mode=open stages=800@5s → 800@30s write_fraction=1 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 800 rps → achieved 800 rps (redirects 0/s, writes 0/s), dropped 0, max in-flight 4192
+  read latency  p50 0 p90 0 p95 0 p99 0 p99.9 0 max 0 ms
+  write latency p50 5001.215 p95 5005.311 p99 5095.423 max 5254.467 ms
+  status 0=24000  error_rate 100.000 %  generator_cpu 38.1%  late_dispatch_max 217.42 ms
+  verdict: FAIL — error rate 100.000 % > 0.100 %
+  cpu cores avg by service: api=0.52, edge=0.42, dynamodb=0.39, redirect=0.13, lb=0.10, worker=0.09, redis=0.05, redpanda=0.04, postgres=0.03
+  host core busy avg: 0=91%, 1=91%, 2=92%, 3=78%

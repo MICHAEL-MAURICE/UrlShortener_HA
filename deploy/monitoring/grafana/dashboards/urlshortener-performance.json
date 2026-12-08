@@ -1,0 +1,1295 @@
+{
+ "uid": "urlshortener-perf",
+ "title": "URL Shortener \u2014 Performance & Scaling",
+ "schemaVersion": 41,
+ "version": 1,
+ "refresh": "5s",
+ "time": {
+  "from": "now-15m",
+  "to": "now"
+ },
+ "tags": [
+  "urlshortener",
+  "performance"
+ ],
+ "panels": [
+  {
+   "type": "row",
+   "title": "Overview",
+   "gridPos": {
+    "w": 24,
+    "h": 1,
+    "x": 0,
+    "y": 0
+   },
+   "collapsed": false,
+   "panels": [],
+   "id": 1
+  },
+  {
+   "type": "stat",
+   "title": "Redirects/s (302)",
+   "gridPos": {
+    "w": 4,
+    "h": 4,
+    "x": 0,
+    "y": 1
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(urlshortener_redirect_requests_total{outcome=\"redirect\"}[30s]))",
+     "refId": "A"
+    }
+   ],
+   "id": 2
+  },
+  {
+   "type": "stat",
+   "title": "Active redirect instances",
+   "gridPos": {
+    "w": 4,
+    "h": 4,
+    "x": 4,
+    "y": 1
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "count(up{job=\"redirect\"} == 1)",
+     "refId": "A"
+    }
+   ],
+   "id": 3
+  },
+  {
+   "type": "stat",
+   "title": "Active API instances",
+   "gridPos": {
+    "w": 4,
+    "h": 4,
+    "x": 8,
+    "y": 1
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "count(up{job=\"api\"} == 1)",
+     "refId": "A"
+    }
+   ],
+   "id": 4
+  },
+  {
+   "type": "stat",
+   "title": "Active workers",
+   "gridPos": {
+    "w": 4,
+    "h": 4,
+    "x": 12,
+    "y": 1
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "count(up{job=\"worker\"} == 1)",
+     "refId": "A"
+    }
+   ],
+   "id": 5
+  },
+  {
+   "type": "stat",
+   "title": "LB 5xx/s",
+   "gridPos": {
+    "w": 4,
+    "h": 4,
+    "x": 16,
+    "y": 1
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(haproxy_backend_http_responses_total{code=\"5xx\"}[30s]))",
+     "refId": "A"
+    }
+   ],
+   "id": 6
+  },
+  {
+   "type": "stat",
+   "title": "Kafka consumer lag",
+   "gridPos": {
+    "w": 4,
+    "h": 4,
+    "x": 20,
+    "y": 1
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "max(urlshortener_analytics_consumer_lag)",
+     "refId": "A"
+    }
+   ],
+   "id": 7
+  },
+  {
+   "type": "row",
+   "title": "Throughput & errors",
+   "gridPos": {
+    "w": 24,
+    "h": 1,
+    "x": 0,
+    "y": 5
+   },
+   "collapsed": false,
+   "panels": [],
+   "id": 8
+  },
+  {
+   "type": "timeseries",
+   "title": "Redirect outcomes / s (origin)",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 6
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (outcome) (rate(urlshortener_redirect_requests_total[30s]))",
+     "legendFormat": "{{outcome}}",
+     "refId": "A"
+    }
+   ],
+   "id": 9
+  },
+  {
+   "type": "timeseries",
+   "title": "LB responses / s by backend and class",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 6
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (proxy, code) (rate(haproxy_backend_http_responses_total[30s]))",
+     "legendFormat": "{{proxy}} {{code}}",
+     "refId": "A"
+    }
+   ],
+   "id": 10
+  },
+  {
+   "type": "timeseries",
+   "title": "Load distribution: requests / s per redirect instance",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 14
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (instance) (rate(urlshortener_redirect_requests_total[30s]))",
+     "legendFormat": "{{instance}}",
+     "refId": "A"
+    }
+   ],
+   "id": 11
+  },
+  {
+   "type": "timeseries",
+   "title": "Creates / s and quota rejections",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 14
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(urlshortener_links_created_total[30s]))",
+     "legendFormat": "created",
+     "refId": "A"
+    },
+    {
+     "expr": "sum(rate(urlshortener_quota_rejections_total[30s]))",
+     "legendFormat": "429",
+     "refId": "B"
+    }
+   ],
+   "id": 12
+  },
+  {
+   "type": "row",
+   "title": "Latency",
+   "gridPos": {
+    "w": 24,
+    "h": 1,
+    "x": 0,
+    "y": 22
+   },
+   "collapsed": false,
+   "panels": [],
+   "id": 13
+  },
+  {
+   "type": "timeseries",
+   "title": "Redirect server time p50/p95/p99 (ms)",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 23
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "histogram_quantile(0.5, sum by (le) (rate(urlshortener_redirect_duration_milliseconds_bucket[30s])))",
+     "legendFormat": "p50",
+     "refId": "A"
+    },
+    {
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(urlshortener_redirect_duration_milliseconds_bucket[30s])))",
+     "legendFormat": "p95",
+     "refId": "B"
+    },
+    {
+     "expr": "histogram_quantile(0.99, sum by (le) (rate(urlshortener_redirect_duration_milliseconds_bucket[30s])))",
+     "legendFormat": "p99",
+     "refId": "C"
+    }
+   ],
+   "id": 14
+  },
+  {
+   "type": "timeseries",
+   "title": "HTTP server p99 by service (s)",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 23
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "histogram_quantile(0.99, sum by (le, job) (rate(http_server_request_duration_seconds_bucket[30s])))",
+     "legendFormat": "{{job}}",
+     "refId": "A"
+    }
+   ],
+   "id": 15
+  },
+  {
+   "type": "timeseries",
+   "title": "DynamoDB call p95 (ms)",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 31
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "histogram_quantile(0.95, sum by (le, op) (rate(urlshortener_datastore_duration_milliseconds_bucket[30s])))",
+     "legendFormat": "{{op}}",
+     "refId": "A"
+    }
+   ],
+   "id": 16
+  },
+  {
+   "type": "timeseries",
+   "title": "Edge\u2192origin connections (Kestrel)",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 31
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (job) (kestrel_active_connections)",
+     "legendFormat": "{{job}}",
+     "refId": "A"
+    }
+   ],
+   "id": 17
+  },
+  {
+   "type": "row",
+   "title": "Resources (cAdvisor / node)",
+   "gridPos": {
+    "w": 24,
+    "h": 1,
+    "x": 0,
+    "y": 39
+   },
+   "collapsed": false,
+   "panels": [],
+   "id": 18
+  },
+  {
+   "type": "timeseries",
+   "title": "CPU cores used by service",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 40
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "stacking": {
+       "mode": "normal"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (service) (rate(container_cpu_usage_seconds_total{service!=\"\"}[30s]))",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 19
+  },
+  {
+   "type": "timeseries",
+   "title": "Memory working set by service",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 40
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (service) (container_memory_working_set_bytes{service!=\"\"})",
+     "legendFormat": "{{service}}",
+     "refId": "A"
+    }
+   ],
+   "id": 20
+  },
+  {
+   "type": "timeseries",
+   "title": "Host CPU utilization",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 48
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[30s]))",
+     "legendFormat": "busy",
+     "refId": "A"
+    }
+   ],
+   "id": 21
+  },
+  {
+   "type": "timeseries",
+   "title": "Host network (bytes/s)",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 48
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(node_network_receive_bytes_total[30s]))",
+     "legendFormat": "rx",
+     "refId": "A"
+    },
+    {
+     "expr": "sum(rate(node_network_transmit_bytes_total[30s]))",
+     "legendFormat": "tx",
+     "refId": "B"
+    }
+   ],
+   "id": 22
+  },
+  {
+   "type": "row",
+   "title": ".NET runtime",
+   "gridPos": {
+    "w": 24,
+    "h": 1,
+    "x": 0,
+    "y": 56
+   },
+   "collapsed": false,
+   "panels": [],
+   "id": 23
+  },
+  {
+   "type": "timeseries",
+   "title": "GC collections / s",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 57
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (job, gc_heap_generation) (rate(dotnet_gc_collections_total[30s]))",
+     "legendFormat": "{{job}} {{gc_heap_generation}}",
+     "refId": "A"
+    }
+   ],
+   "id": 24
+  },
+  {
+   "type": "timeseries",
+   "title": "Allocation rate (bytes/s)",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 57
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (job) (rate(dotnet_gc_heap_total_allocated_bytes_total[30s]))",
+     "legendFormat": "{{job}}",
+     "refId": "A"
+    }
+   ],
+   "id": 25
+  },
+  {
+   "type": "timeseries",
+   "title": "GC pause share",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 65
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (job) (rate(dotnet_gc_pause_time_seconds_total[30s]))",
+     "legendFormat": "{{job}}",
+     "refId": "A"
+    }
+   ],
+   "id": 26
+  },
+  {
+   "type": "timeseries",
+   "title": "Thread pool queue length / lock contention",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 65
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (job) (dotnet_thread_pool_queue_length)",
+     "legendFormat": "queue {{job}}",
+     "refId": "A"
+    },
+    {
+     "expr": "sum by (job) (rate(dotnet_monitor_lock_contentions_total[30s]))",
+     "legendFormat": "contentions/s {{job}}",
+     "refId": "B"
+    }
+   ],
+   "id": 27
+  },
+  {
+   "type": "row",
+   "title": "Caches",
+   "gridPos": {
+    "w": 24,
+    "h": 1,
+    "x": 0,
+    "y": 73
+   },
+   "collapsed": false,
+   "panels": [],
+   "id": 28
+  },
+  {
+   "type": "timeseries",
+   "title": "Origin redirects by serving layer / s",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 74
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "normal"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (layer) (rate(urlshortener_redirect_requests_total{outcome=\"redirect\"}[30s]))",
+     "legendFormat": "{{layer}}",
+     "refId": "A"
+    }
+   ],
+   "id": 29
+  },
+  {
+   "type": "timeseries",
+   "title": "Redis lookups by result / s",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 74
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (result) (rate(urlshortener_cache_lookups_total{layer=\"redis\"}[30s]))",
+     "legendFormat": "{{result}}",
+     "refId": "A"
+    }
+   ],
+   "id": 30
+  },
+  {
+   "type": "timeseries",
+   "title": "Redis server: commands/s, keyspace hit ratio",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 82
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(redis_commands_processed_total[30s]))",
+     "legendFormat": "cmds/s",
+     "refId": "A"
+    },
+    {
+     "expr": "sum(rate(redis_keyspace_hits_total[30s])) / (sum(rate(redis_keyspace_hits_total[30s])) + sum(rate(redis_keyspace_misses_total[30s])))",
+     "legendFormat": "hit ratio",
+     "refId": "B"
+    }
+   ],
+   "id": 31
+  },
+  {
+   "type": "timeseries",
+   "title": "Coalesced lookups & bulkhead rejections / s",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 82
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(urlshortener_cache_coalesced_total[30s]))",
+     "legendFormat": "coalesced",
+     "refId": "A"
+    },
+    {
+     "expr": "sum(rate(urlshortener_datastore_bulkhead_rejections_total[30s]))",
+     "legendFormat": "bulkhead rejections",
+     "refId": "B"
+    }
+   ],
+   "id": 32
+  },
+  {
+   "type": "row",
+   "title": "Analytics pipeline",
+   "gridPos": {
+    "w": 24,
+    "h": 1,
+    "x": 0,
+    "y": 90
+   },
+   "collapsed": false,
+   "panels": [],
+   "id": 33
+  },
+  {
+   "type": "timeseries",
+   "title": "Kafka consumer lag (events)",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 91
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "max by (instance) (urlshortener_analytics_consumer_lag)",
+     "legendFormat": "{{instance}}",
+     "refId": "A"
+    }
+   ],
+   "id": 34
+  },
+  {
+   "type": "timeseries",
+   "title": "Events / s by result",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 91
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum by (result) (rate(urlshortener_analytics_events_total[30s]))",
+     "legendFormat": "{{result}}",
+     "refId": "A"
+    }
+   ],
+   "id": 35
+  },
+  {
+   "type": "timeseries",
+   "title": "Click capture: published vs dropped / s",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 99
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(urlshortener_clicks_published_total[30s]))",
+     "legendFormat": "published",
+     "refId": "A"
+    },
+    {
+     "expr": "sum by (reason) (rate(urlshortener_clicks_dropped_total[30s]))",
+     "legendFormat": "dropped {{reason}}",
+     "refId": "B"
+    }
+   ],
+   "id": 36
+  },
+  {
+   "type": "timeseries",
+   "title": "Worker batch duration p50/p95 (ms)",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 99
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "histogram_quantile(0.5, sum by (le) (rate(urlshortener_analytics_batch_duration_milliseconds_bucket[30s])))",
+     "legendFormat": "p50",
+     "refId": "A"
+    },
+    {
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(urlshortener_analytics_batch_duration_milliseconds_bucket[30s])))",
+     "legendFormat": "p95",
+     "refId": "B"
+    }
+   ],
+   "id": 37
+  },
+  {
+   "type": "timeseries",
+   "title": "PostgreSQL commits / s, rows inserted / s",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 107
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(pg_stat_database_xact_commit{datname=\"urlshortener\"}[30s]))",
+     "legendFormat": "commits",
+     "refId": "A"
+    },
+    {
+     "expr": "sum(rate(pg_stat_database_tup_inserted{datname=\"urlshortener\"}[30s]))",
+     "legendFormat": "rows inserted",
+     "refId": "B"
+    }
+   ],
+   "id": 38
+  },
+  {
+   "type": "timeseries",
+   "title": "Redpanda produce / fetch bytes/s",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 107
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(redpanda_kafka_request_bytes_total{redpanda_request=\"produce\"}[30s]))",
+     "legendFormat": "produce",
+     "refId": "A"
+    },
+    {
+     "expr": "sum(rate(redpanda_kafka_request_bytes_total{redpanda_request=\"consume\"}[30s]))",
+     "legendFormat": "consume",
+     "refId": "B"
+    }
+   ],
+   "id": 39
+  },
+  {
+   "type": "row",
+   "title": "Scaling",
+   "gridPos": {
+    "w": 24,
+    "h": 1,
+    "x": 0,
+    "y": 115
+   },
+   "collapsed": false,
+   "panels": [],
+   "id": 40
+  },
+  {
+   "type": "timeseries",
+   "title": "Redirects/s per instance vs total",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 0,
+    "y": 116
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "sum(rate(urlshortener_redirect_requests_total[30s]))",
+     "legendFormat": "total",
+     "refId": "A"
+    },
+    {
+     "expr": "sum(rate(urlshortener_redirect_requests_total[30s])) / count(up{job=\"redirect\"} == 1)",
+     "legendFormat": "per instance",
+     "refId": "B"
+    }
+   ],
+   "id": 41
+  },
+  {
+   "type": "timeseries",
+   "title": "CPU cores per redirect instance",
+   "gridPos": {
+    "w": 12,
+    "h": 8,
+    "x": 12,
+    "y": 116
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      },
+      "fillOpacity": 10
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "expr": "rate(dotnet_process_cpu_time_seconds_total{job=\"redirect\"}[30s])",
+     "legendFormat": "{{instance}}",
+     "refId": "A"
+    }
+   ],
+   "id": 42
+  }
+ ]
+}

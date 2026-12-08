@@ -1,0 +1,28 @@
+Chaos "after" campaign on host C. Same driver and load as ../20261207T152126Z-hostC-before (see its NOTES.txt).
+Images built from a working tree with TWO changes:
+  (a) Kafka producer: MessageTimeoutMs 30 s -> 300 s, QueueBufferingMaxMessages 200,000, QueueBufferingMaxKbytes 65,536.
+  (b) L1 clear after a Redis reconnect deferred until the Redis cache breaker is closed (max wait = L1 TTL).
+Change (b) was REVERTED after this campaign (no measured benefit, see below). Change (a) was kept and re-measured on
+the final build in ../20261207T160627Z-hostC-final.
+Counters: scraped from both replicas (dynamic list); fixed relative to the "before" campaign.
+
+Results (compare.csv; first-10 s 5xx = 503s in the 10 s after the recovery action, all unavailable@store):
+                      before (3 runs)        after (3 runs)
+  redis-partition     260 / 132 / 84         266 / 0 / 15
+  redis-down          4 / 0 / 38             792 / 10 / 444
+  5xx during fault    redis-down 0/0/296      redis-down 122/151/97 (at the moment of injection)
+Redirect logs (captured on screen before the containers were recreated; not saved to a file) showed the deferred
+clear working as written: "L1 cleared after 2433-4554 ms", i.e. it waited for the breaker. Some reconnects raised
+the ConnectionRestored event many times (17 events within 0.05 s on one replica), each starting its own waiter.
+In the largest after-run burst (redis-down r1, 563 x 503 in second 33), the burst second precedes the logged clear
+(+4.25 s after the recover command) within the timing uncertainty of the timeline (~1 s): the 503s at reconnect on
+this host are not explained by the L1 clear. 503s also appear at the moment of injection, when all L1 misses move to
+DynamoDB Local at once. With n=3 per build and spreads of 0-792, the two builds cannot be distinguished.
+Decision: (b) reverted; the L1 clear on reconnect stays immediate (performance-report §11.4).
+
+Kafka (exact; raw_click_inserts delta versus redirects + 9,903 warm-up clicks):
+  kafka-down 30 s : 178,196 redirects, 188,099 inserts -> 0 lost   (before: 21,405 lost)
+  kafka-down 120 s: 356,365 redirects, 366,268 inserts -> 0 lost   (before: 194,766 lost)
+  clicks.dropped{delivery_failed} = 0, {producer_queue_full} = 0 in both runs.
+  Redirect memory (sum of 2 replicas, max per 10 s) during the 120 s outage: ~380 -> 591 MB, back to ~525 MB after
+  the flush (before-build: 435 -> 533 MB). ~0.9 KB of process memory per buffered click.

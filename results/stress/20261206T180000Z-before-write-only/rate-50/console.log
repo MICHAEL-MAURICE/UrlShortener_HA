@@ -1,0 +1,8 @@
+[20261206T180001Z-before-write-only-50-g0] dataset=50000 mode=open stages=50@5s → 50@30s write_fraction=1 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 50 rps → achieved 50 rps (redirects 0/s, writes 50/s), dropped 0, max in-flight 3
+  read latency  p50 0 p90 0 p95 0 p99 0 p99.9 0 max 0 ms
+  write latency p50 8.495 p95 13.407 p99 20.383 max 47.134 ms
+  status 201=1500  error_rate 0.000 %  generator_cpu 8%  late_dispatch_max 0 ms
+  verdict: PASS
+  cpu cores avg by service: redirect=0.24, api=0.16, dynamodb=0.15, postgres=0.09, edge=0.07, aspire-dashboard=0.06, lb=0.06, redis=0.05, worker=0.05
+  host core busy avg: 0=43%, 1=42%, 2=41%, 3=30%

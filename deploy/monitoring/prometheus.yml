@@ -1,0 +1,26 @@
+# Scrapes every replica of every service via Docker DNS service discovery (works with any replica count).
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: redirect
+    dns_sd_configs: [{ names: [redirect], type: A, port: 8080, refresh_interval: 5s }]
+  - job_name: api
+    dns_sd_configs: [{ names: [api], type: A, port: 8080, refresh_interval: 5s }]
+  - job_name: worker
+    dns_sd_configs: [{ names: [worker], type: A, port: 8080, refresh_interval: 5s }]
+  - job_name: lb
+    static_configs: [{ targets: ["lb:8404"] }]
+  - job_name: redis
+    static_configs: [{ targets: ["redis-exporter:9121"] }]
+  - job_name: postgres
+    static_configs: [{ targets: ["postgres-exporter:9187"] }]
+  - job_name: redpanda
+    metrics_path: /public_metrics
+    static_configs: [{ targets: ["redpanda:9644"] }]
+  # Per-container CPU/memory (scripts/bench/container_exporter.py; cAdvisor cannot see containers on the benchmark VM).
+  - job_name: containers
+    static_configs: [{ targets: ["container-exporter:9338"] }]
+  - job_name: node
+    static_configs: [{ targets: ["node-exporter:9100"] }]

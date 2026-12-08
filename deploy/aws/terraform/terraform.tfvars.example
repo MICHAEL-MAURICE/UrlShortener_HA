@@ -1,0 +1,13 @@
+domain_name                = "sho.rt"
+hosted_zone_id             = "Z0123456789ABCDEFGHIJ"
+cloudfront_certificate_arn = "arn:aws:acm:us-east-1:111122223333:certificate/00000000-0000-0000-0000-000000000000"
+regional_certificate_arns = {
+  "us-east-1" = "arn:aws:acm:us-east-1:111122223333:certificate/11111111-1111-1111-1111-111111111111"
+  "us-west-2" = "arn:aws:acm:us-west-2:111122223333:certificate/22222222-2222-2222-2222-222222222222"
+}
+images = {
+  redirect = "111122223333.dkr.ecr.us-east-1.amazonaws.com/urlshortener/redirect:1.0.0"
+  api      = "111122223333.dkr.ecr.us-east-1.amazonaws.com/urlshortener/api:1.0.0"
+  worker   = "111122223333.dkr.ecr.us-east-1.amazonaws.com/urlshortener/worker:1.0.0"
+}
+alarm_sns_topic_arn = "arn:aws:sns:us-east-1:111122223333:urlshortener-paging"

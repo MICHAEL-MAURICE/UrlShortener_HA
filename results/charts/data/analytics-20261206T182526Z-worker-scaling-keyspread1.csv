@@ -1,0 +1,5 @@
+workers,events,produce_rate,drain_wall_s,first_to_last_row_s,throughput_wall_eps,throughput_processing_eps,raw_rows,hourly_sum,duplicates_suppressed,lost,partitions
+1,300000,176479,22.5,18.4,13333,16340,300000,300000,0,0,12
+2,300000,201303,20.0,16.8,15000,17813,300000,300000,0,0,12
+4,300000,197604,18.3,15.5,16393,19310,300000,300000,0,0,12
+8,300000,195826,23.8,19.4,12605,15487,300000,300000,0,0,12

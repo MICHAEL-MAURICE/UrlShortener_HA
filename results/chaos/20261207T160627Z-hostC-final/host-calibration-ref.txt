@@ -1,0 +1,16 @@
+Host-C reference calibration (VM restarted again at ~15:12Z on 2026-12-07). Same command as the host-A and host-B
+calibrations: generator pinned to core 3, target HAProxy /healthz (no application code). "error_rate 100 %" only
+means the target returns 200 instead of 302; it is expected for this target. The first attempt
+(20261207T151459Z-cpuset3) is INVALID: the stack was not running yet.
+
+| rate | host A (20261206T172013Z) | host B (20261207T094634Z) | host C (this run) |
+|---|---|---|---|
+|     | gen CPU / p95 / p99 | gen CPU / p95 / p99 | gen CPU / p95 / p99 |
+| 5k  | 57.8 % / 1.8 / 4.2 ms  | 70.8 % / 6.0 / 16.5 ms | 67.7 % / 3.8 / 15.6 ms |
+| 10k | 64.4 % / 2.2 / 8.6 ms  | 76.0 % / 7.6 / 74.1 ms | 78.3 % / 3.1 / 11.8 ms |
+| 20k | 80.9 % / 3.1 / 41.6 ms | 88.2 % / 253 / 312 ms (saturated) | 92.2 % / 33.6 / 131 ms (0 dropped) |
+
+Host C: "Intel Xeon Processor @ 2.30GHz" (same model string as host A) but kernel 6.18.44-fc-v1300 (host B's
+kernel). 4 vCPUs, 15 GiB. It sits between A and B: the generator needs ~15-20 % more CPU per request than on A.
+Results from host C are reported as their own series and are not mixed with A or B. Within-host before/after
+comparisons (chaos, 2026-12-07 afternoon) are valid because both sides ran on host C.

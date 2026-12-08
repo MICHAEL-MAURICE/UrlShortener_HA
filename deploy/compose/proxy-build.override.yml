@@ -1,0 +1,22 @@
+# Only needed when NuGet must be reached through a TLS-intercepting proxy on the Docker host.
+# Usage:
+#   EXTRA_CA_FILE=/path/to/ca.crt docker compose -f docker-compose.yml -f deploy/compose/proxy-build.override.yml build
+secrets:
+  extra_ca:
+    file: ${EXTRA_CA_FILE:-/dev/null}
+
+x-proxy-args: &proxy-args
+  HTTPS_PROXY: ${HTTPS_PROXY:-}
+  NO_PROXY: ${NO_PROXY:-localhost,127.0.0.1}
+
+services:
+  init:
+    build: { network: host, secrets: [extra_ca], args: { <<: *proxy-args, APP: UrlShortener.Init } }
+  redirect:
+    build: { network: host, secrets: [extra_ca], args: { <<: *proxy-args, APP: UrlShortener.Redirect.Host } }
+  api:
+    build: { network: host, secrets: [extra_ca], args: { <<: *proxy-args, APP: UrlShortener.Api.Host } }
+  worker:
+    build: { network: host, secrets: [extra_ca], args: { <<: *proxy-args, APP: UrlShortener.Analytics.Worker } }
+  edge:
+    build: { network: host, secrets: [extra_ca], args: { <<: *proxy-args, APP: UrlShortener.Edge.Emulator } }

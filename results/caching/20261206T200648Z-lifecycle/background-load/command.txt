@@ -1,0 +1,1 @@
+dotnet tools/UrlShortener.LoadTest/bin/Release/net10.0/UrlShortener.LoadTest.dll run --out results/caching/20261206T200648Z-lifecycle/background-load --scenario lifecycle-bg --target http://172.30.0.10:8080 --dataset results/datasets/z-50000.txt --rate 3000 --duration 150s --warmup 5s --mix mixed --distribution zipf --max-p95-ms 100000 --max-p99-ms 100000

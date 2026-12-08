@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+.git/
+tests/
+tools/
+docs/
+deploy/
+results/
+*.md

@@ -1,0 +1,10 @@
+[20261207T151519Z-calibrate-5000-g0] dataset=1 mode=open stages=5000@5s → 5000@15s write_fraction=0 dist=zipf hot=0 target=http://localhost:8404 gen=1/1
+  offered 5000 rps → achieved 5000 rps (redirects 0/s, writes 0/s), dropped 0, max in-flight 974
+  read latency  p50 1.237 p90 2.757 p95 4.875 p99 25.519 p99.9 100.991 max 171.435 ms
+  status 0=74995  error_rate 100.000 %  generator_cpu 95.9%  late_dispatch_max 35.62 ms
+  verdict: PASS
+Traceback (most recent call last):
+  File "/home/user/url-shortener/scripts/bench/collect.py", line 70, in <module>
+    summary = {k: {lab: {kk: vv for kk, vv in st.items() if kk != "series"} for lab, st in v.items()} if isinstance(v, dict) else v
+                                              ^^^^^^^^
+AttributeError: 'str' object has no attribute 'items'

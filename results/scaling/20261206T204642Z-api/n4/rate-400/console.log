@@ -1,0 +1,8 @@
+[20261206T210037Z-api-n4-400-g0] dataset=50000 mode=open stages=400@5s → 400@30s write_fraction=1 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 400 rps → achieved 400 rps (redirects 0/s, writes 74/s), dropped 0, max in-flight 887
+  read latency  p50 0 p90 0 p95 0 p99 0 p99.9 0 max 0 ms
+  write latency p50 1457.151 p95 2768.895 p99 4050.943 max 5023.192 ms
+  status 0=1, 201=2231, 503=9768  error_rate 81.408 %  generator_cpu 19.7%  late_dispatch_max 11.53 ms
+  verdict: FAIL — error rate 81.408 % > 0.100 %
+  cpu cores avg by service: api=0.70, dynamodb=0.47, edge=0.20, redirect=0.17, redis=0.09, worker=0.09, postgres=0.08, lb=0.07, redpanda=0.04
+  host core busy avg: 0=79%, 1=79%, 2=80%, 3=42%

@@ -1,0 +1,26 @@
+Raw profiler traces are NOT included in the packaged ZIP (549 MB; size limit). The derived analyses
+(locks.txt, README.md, ab.csv) are included. The files were produced by scripts/bench/profile.sh and can be
+regenerated with it. SHA-256 and size of each omitted file:
+
+072fc6ba686bc038e34471622f3527b32c36839aa9df2106b85e480bc9776546  14677966  results/profiling/20261206T193715Z-logthrottle-ab/after-r1/redirect.nettrace
+02c0e9f8cbca0d18dd1344f47b1c4c2db71ed01af0e3d1348309164013f98719  12348544  results/profiling/20261206T193715Z-logthrottle-ab/after-r1/redirect.speedscope.json
+4813af459aab9b1bfe4005ffd90262e7bd008589e76f720bd7c1ffd6a0f12de1  14202122  results/profiling/20261206T193715Z-logthrottle-ab/after-r2/redirect.nettrace
+4e6f1aed1e0d03df6bd428162539fb681f0a4b5f003d9a08d66b111b0441b450  9271179  results/profiling/20261206T193715Z-logthrottle-ab/after-r2/redirect.speedscope.json
+b5536f04a054049235fad42f0b8249fc61c50460d631e7ddbdf84c394176b57d  14730638  results/profiling/20261206T193715Z-logthrottle-ab/before-r1/redirect.nettrace
+ec38917c0f2712b99e08daf07f089e7320d4d816cb7b9d0b9ef04e57f499ffab  12829336  results/profiling/20261206T193715Z-logthrottle-ab/before-r1/redirect.speedscope.json
+91b8ceede023e8fdbdae64216ac7bffc9e2c290fd155d5155376a5feeacb2753  15088322  results/profiling/20261206T193715Z-logthrottle-ab/before-r2/redirect.nettrace
+0ac3a4264bc82018d37ccaa811c0ab6a809c5be367a4ac7c8b3f608731238aa7  11946513  results/profiling/20261206T193715Z-logthrottle-ab/before-r2/redirect.speedscope.json
+0f02ad99011b119e6b4e151bbbbc20e56a83762d8ed40c906f1a9134af41bfa6  89238390  results/profiling/20261206T194322Z-logthrottle-ab-store-outage/before-r1/redirect.nettrace
+b197ac7a124341c30241c8a0178f3a742a4c9715018d55cd9066d721161a5f02  59261210  results/profiling/20261206T194322Z-logthrottle-ab-store-outage/before-r1/redirect.speedscope.json
+b573706b4a69de92ed6d0f8ac96c14acd70b8887c131a34d5a49ae4e185670f3  28137558  results/profiling/20261206T195127Z-logthrottle-ab-store-outage-v2/after-r1/redirect.nettrace
+25ae13f38bbda77ef42bbf8d268f6f6c75a6bc5a9134e997c170ff0789afd0ef  21162882  results/profiling/20261206T195127Z-logthrottle-ab-store-outage-v2/after-r1/redirect.speedscope.json
+93d9054d8c786b7b19cb65f3bee2181e24f0c9201c63ed35cbb99c3915c6aa70  16224186  results/profiling/20261206T195127Z-logthrottle-ab-store-outage-v2/after-r2/redirect.nettrace
+0e2dc2c9d1180ee23d76c2ebf83f023544aaf03cf5b17868ef25fe76d2464186  10901953  results/profiling/20261206T195127Z-logthrottle-ab-store-outage-v2/after-r2/redirect.speedscope.json
+1514615d060743316b750c8ab767eefa5f226071f893f165b1ed0c31a67558ea  41284138  results/profiling/20261206T195127Z-logthrottle-ab-store-outage-v2/before-r1/redirect.nettrace
+b0451d9ff4103d99edafa4c5ccc5e6aaf6ad4c3cf6e9a0c9fa8ddd4f6390b888  31520953  results/profiling/20261206T195127Z-logthrottle-ab-store-outage-v2/before-r1/redirect.speedscope.json
+dc1f70cdc987055af671bef728dc532cc8bad228ed8bf8087183315b1d02f823  21804518  results/profiling/20261206T195127Z-logthrottle-ab-store-outage-v2/before-r2/redirect.nettrace
+6af3db2946ea168a92af1541d30872a08188c6d491007cff9db4733431783131  17475982  results/profiling/20261206T195127Z-logthrottle-ab-store-outage-v2/before-r2/redirect.speedscope.json
+a26045692124d3a573469924b56e292e7548a09af8036b3d62aa1a9d7c40a66d  15281242  results/profiling/redirect-cpu-after-logthrottle/redirect.nettrace
+ea2bef683beb5843c3212d3fb22d8a00ca19881fd43556742feec7000b14e206  11709065  results/profiling/redirect-cpu-after-logthrottle/redirect.speedscope.json
+234732113f41a9275abf35a70885afb32eb74b6d4d5c98e680a6ec5937adcc2a  73641182  results/profiling/redirect-cpu/redirect.nettrace
+c4d5d872938b802e5480c34682131ff6f46a42ca419d55932a7eacbd0f2c3c9a  32663293  results/profiling/redirect-cpu/redirect.speedscope.json

@@ -1,0 +1,8 @@
+[20261206T185347Z-after-origin-uniform200k-1000-g0] dataset=200000 mode=open stages=1000@5s → 1000@30s write_fraction=0 dist=uniform hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 62
+  read latency  p50 2.823 p90 9.847 p95 13.695 p99 27.695 p99.9 59.647 max 80.81 ms
+  status 302=30000  error_rate 0.000 %  generator_cpu 33.4%  late_dispatch_max 13.53 ms
+  origin layers redirect@redis=2941, redirect@store=32058
+  verdict: PASS
+  cpu cores avg by service: redirect=1.00, dynamodb=0.40, aspire-dashboard=0.31, postgres=0.26, redpanda=0.23, lb=0.18, worker=0.11, redis=0.09, api=0.04
+  host core busy avg: 0=82%, 1=84%, 2=83%, 3=71%

@@ -1,0 +1,4 @@
+Host B series (see ../20261207T094742Z-redirect-fixed/NOTES.txt). Each replica has a 0.25-CPU quota and runs on cores
+1-2. At 16 replicas the quotas add up to 4 CPUs, but the 2-core cpuset caps them at 2, so 16 × 0.25 is not more
+capacity than 8 × 0.25. 1 and 2 replicas did not pass even the 500 rps step (p95 > 50 ms; CFS throttling). At 16
+replicas, redirect memory was 2.6–2.9 GB.

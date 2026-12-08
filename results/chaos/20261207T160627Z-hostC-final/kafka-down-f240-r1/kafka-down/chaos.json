@@ -1,0 +1,1 @@
+{"experiment": "kafka-down", "rate": 2000, "pre_s": 20, "fail_s": 240, "post_s": 40, "inject_s": 25, "recover_s": 265}

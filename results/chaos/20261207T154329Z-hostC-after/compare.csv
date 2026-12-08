@@ -1,0 +1,9 @@
+run,experiment,fail_s,avail_before,avail_during,avail_after,5xx_during,timeouts_during,5xx_first10s_after_recover,last_error_second_after_recover,404_valid,d_published,d_dropped_delivery_failed,d_dropped_producer_queue_full,d_dropped_buffer_full,d_raw_click_inserts,redirects_302
+results/chaos/20261207T154329Z-hostC-after/kafka-down-f120-r1/kafka-down,kafka-down,120,1.0,1.0,1.0,0,0,0,,0,366268,0,0,0,366268,356365
+results/chaos/20261207T154329Z-hostC-after/kafka-down-f30-r1/kafka-down,kafka-down,30,1.0,1.0,1.0,0,0,0,,0,188099,0,0,0,188099,178196
+results/chaos/20261207T154329Z-hostC-after/redis-down-f30-r1/redis-down,redis-down,30,1.0,0.99797,0.97874,122,0,792,39,0,186842,0,0,0,186842,176939
+results/chaos/20261207T154329Z-hostC-after/redis-down-f30-r2/redis-down,redis-down,30,0.99997,0.99748,0.99987,151,0,10,4,0,187937,0,0,0,187937,178034
+results/chaos/20261207T154329Z-hostC-after/redis-down-f30-r3/redis-down,redis-down,30,0.9997,0.99838,0.99445,97,0,444,3,0,187547,0,0,0,187547,177644
+results/chaos/20261207T154329Z-hostC-after/redis-partition-f30-r1/redis-partition,redis-partition,30,1.0,0.99758,0.99667,145,0,266,0,0,187689,0,0,0,187689,177786
+results/chaos/20261207T154329Z-hostC-after/redis-partition-f30-r2/redis-partition,redis-partition,30,0.99305,1.0,1.0,0,0,0,,0,188022,0,0,0,188022,178126
+results/chaos/20261207T154329Z-hostC-after/redis-partition-f30-r3/redis-partition,redis-partition,30,1.0,0.99995,0.99981,3,0,15,0,0,188081,0,0,0,188081,178178

@@ -1,0 +1,7 @@
+urlshortener/init:local 246MB
+urlshortener/api:local 246MB
+urlshortener/worker:local 245MB
+urlshortener/edge:local 244MB
+urlshortener/redirect:local 245MB
+urlshortener/redirect:before-logthrottle 245MB
+urlshortener/redirect:after-logthrottle 245MB

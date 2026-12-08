@@ -1,0 +1,1 @@
+INVALID: run started ~2 min after a VM restart with the compose stack not running. HAProxy (the target) was down, so every request failed with status 0 (connection refused) and the generator spun on connection errors. Kept as evidence, not a measurement. Rerun follows in the next calibration directory.

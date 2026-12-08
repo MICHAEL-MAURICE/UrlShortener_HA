@@ -1,0 +1,9 @@
+[20261206T190343Z-telemetry-otlp-off-g0] dataset=50000 mode=open stages=5000@5s → 5000@30s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 5000 rps → achieved 5000 rps (redirects 4951/s, writes 49/s), dropped 0, max in-flight 801
+  read latency  p50 4.527 p90 20.959 p95 34.335 p99 89.215 p99.9 167.551 max 238.997 ms
+  write latency p50 21.119 p95 72.447 p99 122.687 max 238.307 ms
+  status 201=1478, 302=148522  error_rate 0.000 %  generator_cpu 59.8%  late_dispatch_max 113.13 ms
+  origin layers redirect@redis=84312, redirect@store=7200, redirect@local=81741
+  verdict: PASS
+  cpu cores avg by service: redirect=0.87, redpanda=0.29, postgres=0.29, lb=0.27, worker=0.20, dynamodb=0.19, api=0.14, redis=0.11, edge=0.06
+  host core busy avg: 0=86%, 1=89%, 2=88%, 3=66%

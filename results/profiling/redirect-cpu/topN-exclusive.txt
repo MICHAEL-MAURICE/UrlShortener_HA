@@ -1,0 +1,41 @@
+Top 40 Functions (Exclusive)                                                  Inclusive           Exclusive           
+1.  Monitor.Enter_Slowpath(class System.Object)                               13.35%              13.35%              
+2.  LowLevelLifoSemaphore.WaitForSignal(int32)                                12.03%              12.03%              
+3.  WaitHandle.WaitOneNoCheck(int32,bool,class System.Object,value class W    10.65%              10.65%              
+4.  EH.DispatchEx(value class System.Runtime.StackFrameIterator&,value cla    8.04%               7.92%               
+5.  Missing Symbol                                                            6.77%               5.93%               
+6.  Monitor.Wait(class System.Object,int32)                                   5.23%               5.23%               
+7.  Watcher!Interop+Sys.Read(class System.Runtime.InteropServices.SafeHand    5.23%               5.23%               
+8.  ManifestBuilder.GetChannelData()                                          5.22%               5.22%               
+9.  SafeKafkaHandle.Poll(int)                                                 5.23%               5.2%                
+10. ManualResetEventSlim.Wait(int32,value class System.Threading.Cancellat    10.38%              5.15%               
+11. Thread.<PollGC>g__PollGCWorker|67_0()                                     5.11%               5.11%               
+12. WaitHandle.WaitOne(int32)                                                 4.86%               4.86%               
+13. LowLevelSpinWaiter.Wait(int32,int32,bool)                                 1.02%               1.02%               
+14. StackFrameHelper.InitializeSourceInfo(bool,class System.Exception)        0.5%                0.5%                
+15. ExceptionDispatchInfo.Capture(class System.Exception)                     0.48%               0.48%               
+16. Monitor.Exit_Slowpath(value class LeaveHelperAction,class System.Objec    0.48%               0.48%               
+17. NameResolution!Interop+Sys.GetHostEntryForName(class System.String,val    0.46%               0.46%               
+18. RuntimeAssembly.GetTypeCore(value class System.Runtime.CompilerService    0.28%               0.27%               
+19. StreamWriter.Flush(bool,bool)                                             0.25%               0.25%               
+20. SafeSocketHandle.CloseHandle(int)                                         0.24%               0.24%               
+21. SocketConnection.Shutdown(class System.Exception)                         0.29%               0.2%                
+22. CustomAttribute.IsDefined(class System.RuntimeType,class System.Runtim    0.25%               0.19%               
+23. Socket.ConnectAsync(class System.Net.Sockets.SocketAsyncEventArgs,bool    0.3%                0.17%               
+24. CustomAttribute.IsDefined(class System.Reflection.RuntimeMethodInfo,cl    0.21%               0.17%               
+25. TaskExceptionHolder.SetCancellationException(class System.Object)         0.16%               0.16%               
+26. StackTrace.ToString(value class TraceFormat,class System.Text.StringBu    1.73%               0.15%               
+27. SocketAsyncContext.TryRegister(value class Error&)                        0.15%               0.15%               
+28. RuntimeCustomAttributeData.GetCustomAttributeRecords(class System.Refl    0.15%               0.15%               
+29. Socket.InternalShutdown(value class System.Net.Sockets.SocketShutdown)    0.14%               0.14%               
+30. String.StrCns(unsigned int32,int)                                         0.14%               0.14%               
+31. CoreLib!Interop+Kernel32.SetEvent(class Microsoft.Win32.SafeHandles.Sa    0.13%               0.13%               
+32. TypeNameParser.ParseNextTypeName(bool,int32&)                             0.13%               0.12%               
+33. String.Ctor(value class System.ReadOnlySpan`1<wchar>)                     0.12%               0.12%               
+34. .ctor(class System.Exception,bool)                                        0.42%               0.11%               
+35. __Canon].Resize(int32,bool)                                               0.15%               0.11%               
+36. __Canon].OnConnectionAsync(class Microsoft.AspNetCore.Connections.Conn    1.69%               0.1%                
+37. Task.TrySetException(class System.Object)                                 3.12%               0.09%               
+38. AggregatorStore.Update(int64,value class System.ReadOnlySpan`1<value c    0.08%               0.08%               
+39. Thread.StartCore()                                                        0.07%               0.07%               
+40. GC.<AllocateUninitializedArray>g__AllocateNewArrayWorker|77_0(int32,bo    0.06%               0.06%               

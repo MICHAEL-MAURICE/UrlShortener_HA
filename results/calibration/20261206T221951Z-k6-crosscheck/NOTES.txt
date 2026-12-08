@@ -1,0 +1,14 @@
+k6 cross-check, attempt 2. The k6 runs EXECUTED, but `--summary-export` failed (the k6 container runs as uid 12345
+and could not write into the root-owned results directory), so crosscheck.csv only has the dotnet rows. The k6
+end-of-test summaries are complete in k6-<rate>.log:
+
+| rate | k6 achieved | k6 dropped iterations | k6 p50 / p95 / p99 (service time) | dotnet p50 / p95 / p99 (from intended time) |
+|---|---|---|---|---|
+| 2000 | 1,998/s | 40 | 1.05 / 18.25 / 67.6 ms | 0.91 / 4.9 / 12.6 ms |
+| 5000 | 4,421/s | 17,333 | 11.2 / 230 / 342 ms | 1.39 / 11.8 / 35.6 ms |
+| 8000 | 4,932/s | 89,583 | 246 / 576 / 801 ms | 2.01 / 49.0 / 118.9 ms |
+
+Interpretation: k6 (pinned to the same single core) was the bottleneck at every rate, and it said so through
+dropped_iterations. Its logs warn about >200,000 metric time series, because every distinct short-code URL became
+its own series. Not a valid comparison of the SUT. Fixed: the script now tags requests with name=redirect and runs
+the container as the invoking user. Rerun in a later directory.

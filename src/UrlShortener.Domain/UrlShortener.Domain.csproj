@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure domain: no package or framework dependencies beyond the BCL. -->
+</Project>

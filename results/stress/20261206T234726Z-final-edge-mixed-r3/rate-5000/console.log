@@ -1,0 +1,10 @@
+[20261206T234732Z-final-edge-mixed-r3-5000-g0] dataset=50000 mode=open stages=5000@5s → 5000@30s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 5000 rps → achieved 5000 rps (redirects 4951/s, writes 49/s), dropped 0, max in-flight 606
+  read latency  p50 1.893 p90 8.111 p95 12.791 p99 29.583 p99.9 113.471 max 153.11 ms
+  write latency p50 18.527 p95 66.111 p99 229.503 max 354.692 ms
+  status 201=1478, 302=148522  error_rate 0.000 %  generator_cpu 53.4%  late_dispatch_max 108.53 ms
+  edge hit ratio 84.6 %
+  origin layers redirect@redis=24073, redirect@store=2479
+  verdict: PASS
+  cpu cores avg by service: postgres=0.59, edge=0.45, redirect=0.42, redpanda=0.22, dynamodb=0.16, worker=0.14, api=0.12, lb=0.09, redis=0.06
+  host core busy avg: 0=79%, 1=80%, 2=83%, 3=56%

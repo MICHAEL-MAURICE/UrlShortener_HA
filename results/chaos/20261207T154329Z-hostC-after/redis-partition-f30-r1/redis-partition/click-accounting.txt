@@ -1,0 +1,2 @@
+before: published=22260 raw_click_inserts=23441400
+after:  published=209949 raw_click_inserts=23629089

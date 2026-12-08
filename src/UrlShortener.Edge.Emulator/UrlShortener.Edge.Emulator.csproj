@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Local stand-in for CloudFront (cache behaviours + viewer-response function + real-time logs → stream).
+       Not deployed to production. Reuses the shared click schema and bounded publisher. -->
+  <ItemGroup>
+    <ProjectReference Include="..\UrlShortener.Infrastructure\UrlShortener.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

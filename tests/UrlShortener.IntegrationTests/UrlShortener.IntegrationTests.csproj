@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\UrlShortener.Api.Host\UrlShortener.Api.Host.csproj" />
+    <ProjectReference Include="..\..\src\UrlShortener.Redirect.Host\UrlShortener.Redirect.Host.csproj" />
+    <ProjectReference Include="..\..\src\UrlShortener.Analytics.Worker\UrlShortener.Analytics.Worker.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,30 @@
+ Container urlshortener-init-1 Exited 
+ Container urlshortener-dynamodb-1 Healthy 
+ Container urlshortener-aspire-dashboard-1 Healthy 
+ Container urlshortener-lb-1 Healthy 
+ Container urlshortener-worker-1 Healthy 
+ Container urlshortener-postgres-1 Healthy 
+ Container urlshortener-redirect-1 Healthy 
+ Container urlshortener-redirect-2 Healthy 
+ Container urlshortener-redis-1 Healthy 
+ Container urlshortener-api-1 Healthy 
+ Container urlshortener-redpanda-1 Healthy 
+ Container urlshortener-edge-1 Healthy 
+SERVICE              STATUS
+api                  Up 15 seconds (healthy)
+aspire-dashboard     Up 22 seconds
+container-exporter   Up 2 hours
+dynamodb             Up 21 seconds (healthy)
+edge                 Up 5 seconds (healthy)
+grafana              Up 2 hours
+lb                   Up 9 seconds (healthy)
+node-exporter        Up 2 hours
+postgres             Up 21 seconds (healthy)
+postgres-exporter    Up 2 hours
+prometheus           Up 2 hours
+redirect             Up 15 seconds (healthy)
+redirect             Up 15 seconds (healthy)
+redis                Up 21 seconds (healthy)
+redis-exporter       Up 2 hours
+redpanda             Up 21 seconds (healthy)
+worker               Up 16 seconds (healthy)

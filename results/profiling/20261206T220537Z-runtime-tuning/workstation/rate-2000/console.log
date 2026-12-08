@@ -1,0 +1,8 @@
+[20261206T221430Z-runtime-workstation-2000-g0] dataset=50000 mode=open stages=2000@5s → 2000@30s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 2000 rps → achieved 2000 rps (redirects 2000/s, writes 0/s), dropped 0, max in-flight 74
+  read latency  p50 0.918 p90 2.045 p95 3.157 p99 6.307 p99.9 19.327 max 34.334 ms
+  status 302=59998  error_rate 0.000 %  generator_cpu 48%  late_dispatch_max 18.55 ms
+  origin layers redirect@redis=38225, redirect@local=31772
+  verdict: PASS
+  cpu cores avg by service: redirect=0.57, redpanda=0.14, lb=0.13, redis=0.05, api=0.04, edge=0.03, postgres=0.02, dynamodb=0.01, aspire-dashboard=0.01
+  host core busy avg: 0=46%, 1=34%, 2=35%, 3=48%

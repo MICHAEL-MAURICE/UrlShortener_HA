@@ -1,0 +1,8 @@
+[20261206T203455Z-scale-expansion-n1-1000-g0] dataset=50000 mode=open stages=1000@5s → 1000@20s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 1000 rps → achieved 1000 rps (redirects 1000/s, writes 0/s), dropped 0, max in-flight 713
+  read latency  p50 1.475 p90 62.495 p95 180.479 p99 581.119 p99.9 785.407 max 816.183 ms
+  status 302=19998, 503=2  error_rate 0.010 %  generator_cpu 29.3%  late_dispatch_max 11.78 ms
+  origin layers redirect@redis=14941, redirect@store=191, unavailable@store=2, redirect@local=9865
+  verdict: FAIL — read p95 180.479 ms > 50; read p99 581.119 ms > 250
+  cpu cores avg by service: redirect=0.24, redpanda=0.09, lb=0.08, redis=0.03, api=0.03, edge=0.02, dynamodb=0.02, postgres=0.02, prometheus=0.00
+  host core busy avg: 0=33%, 1=17%, 2=17%, 3=33%

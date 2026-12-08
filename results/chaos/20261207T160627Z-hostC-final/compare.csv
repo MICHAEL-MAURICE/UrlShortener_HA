@@ -1,0 +1,4 @@
+run,experiment,fail_s,avail_before,avail_during,avail_after,5xx_during,timeouts_during,5xx_first10s_after_recover,last_error_second_after_recover,404_valid,d_published,d_dropped_delivery_failed,d_dropped_producer_queue_full,d_dropped_buffer_full,d_raw_click_inserts,redirects_302
+results/chaos/20261207T160627Z-hostC-final/kafka-down-f120-r1/kafka-down,kafka-down,120,1.0,1.0,1.0,0,0,0,,0,366270,0,0,0,366270,356367
+results/chaos/20261207T160627Z-hostC-final/kafka-down-f240-r1/kafka-down,kafka-down,240,1.0,1.0,1.0,0,0,0,,0,511510,0,92394,0,511510,594001
+results/chaos/20261207T160627Z-hostC-final/kafka-down-f30-r1/kafka-down,kafka-down,30,1.0,0.99983,1.0,10,0,0,,0,188090,0,0,0,188090,178187

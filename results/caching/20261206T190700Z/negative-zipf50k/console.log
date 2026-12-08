@@ -1,0 +1,8 @@
+[20261206T192207Z-negative-zipf50k-g0] dataset=50000 mode=open stages=3000@5s → 3000@30s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 0/s, writes 0/s), dropped 0, max in-flight 155
+  read latency  p50 1.314 p90 4.907 p95 7.999 p99 23.855 p99.9 79.231 max 152.119 ms
+  status 404=89999  error_rate 0.000 %  generator_cpu 55.5%  late_dispatch_max 9.46 ms
+  origin layers notfound@store=17760, notfound@redis=51150, notfound@local=36088
+  verdict: PASS
+  cpu cores avg by service: redirect=1.12, dynamodb=0.42, lb=0.26, redis=0.10, worker=0.04, api=0.03, redpanda=0.03, edge=0.03, postgres=0.02
+  host core busy avg: 0=74%, 1=75%, 2=73%, 3=61%

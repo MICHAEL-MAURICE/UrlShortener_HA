@@ -1,0 +1,4 @@
+Method: every results/**/summary.json outside results/historical/ whose target is the system under test
+(172.30.x; generator-only calibration runs against the minimal server excluded). Sum of 'completed' and
+'not_found_on_valid_codes'. Includes runs marked invalid.
+runs=321 requests=71269091 not_found_on_valid_codes=0

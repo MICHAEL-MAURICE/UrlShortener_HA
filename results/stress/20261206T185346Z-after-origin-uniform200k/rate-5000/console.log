@@ -1,0 +1,8 @@
+[20261206T185506Z-after-origin-uniform200k-5000-g0] dataset=200000 mode=open stages=5000@5s → 5000@30s write_fraction=0 dist=uniform hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 5000 rps → achieved 5000 rps (redirects 4133/s, writes 0/s), dropped 0, max in-flight 4748
+  read latency  p50 16.151 p90 530.943 p95 727.551 p99 991.231 p99.9 1215.487 max 1317.064 ms
+  status 302=123977, 503=26022  error_rate 17.348 %  generator_cpu 54.2%  late_dispatch_max 238.13 ms
+  origin layers redirect@redis=119326, redirect@store=29650, unavailable@store=26022
+  verdict: FAIL — read p95 727.551 ms > 100; read p99 991.231 ms > 250; error rate 17.348 % > 0.100 %
+  cpu cores avg by service: redirect=0.92, postgres=0.35, aspire-dashboard=0.33, lb=0.26, redpanda=0.22, dynamodb=0.18, worker=0.14, redis=0.08, api=0.03
+  host core busy avg: 0=79%, 1=79%, 2=80%, 3=81%

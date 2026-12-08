@@ -1,0 +1,287 @@
+# Local production-like topology:
+#   client → edge (CloudFront emulator, :8080) → lb (HAProxy; stands in for the regional ALB)
+#          → redirect ×N / api ×N → Redis → DynamoDB Local
+#   clicks: edge log / origin → Redpanda (Kafka API) → analytics worker ×N → PostgreSQL → stats API
+# Start:  docker compose up -d --build --wait      Smoke test:  ./scripts/smoke.sh
+# Scale:  REDIRECT_REPLICAS=4 API_REPLICAS=2 WORKER_REPLICAS=2 docker compose up -d --wait
+# Monitoring (Prometheus :9090, Grafana :3000):  docker compose --profile monitoring up -d
+# CPU pinning / limits for benchmarks:            -f deploy/compose/bench.yml   (see docs/benchmarking.md)
+# Small laptops:                                   -f deploy/compose/laptop.yml
+name: urlshortener
+
+x-dotnet-env: &dotnet-env
+  DOTNET_ENVIRONMENT: Production
+  # Runtime knobs (defaults = .NET defaults; scripts/bench/runtime_tuning.sh measures alternatives)
+  DOTNET_gcServer: ${DOTNET_GC_SERVER:-1}
+  DOTNET_ThreadPool_UnfairSemaphoreSpinLimit: ${DOTNET_TP_SPIN_LIMIT:-70}
+  Region__Name: local-1
+  Region__PromotionDelay: "00:00:00"
+  IdAllocation__RegionSlot: "0"
+  DynamoDb__ServiceUrl: http://dynamodb:8000
+  DynamoDb__TableName: url_mappings
+  DynamoDb__TimeoutMs: "1000"
+  Redis__ConnectionString: redis:6379
+  Postgres__ConnectionString: Host=postgres;Database=urlshortener;Username=app;Password=app-local-only;Maximum Pool Size=40;Gss Encryption Mode=Disable
+  Kafka__BootstrapServers: redpanda:9092
+  Links__PublicBaseUrl: http://localhost:8080
+  Links__MinExpiry: "00:00:02"
+  Analytics__VisitorHashKey: local-dev-visitor-hash-key
+  Edge__Mode: Emulator
+  Edge__OriginSecret: local-edge-secret
+  Edge__EmulatorPurgeUrl: http://edge:8080/_edge/invalidate
+  Edge__EmulatorPurgeToken: local-purge-token
+  Network__TrustedProxies__0: 172.30.0.10   # edge emulator
+  Network__TrustedProxies__1: 172.30.0.11   # lb (HAProxy) — only these may set X-Forwarded-For
+  Abuse__BlockedDomains__0: malware.test
+  Abuse__BlockedDomains__1: phishing.example
+  Geo__Ranges__0: 203.0.113.0/24=AU
+  Geo__Ranges__1: 198.51.100.0/24=DE
+  Geo__Ranges__2: 192.0.2.0/24=US
+  Telemetry__TraceSampleRatio: ${TRACE_SAMPLE_RATIO:-1.0}
+  Kafka__ClickTopicPartitions: ${CLICK_PARTITIONS:-12}
+  Kafka__KeySpread: ${KAFKA_KEY_SPREAD:-1}   # 1 = key by short code (measured best); N>1 spreads a link over N partitions
+  # Cache experiment switches (production defaults shown)
+  Cache__LocalEnabled: ${CACHE_LOCAL_ENABLED:-true}
+  Cache__RedisEnabled: ${CACHE_REDIS_ENABLED:-true}
+  Cache__EdgeMaxTtl: ${CACHE_EDGE_MAX_TTL:-00:01:00}
+  Cache__HotKeyThreshold: ${CACHE_HOT_KEY_THRESHOLD:-3}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT-http://aspire-dashboard:18889}   # set OTEL_ENDPOINT= (empty) to disable OTLP export
+  OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+
+x-dotnet-healthcheck: &dotnet-healthcheck
+  test: ["CMD", "dotnet", "app.dll", "--probe"]
+  interval: 5s
+  timeout: 5s
+  retries: 12
+  start_period: 10s
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16
+          ip_range: 172.30.1.0/24   # dynamic addresses; 172.30.0.x is reserved for static ones (edge, lb)
+
+volumes:
+  redis-data:
+  postgres-data:
+  dynamodb-data:
+  redpanda-data:
+  prometheus-data:
+  grafana-data:
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    # volatile-ttl: under memory pressure evict short-lived entries (negative cache) before long-lived tombstones
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-ttl"]
+    volumes: [redis-data:/data]
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  postgres:
+    image: postgres:17-alpine
+    # Write-path settings (variables for experiments). Defaults chosen from the analytics benchmarks (docs/performance-report.md);
+    # PostgreSQL's own defaults are shared_buffers=128MB, max_wal_size=1GB, checkpoint_timeout=5min, wal_compression=off.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=${PG_SHARED_BUFFERS:-512MB}
+      - -c
+      - max_wal_size=${PG_MAX_WAL_SIZE:-4GB}
+      - -c
+      - checkpoint_timeout=${PG_CHECKPOINT_TIMEOUT:-15min}
+      - -c
+      - wal_compression=${PG_WAL_COMPRESSION:-on}
+      - -c
+      - max_connections=200
+    environment:
+      POSTGRES_DB: urlshortener
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app-local-only
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d urlshortener"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "/home/dynamodblocal/data"]
+    user: root   # third-party emulator; needs to write to the named volume
+    volumes: [dynamodb-data:/home/dynamodblocal/data]
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:8000 || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redpanda:
+    image: redpandadata/redpanda:v24.3.6
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=512M
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+    volumes: [redpanda-data:/var/lib/redpanda/data]
+    ports: ["19092:19092"]
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -E 'Healthy:.+true' || exit 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  init:
+    build: { context: ., args: { APP: UrlShortener.Init } }
+    image: urlshortener/init:local
+    command: ["init"]
+    environment:
+      <<: *dotnet-env
+      Init__SeedDemoUsers: "true"
+    healthcheck: { disable: true }
+    restart: "no"
+    depends_on:
+      redis: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      dynamodb: { condition: service_healthy }
+      redpanda: { condition: service_healthy }
+
+  redirect:
+    build: { context: ., args: { APP: UrlShortener.Redirect.Host } }
+    image: urlshortener/redirect:local
+    environment: *dotnet-env
+    deploy: { replicas: "${REDIRECT_REPLICAS:-2}" }
+    healthcheck: *dotnet-healthcheck
+    restart: unless-stopped
+    depends_on:
+      init: { condition: service_completed_successfully }
+
+  api:
+    build: { context: ., args: { APP: UrlShortener.Api.Host } }
+    image: urlshortener/api:local
+    environment: *dotnet-env
+    deploy: { replicas: "${API_REPLICAS:-1}" }
+    healthcheck: *dotnet-healthcheck
+    restart: unless-stopped
+    depends_on:
+      init: { condition: service_completed_successfully }
+
+  worker:
+    build: { context: ., args: { APP: UrlShortener.Analytics.Worker } }
+    image: urlshortener/worker:local
+    environment:
+      <<: *dotnet-env
+      Maintenance__Interval: "00:05:00"
+      Kafka__BatchWindowMs: ${KAFKA_BATCH_WINDOW_MS:-1000}
+      Kafka__BatchSize: ${KAFKA_BATCH_SIZE:-5000}
+      StreamInvalidator__Enabled: "true"
+    deploy: { replicas: "${WORKER_REPLICAS:-1}" }
+    healthcheck: *dotnet-healthcheck
+    restart: unless-stopped
+    depends_on:
+      init: { condition: service_completed_successfully }
+
+  edge:
+    build: { context: ., args: { APP: UrlShortener.Edge.Emulator } }
+    image: urlshortener/edge:local
+    environment:
+      <<: *dotnet-env
+      EdgeEmulator__RedirectOrigin: http://lb:8081
+      EdgeEmulator__ApiOrigin: http://lb:8091
+      EdgeEmulator__OriginSecret: local-edge-secret
+      EdgeEmulator__PurgeToken: local-purge-token
+    networks:
+      default: { ipv4_address: 172.30.0.10 }
+    ports: ["8080:8080"]
+    healthcheck: *dotnet-healthcheck
+    restart: unless-stopped
+    depends_on:
+      lb: { condition: service_healthy }
+
+  # Regional load balancer stand-in (AWS: ALB). Discovers redirect/api replicas through Docker DNS, so
+  # REDIRECT_REPLICAS / API_REPLICAS can change without config edits. Health check = liveness (like an ALB
+  # target group, a dependency outage must not eject every instance; the app answers 503 for what it cannot
+  # resolve and keeps serving cached keys). Stats: http://localhost:8404/stats, metrics: :8404/metrics.
+  lb:
+    image: haproxy:3.2-alpine
+    volumes: ["./deploy/compose/haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"]
+    networks:
+      default: { ipv4_address: 172.30.0.11 }
+    ports: ["8081:8081", "8090:8091", "8404:8404"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8404/healthz || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    depends_on:
+      redirect: { condition: service_healthy }
+      api: { condition: service_healthy }
+
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:9.5
+    environment:
+      DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+    ports: ["18888:18888"]
+
+  # ---------------------------------------------------------------- monitoring profile
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.4.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d", "--web.enable-lifecycle"]
+    volumes:
+      - ./deploy/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["9090:9090"]
+
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:12.0.2
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin-local-only}
+    volumes:
+      - ./deploy/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
+
+  # Per-container CPU / memory from cgroups (cAdvisor cannot see containers on the benchmark VM's Docker setup).
+  container-exporter:
+    profiles: [monitoring]
+    image: python:3.13-alpine
+    command: ["python3", "/exporter.py", "--cgroup-root", "/host-cgroup"]
+    volumes:
+      - ./scripts/bench/container_exporter.py:/exporter.py:ro
+      - /sys/fs/cgroup:/host-cgroup:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  node-exporter:
+    profiles: [monitoring]
+    image: prom/node-exporter:v1.9.1
+    command: ["--path.rootfs=/host"]
+    pid: host
+    volumes: ["/:/host:ro"]
+
+  redis-exporter:
+    profiles: [monitoring]
+    image: oliver006/redis_exporter:v1.73.0
+    environment: { REDIS_ADDR: "redis://redis:6379" }
+
+  postgres-exporter:
+    profiles: [monitoring]
+    image: prometheuscommunity/postgres-exporter:v0.17.1
+    environment:
+      DATA_SOURCE_NAME: "postgresql://app:app-local-only@postgres:5432/urlshortener?sslmode=disable"

@@ -1,0 +1,6 @@
+-- Phase-2 performance: leave 30 % free space in aggregate pages so that "clicks = clicks + n" upserts can be HOT
+-- (heap-only tuple) updates that do not touch the primary-key index. Existing pages keep the old layout until the
+-- table is rewritten (VACUUM FULL / pg_repack during a maintenance window); new pages use it immediately.
+ALTER TABLE click_hourly        SET (fillfactor = 70);
+ALTER TABLE click_daily_dim     SET (fillfactor = 70);
+ALTER TABLE click_daily_unique  SET (fillfactor = 70);

@@ -1,0 +1,24 @@
+
+     ✓ redirected
+
+   ✓ checks.........................: 100.00% 180872 out of 180872
+     data_received..................: 46 MB   1.5 MB/s
+     data_sent......................: 16 MB   518 kB/s
+   ✗ dropped_iterations.............: 59129   1966.298742/s
+     http_req_blocked...............: avg=1.1ms    min=495ns   med=2.27µs  p(90)=3.64µs   p(95)=4.65µs   p(99)=41.28µs  p(99.9)=209.17ms max=443.59ms
+     http_req_connecting............: avg=1.04ms   min=0s      med=0s      p(90)=0s       p(95)=0s       p(99)=0s       p(99.9)=202.62ms max=436.9ms 
+     http_req_duration..............: avg=114.93ms min=46.62µs med=97.52ms p(90)=245.59ms p(95)=311.75ms p(99)=420.16ms p(99.9)=539.73ms max=725.39ms
+       { expected_response:true }...: avg=114.93ms min=46.62µs med=97.52ms p(90)=245.59ms p(95)=311.75ms p(99)=420.16ms p(99.9)=539.73ms max=725.39ms
+     ✗ { kind:read }................: avg=114.93ms min=46.62µs med=97.52ms p(90)=245.59ms p(95)=311.75ms p(99)=420.16ms p(99.9)=539.73ms max=725.39ms
+     http_req_failed................: 0.00%   0 out of 180872
+     http_req_receiving.............: avg=1.27ms   min=4.59µs  med=14.06µs p(90)=3.72ms   p(95)=7.09ms   p(99)=18.78ms  p(99.9)=62.75ms  max=378.05ms
+     http_req_sending...............: avg=3.36ms   min=2.22µs  med=5.15µs  p(90)=2.96ms   p(95)=8.83ms   p(99)=59.83ms  p(99.9)=292.12ms max=526.54ms
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s      p(90)=0s       p(95)=0s       p(99)=0s       p(99.9)=0s       max=0s      
+     http_req_waiting...............: avg=110.29ms min=36.09µs med=95.43ms p(90)=225.63ms p(95)=295.53ms p(99)=407.52ms p(99.9)=533.03ms max=558.35ms
+     http_reqs......................: 180872  6014.787771/s
+     iteration_duration.............: avg=118.42ms min=87.41µs med=97.82ms p(90)=252.31ms p(95)=339.07ms p(99)=456.06ms p(99.9)=540.78ms max=725.46ms
+     iterations.....................: 180872  6014.787771/s
+     vus............................: 1460    min=63               max=1460
+     vus_max........................: 1467    min=889              max=1467
+
+time="2026-12-06T23:56:15Z" level=error msg="thresholds on metrics 'dropped_iterations, http_req_duration{kind:read}' have been crossed"

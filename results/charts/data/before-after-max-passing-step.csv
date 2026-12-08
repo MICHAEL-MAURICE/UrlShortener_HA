@@ -1,0 +1,5 @@
+sweep,before_max_pass_rps,after_max_pass_rps,before_p95_ms,after_p95_ms
+edge-mixed,9999.7,10000,78.399,60.383
+origin-mixed,5000,4999.9,31.391,15.039
+origin-uniform200k,1000,1000,19.855,13.695
+write-only,200,200,0,0

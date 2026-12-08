@@ -1,0 +1,8 @@
+[20261206T180114Z-before-write-only-200-g0] dataset=50000 mode=open stages=200@5s → 200@30s write_fraction=1 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 200 rps → achieved 200 rps (redirects 0/s, writes 200/s), dropped 0, max in-flight 23
+  read latency  p50 0 p90 0 p95 0 p99 0 p99.9 0 max 0 ms
+  write latency p50 5.947 p95 18.639 p99 51.103 max 128.853 ms
+  status 201=6000  error_rate 0.000 %  generator_cpu 15.2%  late_dispatch_max 23.49 ms
+  verdict: PASS
+  cpu cores avg by service: api=0.39, dynamodb=0.28, redirect=0.19, edge=0.15, postgres=0.11, redis=0.09, worker=0.08, lb=0.04, redpanda=0.04
+  host core busy avg: 0=57%, 1=57%, 2=58%, 3=31%

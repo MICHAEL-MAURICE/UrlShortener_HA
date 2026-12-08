@@ -1,0 +1,4 @@
+FAILED (harness bug): k6 resolves open() paths relative to the script directory, so the dataset path
+"results/datasets/z-50000.txt" was looked up under tools/k6/ and every k6 run exited immediately
+(k6-*.log). Only the dotnet half of the comparison ran; it is kept but has no k6 counterpart.
+Fixed in scripts/bench/k6-crosscheck.sh (absolute /w/... path) and rerun in a later directory.

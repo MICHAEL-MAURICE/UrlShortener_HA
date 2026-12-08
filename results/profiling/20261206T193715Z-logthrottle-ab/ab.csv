@@ -1,0 +1,5 @@
+variant,achieved_rps,error_rate,p50_ms,p95_ms,p99_ms,monitor_wait_s_per_15s_trace
+after-r1,4999.9,0,4.003,31.935,127.807,1.50
+after-r2,4999.9,0,3.747,38.655,110.975,1.52
+before-r1,5000,2.5e-05,3.503,27.247,96.383,1.59
+before-r2,4999.9,0,3.527,22.655,73.151,1.66

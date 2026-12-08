@@ -1,0 +1,10 @@
+Package check — 2026-12-07T00:09Z
+url-shortener-advanced-scalability.zip (excludes .git, bin/, obj/, __pycache__/, raw *.nettrace / *.speedscope.json;
+see results/profiling/RAW-TRACES-NOT-PACKAGED.txt) was extracted into an empty directory, then:
+- dotnet build -c Release            -> Build succeeded, 0 warnings, 0 errors
+- dotnet test tests/UrlShortener.UnitTests -> Passed 115, Failed 0
+- docker compose up -d --build --wait (separate compose project, fresh volumes, proxy build override) -> all services healthy
+- GET  :8081/healthz/ready           -> 200
+- POST :8080/api/v1/shorten          -> 201, short_code V4AhZND
+- GET  :8080/V4AhZND                 -> 302 to https://example.com/zip-check (not followed)
+The stack and the extracted copy were removed afterwards.

@@ -1,0 +1,9 @@
+[20261206T174633Z-origin-mixed-cold-r1-g0] dataset=2000 mode=closed stages=64@20s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 11107 rps → achieved 11107 rps (redirects 10998/s, writes 108/s), dropped 0, max in-flight 64
+  read latency  p50 4.567 p90 9.631 p95 12.167 p99 21.247 p99.9 38.495 max 61.053 ms
+  write latency p50 17.231 p95 53.471 p99 443.647 max 565.89 ms
+  status 201=2168, 302=219968  error_rate 0.000 %  generator_cpu 51.1%  late_dispatch_max 0 ms
+  origin layers redirect@redis=23789, redirect@store=2067, redirect@local=194112
+  verdict: PASS
+  cpu cores avg by service: redirect=0.51, postgres=0.47, aspire-dashboard=0.31, lb=0.26, dynamodb=0.18, worker=0.16, api=0.15, redpanda=0.12, edge=0.07
+  host core busy avg: 0=76%, 1=69%, 2=71%, 3=74%

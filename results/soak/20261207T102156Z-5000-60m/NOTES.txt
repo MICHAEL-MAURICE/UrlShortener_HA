@@ -1,0 +1,32 @@
+60-minute soak, 5,000 rps, edge path, mixed 100:1, Zipf over 50k links (scripts/bench/soak.sh 5000 60m).
+Started 2026-12-07T10:21:56Z, finished 11:23:36Z. exit-code 0, verdict PASS.
+
+HOST: host B (Xeon @ 2.10GHz, kernel 6.18.44-fc-v1300) - see environment.txt and
+results/calibration/20261207T094634Z-cpuset3/NOTES.txt. NOT directly comparable with the 5/15/30-minute soaks,
+which ran on host A (2.30GHz). Host B needs ~35-45 % more CPU per request in the components.
+
+STARTING STATE (deviations from the host-A soaks, kept as measured):
+- Kafka consumer lag was 1,816,360 events at the start. These were clicks produced by the host-B scaling series
+  (scaling.sh stops the analytics worker during its runs and restarts it afterwards; the soak was started before
+  that backlog had drained). The worker drained it by minute ~9 (inserting ~7.9k events/s), competing for CPU
+  with the system under test during those minutes.
+- The PostgreSQL volume was recreated after the VM restart (docker volume CreatedAt 2026-12-07T09:36:58Z), so the
+  database was 0.56 GB / 2.19 M click rows at the start, versus 12.9 GB before the host-A 30-minute soak.
+
+KEY NUMBERS (summary.json, analysis.txt, resources.csv):
+- 18.0 M requests, 0 dropped, 0 timeouts, 0 x 404 on valid codes. 1,811 x 503 (0.010 %), 1,134 of them
+  unavailable@store, in bursts at minutes 18, 29, 31-32, 39, 41, 45, 51.
+- Read p50/p95/p99/p99.9 = 3.1 / 28.2 / 63.5 / 130 ms; write p95/p99 = 115 / 556 ms (max 4.86 s).
+- Per-minute p95 (median of seconds), medians per 10-minute block: 22.5, 19.7, 19.8, 20.2, 20.2, 16.3 ms.
+  No upward drift.
+- Host cores 0-2 averaged 92 % busy (core 3, generator: 66 %).
+- Kafka lag after the initial drain: ~0-30k until minute ~30, then a standing backlog of ~70-100k events
+  (median 100k in minutes 35-40, 98k at the end; ~20 s of clicks). It did not grow between minute 35 and 60.
+  Worker inserted 4,895-4,936 events/s in minutes 10-60 against ~4,950 clicks/s produced.
+- Memory (median of 5-min windows, minute 0 / 15 / 30 / 55): redirect (sum of 2) 269/225/232/238 MB;
+  worker 395/477/474/484 MB; api 115/124/144/141 MB; redis 14/21/22/22 MB; DynamoDB Local 362/446/524/634 MB.
+- Thread pool: redirect 8 threads at the end, queue 2; api 6; worker 6, queue 0.
+- PostgreSQL: 563,041,971 -> 4,606,015,155 bytes (+4.04 GB); 2,188,652 -> 21,778,652 rows (+19,590,000).
+  Reconciliation: 17,821,329 redirects measured + 1,718,229 backlog drained (1,816,360 - 98,131) = 19,539,558;
+  difference 50,442 = about the 10 s warm-up (~49.5k redirects), which the client excludes. Consistent, not exact.
+  ~206 bytes per click row.

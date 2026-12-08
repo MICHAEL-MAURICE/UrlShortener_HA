@@ -1,0 +1,10 @@
+Table url_mappings ready; lease seeded for local-1
+Migrations applied: 0001_initial
+Demo users seeded: user_alice, user_bob, user_premium, user_admin, user_loadtest
+Topic click-events ready (12 partitions)
+Initialization complete
+Table url_mappings ready; lease already present (left unchanged)
+Migrations applied: none (up to date)
+Demo users seeded: user_alice, user_bob, user_premium, user_admin, user_loadtest
+Topic click-events ready (12 partitions)
+Initialization complete

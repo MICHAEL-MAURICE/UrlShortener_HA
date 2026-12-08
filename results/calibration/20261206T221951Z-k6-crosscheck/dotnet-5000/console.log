@@ -1,0 +1,7 @@
+[20261206T222150Z-crosscheck-5000-g0] dataset=50000 mode=open stages=5000@5s → 5000@30s write_fraction=0 dist=uniform hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 5000 rps → achieved 5000 rps (redirects 5000/s, writes 0/s), dropped 0, max in-flight 911
+  read latency  p50 1.393 p90 6.967 p95 11.751 p99 35.551 p99.9 114.623 max 140.494 ms
+  status 302=149996  error_rate 0.000 %  generator_cpu 50.4%  late_dispatch_max 129.13 ms
+  verdict: PASS
+  cpu cores avg by service: edge=0.50, postgres=0.42, redirect=0.41, redpanda=0.24, worker=0.15, dynamodb=0.12, lb=0.07, redis=0.05, api=0.03
+  host core busy avg: 0=76%, 1=76%, 2=75%, 3=53%

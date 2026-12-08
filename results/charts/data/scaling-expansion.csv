@@ -1,0 +1,7 @@
+replicas,cpus_total,max_sustainable_rps,speedup,scaling_efficiency_pct,p95_ms_at_max,redirect_cpu_cores,lb_cpu_cores,source_dir
+2,0.5,1000,1.0,100.0,43.999,0.443,0.092,results/scaling/20261206T203145Z-redirect-expansion
+4,1.0,4000,4.0,200.0,43.359,0.948,0.21,results/scaling/20261206T203145Z-redirect-expansion
+8,2.0,4000,4.0,100.0,10.319,1.518,0.219,results/scaling/20261206T203145Z-redirect-expansion
+4,1.0,500,1.0,100.0,19.535,0.802,0.125,results/scaling/20261207T100620Z-redirect-expansion
+8,2.0,2000,4.0,200.0,18.191,1.58,0.183,results/scaling/20261207T100620Z-redirect-expansion
+16,2,1000,2.0,50.0,42.111,1.825,0.14,results/scaling/20261207T100620Z-redirect-expansion

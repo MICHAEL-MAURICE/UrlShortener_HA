@@ -1,0 +1,6 @@
+ Container urlshortener-redis-1 Stopping 
+ Container urlshortener-redis-1 Stopped 
+inject 1796658954.582328613
+ Container urlshortener-redis-1 Starting 
+ Container urlshortener-redis-1 Started 
+recover 1796658985.307067782

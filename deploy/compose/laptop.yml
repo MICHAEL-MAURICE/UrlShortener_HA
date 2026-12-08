@@ -1,0 +1,30 @@
+# Low-resource profile for ordinary laptops (≈ 2 vCPU / 4 GB free): one replica per service, capped memory,
+# small Redpanda and DynamoDB heaps, no trace export. Use with the "laptop" benchmark profile:
+#   docker compose -f docker-compose.yml -f deploy/compose/laptop.yml up -d --wait
+#   ./scripts/bench/run.sh laptop
+x-small: &small
+  deploy: { resources: { limits: { memory: 384M } } }
+
+services:
+  redirect:
+    deploy: { replicas: 1, resources: { limits: { memory: 384M } } }
+  api:
+    deploy: { replicas: 1, resources: { limits: { memory: 384M } } }
+  worker:
+    deploy: { replicas: 1, resources: { limits: { memory: 384M } } }
+  edge: *small
+  redis:
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "64mb", "--maxmemory-policy", "volatile-ttl"]
+  dynamodb:
+    environment: { JAVA_TOOL_OPTIONS: "-Xmx256m" }
+  redpanda:
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=256M
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+  aspire-dashboard:
+    profiles: [tracing]   # not started by default on laptops

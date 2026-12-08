@@ -1,0 +1,8 @@
+[20261206T203749Z-scale-expansion-n2-3000-g0] dataset=50000 mode=open stages=3000@5s → 3000@20s write_fraction=0 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 3000/s, writes 0/s), dropped 0, max in-flight 559
+  read latency  p50 5.411 p90 50.559 p95 61.663 p99 89.599 p99.9 141.567 max 198.7 ms
+  status 302=59998  error_rate 0.000 %  generator_cpu 41.8%  late_dispatch_max 7.45 ms
+  origin layers redirect@redis=41596, redirect@store=1113, redirect@local=32288
+  verdict: FAIL — read p95 61.663 ms > 50
+  cpu cores avg by service: redirect=0.48, lb=0.17, redpanda=0.12, redis=0.06, dynamodb=0.04, edge=0.03, api=0.03, postgres=0.02, aspire-dashboard=0.01
+  host core busy avg: 0=48%, 1=30%, 2=30%, 3=47%

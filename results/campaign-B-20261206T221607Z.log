@@ -1,0 +1,109 @@
+
+##### 2026-12-06T22:16:07Z lifecycle probe under 3k rps background load
+warming stack (30 s, discarded)…
+  "never_404": 0,
+  "p50_s": 0.06950736045837402,
+  "max_s": 0.1705167293548584
+ },
+ "expiry_to_404_origin": {
+  "n": 20,
+  "observed": 20,
+  "never_404": 0,
+  "p50_s": 0.06008458137512207,
+  "max_s": 0.15311551094055176
+ },
+ "late_302_after_bound": 0,
+ "probe_requests": 35086,
+ "bound_s": 60
+}
+
+##### 2026-12-06T22:19:48Z k6 cross-check
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'results/calibration/20261206T221951Z-k6-crosscheck/k6-2000.json'
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'results/calibration/20261206T221951Z-k6-crosscheck/k6-5000.json'
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'results/calibration/20261206T221951Z-k6-crosscheck/k6-8000.json'
+tool    rate  achieved_rps  p50_ms  p90_ms  p95_ms  p99_ms   max_ms   errors  dropped
+dotnet  2000  2000          0.912   3.139   4.915   12.583   59.016   0       0      
+dotnet  5000  5000          1.393   6.967   11.751  35.551   140.494  0       0      
+dotnet  8000  8000          2.01    20.943  48.991  118.911  299.505  0       0      
+
+##### 2026-12-06T22:23:40Z chaos
+Build succeeded.
+=== chaos: redis-down
+  offered 2000 rps → achieved 2000 rps (redirects 1963/s, writes 13/s), dropped 0, max in-flight 647
+  status 0=630, 201=1173, 302=176692, 503=1505  error_rate 1.186 %  generator_cpu 45.1%  late_dispatch_max 154.79 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 0.9999, '404': 0, '5xx': 0, 'timeouts': 4, 'p99_max_ms': 125.247}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.97187, '404': 0, '5xx': 1062, 'timeouts': 626, 'p99_max_ms': 549.375}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 0.99446, '404': 0, '5xx': 443, 'timeouts': 0, 'p99_max_ms': 581.119}
+first error-free second after recovery action: 0
+=== chaos: kafka-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 181
+  status 201=1803, 302=178172, 503=24  error_rate 0.013 %  generator_cpu 50%  late_dispatch_max 83.56 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 41.343}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.99978, '404': 0, '5xx': 13, 'timeouts': 0, 'p99_max_ms': 296.703}
+after:  {'seconds': 40, 'requests': 79999, 'availability': 0.99986, '404': 0, '5xx': 11, 'timeouts': 0, 'p99_max_ms': 227.967}
+first error-free second after recovery action: 0
+=== chaos: worker-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 360
+  status 201=1803, 302=178196  error_rate 0.000 %  generator_cpu 49.7%  late_dispatch_max 158.39 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 56.351}
+during: {'seconds': 30, 'requests': 60000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 191.359}
+after:  {'seconds': 40, 'requests': 79999, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 32.543}
+first error-free second after recovery action: 0
+=== chaos: redirect-kill
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 220
+  status 0=17, 201=1803, 302=178179  error_rate 0.009 %  generator_cpu 46.9%  late_dispatch_max 92.51 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 0.99962, '404': 0, '5xx': 0, 'timeouts': 15, 'p99_max_ms': 27.727}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.99997, '404': 0, '5xx': 0, 'timeouts': 2, 'p99_max_ms': 101.247}
+after:  {'seconds': 40, 'requests': 79999, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 1005.567}
+first error-free second after recovery action: 0
+=== chaos: api-kill
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 12/s), dropped 0, max in-flight 178
+  status 0=185, 201=1065, 302=178197, 503=553  error_rate 0.410 %  generator_cpu 47.6%  late_dispatch_max 83.87 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 0.9997, '404': 0, '5xx': 0, 'timeouts': 12, 'p99_max_ms': 35.039}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.98953, '404': 0, '5xx': 496, 'timeouts': 132, 'p99_max_ms': 81.407}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 0.99877, '404': 0, '5xx': 57, 'timeouts': 41, 'p99_max_ms': 17.135}
+first error-free second after recovery action: 5
+=== chaos: postgres-down
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 280
+  status 201=1803, 302=178197  error_rate 0.000 %  generator_cpu 46.2%  late_dispatch_max 115.6 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 29.935}
+during: {'seconds': 30, 'requests': 60000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 137.215}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 16.311}
+first error-free second after recovery action: 0
+=== chaos: dynamodb-down
+  offered 2000 rps → achieved 2000 rps (redirects 1939/s, writes 10/s), dropped 0, max in-flight 234
+  status 0=48, 201=940, 302=174482, 503=4530  error_rate 2.543 %  generator_cpu 46.6%  late_dispatch_max 107.71 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 0.99962, '404': 0, '5xx': 15, 'timeouts': 0, 'p99_max_ms': 32.623}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.95362, '404': 0, '5xx': 2751, 'timeouts': 32, 'p99_max_ms': 404.479}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 0.97775, '404': 0, '5xx': 1764, 'timeouts': 16, 'p99_max_ms': 417.535}
+first error-free second after recovery action: 11
+=== chaos: dynamodb-latency
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 20/s), dropped 0, max in-flight 195
+  status 201=1803, 302=178197  error_rate 0.000 %  generator_cpu 44.5%  late_dispatch_max 90.03 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 44.639}
+during: {'seconds': 30, 'requests': 60000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 158.463}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 1.0, '404': 0, '5xx': 0, 'timeouts': 0, 'p99_max_ms': 42.271}
+first error-free second after recovery action: 0
+=== chaos: redis-partition
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 5/s), dropped 0, max in-flight 351
+  status 0=1368, 201=435, 302=178197  error_rate 0.760 %  generator_cpu 41.8%  late_dispatch_max 86.49 ms
+  verdict: PASS
+before: {'seconds': 20, 'requests': 40000, 'availability': 0.99975, '404': 0, '5xx': 0, 'timeouts': 10, 'p99_max_ms': 126.911}
+during: {'seconds': 30, 'requests': 60000, 'availability': 0.99038, '404': 0, '5xx': 0, 'timeouts': 577, 'p99_max_ms': 246.143}
+after:  {'seconds': 40, 'requests': 80000, 'availability': 0.99024, '404': 0, '5xx': 0, 'timeouts': 781, 'p99_max_ms': 104.255}
+first error-free second after recovery action: None
+=== chaos: redirect-restart

@@ -1,0 +1,8 @@
+[20261206T192130Z-negative-uniform50k-g0] dataset=50000 mode=open stages=3000@5s → 3000@30s write_fraction=0 dist=uniform hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 0/s, writes 0/s), dropped 0, max in-flight 567
+  read latency  p50 3.489 p90 149.887 p95 195.711 p99 261.247 p99.9 332.287 max 445.094 ms
+  status 404=87767, 503=2231  error_rate 2.479 %  generator_cpu 51.4%  late_dispatch_max 137.2 ms
+  origin layers unavailable@store=7588, notfound@store=44130, notfound@redis=53279
+  verdict: FAIL — read p95 195.711 ms > 100; read p99 261.247 ms > 250; error rate 2.479 % > 0.100 %
+  cpu cores avg by service: redirect=1.06, dynamodb=0.63, lb=0.23, redis=0.10, worker=0.08, redpanda=0.05, api=0.04, postgres=0.03, edge=0.03
+  host core busy avg: 0=85%, 1=84%, 2=83%, 3=56%

@@ -1,0 +1,8 @@
+[20261206T221712Z-lifecycle-bg-g0] dataset=50000 mode=open stages=3000@5s → 3000@150s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 3000 rps → achieved 3000 rps (redirects 2970/s, writes 30/s), dropped 0, max in-flight 373
+  read latency  p50 1.054 p90 5.863 p95 11.455 p99 36.223 p99.9 92.351 max 411.481 ms
+  write latency p50 13.375 p95 67.199 p99 166.271 max 769.696 ms
+  status 201=4514, 302=445481, 503=3  error_rate 0.001 %  generator_cpu 43.9%  late_dispatch_max 117.88 ms
+  verdict: PASS
+  cpu cores avg by service: edge=0.56, redirect=0.37, redpanda=0.29, postgres=0.27, worker=0.15, dynamodb=0.13, api=0.11, lb=0.08, redis=0.04
+  host core busy avg: 0=76%, 1=75%, 2=75%, 3=55%

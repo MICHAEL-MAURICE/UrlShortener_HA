@@ -1,0 +1,5 @@
+after-r1, before-r2, after-r2: INVALID. After the unpause, stack_up failed to start the redirect replicas (left in
+"Created"), so HAProxy answered 503 itself (p95 ~1 ms, no redirect log lines, dotnet-trace could not attach).
+before-r1 is valid on its own: every lookup missed L1/Redis (uniform 200k, Redis entries expired) and hit the paused
+store. It is not used as an A/B result because it has no valid counterpart. The experiment was redone, with a health
+guard and a prewarmed Zipf-50k workload, in *-logthrottle-ab-store-outage-v2/.

@@ -1,0 +1,5 @@
+variant,achieved_rps,error_rate,failed_requests,p50_ms,p95_ms,p99_ms,monitor_wait_s,log_lines_2_replicas_70s
+before-r1,3000,0.1321,15850,1.853,402.943,412.927,4.13,8951
+after-r1,3000,0.0306,3675,1.486,13.415,405.503,1.77,34
+before-r2,3000,0.0155,1856,1.506,8.831,403.199,1.36,1895
+after-r2,3000,0.0013,159,1.403,6.299,18.511,0.89,28

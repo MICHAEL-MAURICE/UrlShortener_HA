@@ -1,0 +1,10 @@
+[20261206T230624Z-soak-5000-30m-g0] dataset=50000 mode=open stages=5000@10s → 5000@1800s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.10:8080 gen=1/1
+  offered 5000 rps → achieved 5000 rps (redirects 4950/s, writes 49/s), dropped 0, max in-flight 850
+  read latency  p50 1.399 p90 6.339 p95 10.519 p99 28.319 p99.9 76.095 max 544.352 ms
+  write latency p50 16.095 p95 195.071 p99 745.471 max 5004.711 ms
+  status 0=7, 201=88529, 302=8910196, 503=1264  error_rate 0.014 %  generator_cpu 47.8%  late_dispatch_max 117.91 ms
+  edge hit ratio 90.5 %
+  origin layers redirect@redis=752209, unavailable@store=991, redirect@store=93250
+  verdict: PASS
+  cpu cores avg by service: edge=0.57, postgres=0.52, redirect=0.38, redpanda=0.27, worker=0.18, api=0.14, dynamodb=0.13, lb=0.08, redis=0.06
+  host core busy avg: 0=85%, 1=84%, 2=85%, 3=57%

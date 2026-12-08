@@ -1,0 +1,5 @@
+admission-threshold-{1,2,3}-zipf50k — INVALID AS A COMPARISON (kept for the record, not used in the report).
+Cause: each threshold value recreated the redirect containers (empty L1), and by the time threshold-1 ran, many
+Redis entries written during the earlier experiments had expired (15-minute TTL). threshold-1 therefore measured a
+cold Redis (24,720 store reads in 30 s) rather than the effect of the admission threshold. The experiment was rerun
+with --prewarm 1 (every key requested once before the measured window) in a later results/caching/<ts>/ directory.

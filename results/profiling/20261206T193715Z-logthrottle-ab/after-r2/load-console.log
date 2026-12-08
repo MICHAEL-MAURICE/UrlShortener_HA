@@ -1,0 +1,6 @@
+[20261206T194221Z-profile-after-r2-g0] dataset=50000 mode=open stages=5000@5s → 5000@40s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 5000 rps → achieved 5000 rps (redirects 4951/s, writes 49/s), dropped 0, max in-flight 1028
+  read latency  p50 3.747 p90 21.535 p95 38.655 p99 110.975 p99.9 269.567 max 397.664 ms
+  write latency p50 19.295 p95 75.263 p99 184.191 max 315.605 ms
+  status 201=1963, 302=198033  error_rate 0.000 %  generator_cpu 55%  late_dispatch_max 187.62 ms
+  verdict: PASS

@@ -1,0 +1,9 @@
+[20261206T223659Z-chaos-redis-partition-g0] dataset=50000 mode=open stages=2000@5s → 2000@90s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 2000 rps → achieved 2000 rps (redirects 1980/s, writes 5/s), dropped 0, max in-flight 351
+  read latency  p50 2.399 p90 17.423 p95 48.959 p99 108.415 p99.9 221.951 max 293.24 ms
+  write latency p50 3000.319 p95 3004.415 p99 3004.415 max 3052.205 ms
+  status 0=1368, 201=435, 302=178197  error_rate 0.760 %  generator_cpu 41.8%  late_dispatch_max 86.49 ms
+  origin layers redirect@redis=26610, redirect@local=73907, redirect@store=87582
+  verdict: PASS
+  cpu cores avg by service: redirect=0.99, dynamodb=0.40, redpanda=0.29, lb=0.19, postgres=0.16, worker=0.12, api=0.07, edge=0.05, redis=0.03
+  host core busy avg: 0=82%, 1=82%, 2=82%, 3=49%

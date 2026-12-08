@@ -1,0 +1,10 @@
+[20261207T151605Z-calibrate-20000-g0] dataset=1 mode=open stages=20000@5s → 20000@15s write_fraction=0 dist=zipf hot=0 target=http://localhost:8404 gen=1/1
+  offered 19992 rps → achieved 6652 rps (redirects 0/s, writes 0/s), dropped 200106, max in-flight 20000
+  read latency  p50 3002.367 p90 3250.175 p95 3311.615 p99 3424.255 p99.9 3573.759 max 3760.615 ms
+  status 0=99777  error_rate 100.000 %  generator_cpu 99.2%  late_dispatch_max 319.86 ms
+  verdict: FAIL — read p95 3311.615 ms > 10; read p99 3424.255 ms > 250; achieved 33.3 % of offered < 95 % (dropped 200106)
+Traceback (most recent call last):
+  File "/home/user/url-shortener/scripts/bench/collect.py", line 70, in <module>
+    summary = {k: {lab: {kk: vv for kk, vv in st.items() if kk != "series"} for lab, st in v.items()} if isinstance(v, dict) else v
+                                              ^^^^^^^^
+AttributeError: 'str' object has no attribute 'items'

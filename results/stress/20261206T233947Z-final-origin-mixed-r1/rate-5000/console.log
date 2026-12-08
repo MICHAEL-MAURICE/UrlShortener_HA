@@ -1,0 +1,9 @@
+[20261206T234051Z-final-origin-mixed-r1-5000-g0] dataset=50000 mode=open stages=5000@5s → 5000@30s write_fraction=0.0099 dist=zipf hot=0 target=http://172.30.0.11:8081 gen=1/1
+  offered 5000 rps → achieved 5000 rps (redirects 4950/s, writes 49/s), dropped 0, max in-flight 547
+  read latency  p50 3.235 p90 11.535 p95 17.167 p99 39.519 p99.9 90.879 max 409.102 ms
+  write latency p50 18.623 p95 68.863 p99 708.095 max 834.497 ms
+  status 201=1478, 302=148507, 503=15  error_rate 0.010 %  generator_cpu 60%  late_dispatch_max 88.75 ms
+  origin layers redirect@redis=90328, redirect@local=81808, unavailable@store=15, redirect@store=1102
+  verdict: PASS
+  cpu cores avg by service: redirect=0.90, postgres=0.38, redpanda=0.32, lb=0.28, worker=0.18, api=0.13, dynamodb=0.11, redis=0.09, edge=0.07
+  host core busy avg: 0=89%, 1=88%, 2=91%, 3=67%
