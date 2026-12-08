@@ -36,8 +36,8 @@ Modular monolith with independently deployable hosts ([ADR-0001](docs/adr/0001-m
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
-    <img src="docs/images/architecture-light.svg" width="100%" alt="URL Shortener system architecture: clients reach a CloudFront edge cache; misses go through a load balancer to stateless redirect hosts (in-process L1 cache, then Redis, then DynamoDB) and API hosts (DynamoDB conditional put, Redis quotas, PostgreSQL ID blocks). Every 302 is published to Kafka, consumed by analytics workers and aggregated in PostgreSQL. Observability: OpenTelemetry, Prometheus, Grafana; deployed with Docker Compose locally and Terraform on AWS.">
+    <source media="(prefers-color-scheme: dark)" srcset="architecture-dark.svg">
+    <img src="architecture-light.svg" width="100%" alt="URL Shortener system architecture: clients reach a CloudFront edge cache; misses go through a load balancer to stateless redirect hosts (in-process L1 cache, then Redis, then DynamoDB) and API hosts (DynamoDB conditional put, Redis quotas, PostgreSQL ID blocks). Every 302 is published to Kafka, consumed by analytics workers and aggregated in PostgreSQL. Observability: OpenTelemetry, Prometheus, Grafana; deployed with Docker Compose locally and Terraform on AWS.">
   </picture>
 </p>
 
