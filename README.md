@@ -34,14 +34,15 @@ measured — on one 4-vCPU machine, with every number traceable to raw files —
 
 Modular monolith with independently deployable hosts ([ADR-0001](docs/adr/0001-modular-monolith-with-independent-hosts.md)):
 
-```text
-                       ┌──────────── click log (every 302, cache hit or miss) ────────────┐
-client ─► edge cache ─►│ load balancer ─► Redirect host ×N ─► L1 (hot keys) ─► Redis ─► DynamoDB
-          (CloudFront; │                  API host ×N      ─► DynamoDB (conditional insert), PostgreSQL, Redis
-           local: edge │                                                                   ▼
-           emulator)   └──────────────────────────────────────► Kafka (click-events) ─► Analytics worker ×N
-                                                                                         ─► PostgreSQL (aggregates, HLL)
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
+    <img src="docs/images/architecture-light.svg" width="100%" alt="URL Shortener system architecture: clients reach a CloudFront edge cache; misses go through a load balancer to stateless redirect hosts (in-process L1 cache, then Redis, then DynamoDB) and API hosts (DynamoDB conditional put, Redis quotas, PostgreSQL ID blocks). Every 302 is published to Kafka, consumed by analytics workers and aggregated in PostgreSQL. Observability: OpenTelemetry, Prometheus, Grafana; deployed with Docker Compose locally and Terraform on AWS.">
+  </picture>
+</p>
+
+<sub>Locally the edge is the edge emulator, the load balancer is HAProxy, Kafka is Redpanda and DynamoDB is DynamoDB Local.
+Click the image for full size.</sub>
 
 **Request flows:**
 
